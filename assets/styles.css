@@ -545,7 +545,7 @@ main { overflow-x: clip; min-height: 60vh; }
 .co { display: flex; gap: 32px; align-items: flex-start; padding: 24px 0 64px; }
 .co__main { flex: 1; min-width: 0; max-width: 700px; }
 .co__side { width: 100%; max-width: 440px; position: sticky; top: 24px; align-self: flex-start; }
-@media (max-width: 1023px) { .co { flex-direction: column-reverse; } .co__main, .co__side { max-width: none; } .co__side { position: static; } }
+@media (max-width: 1023px) { .co { flex-direction: column-reverse; } .co.co--pay { flex-direction: column; } .co__main, .co__side { max-width: none; } .co__side { position: static; } }
 .co-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); }
 .co-sec { padding: 26px; border-bottom: 1px solid var(--line); display: grid; gap: 18px; }
 .co-sec:last-child { border-bottom: 0; }
@@ -597,7 +597,6 @@ main { overflow-x: clip; min-height: 60vh; }
 .rules .i { color: var(--success); width: 16px; height: 16px; margin-top: 2px; }
 .reveal { animation: reveal .3s ease both; }
 @keyframes reveal { from { opacity: 0; transform: translateY(-6px); } }
-.card-fields { display: grid; gap: 14px; padding: 16px; border-radius: var(--r); background: var(--surface); }
 
 /* Pickers */
 .store-list { display: grid; gap: 10px; margin-top: 16px; }
@@ -893,3 +892,22 @@ body[data-page="checkout"] .tp-fab, body[data-page="product"] .tp-fab { bottom: 
 .ship-meter.is-done .ship-meter__icon { color: var(--success); }
 .ship-meter.is-done .ship-meter__bar { display: none; }
 .summary .ship-meter { background: var(--paper); }
+
+/* One-page checkout → card page */
+.pay-hint { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-radius: var(--r); background: var(--brand-50); color: var(--ink-2); font-size: 13.5px; }
+.pay-hint .i { color: var(--brand); flex: none; }
+.pay-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 4px 0 16px; }
+.paycard { position: relative; aspect-ratio: 1.586; max-width: 360px; width: 100%; padding: 20px 22px; border-radius: 16px; color: var(--on-image); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+  background: radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 45%), linear-gradient(135deg, var(--brand), color-mix(in srgb, var(--brand) 45%, var(--ink-fixed))); box-shadow: 0 14px 30px color-mix(in srgb, var(--brand) 30%, transparent); }
+.paycard__top { display: flex; justify-content: space-between; align-items: center; }
+.paycard__chip { width: 38px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 70%, var(--on-image)), var(--accent)); }
+.paycard__brand { font-weight: 800; letter-spacing: .08em; font-size: 14px; opacity: .9; }
+.paycard__num { font-size: clamp(17px, 4.6vw, 22px); letter-spacing: .1em; font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.paycard__bottom { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600; text-transform: uppercase; }
+.paycard__bottom small { display: block; font-size: 10px; font-weight: 500; opacity: .7; letter-spacing: .08em; }
+.paycard__bottom span { display: block; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pay-note { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; color: var(--muted); text-align: center; }
+.pay-review { display: grid; gap: 10px; padding: 14px; margin: 14px 0 4px; border-radius: var(--r); background: var(--paper); font-size: 13.5px; }
+.pay-review div { display: flex; justify-content: space-between; gap: 12px; }
+.pay-review small { color: var(--muted); font-size: 13px; }
+.pay-review b { font-weight: 600; text-align: right; }

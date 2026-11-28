@@ -11,11 +11,11 @@ node serve.js          # → http://127.0.0.1:8899  (any static server works)
 
 Start at `index.html`, or open `pages.html` for a map of every page.
 
-## What's included (28 pages)
+## What's included (29 pages)
 
 | Area | Pages |
 |---|---|
-| Shopping cycle | `index` · `shop` (filters, sort, `?cat=`) · `product` (`?id=`) · `cart` + cart drawer · `checkout` · `thank-you` |
+| Shopping cycle | `index` · `shop` (filters, sort, `?cat=`) · `product` (`?id=`) · `cart` + cart drawer · `checkout` · `payment` (card) · `thank-you` |
 | My account | `my-account` (dashboard) · `-orders` · `-order` (`?id=`, live tracking) · `-addresses` · `-favorites` · `-wallet` · `-points` · `-vouchers` · `-profile` |
 | Auth | `login` · `register` (+ OTP) · `forgot-password` (+ OTP) · `reset-password` |
 | Content | `about` · `branches` · `contact` · `faqs` · `terms` · `privacy` · `returns` · `404` · `pages` |
@@ -64,7 +64,10 @@ replace `ph()` calls in `cardHTML()` with real image URLs.
 
 ## Checkout (OrderBase blueprint)
 
-Two steps, shipping then payment, with a sticky summary:
+One page (contact, gift, shipping, date and payment method) with a sticky summary. The button follows the payment method:
+
+- **Cash on delivery / bank transfer** (or a total fully covered by the wallet): "Place order" finishes right there.
+- **Credit / debit card**: "Continue to payment" saves the order as pending and opens `payment.html` (card form with a live card preview, "Pay EGP …"). Paying completes the order; nothing is charged or cleared until then, so "Back to checkout" leaves the cart as it was.
 
 - Option rows (`data-optgroup` / `data-opt` / `data-opens` / `data-opt-meta`) for shipping type, date and payment
 - **Pickup** opens the store picker (City → Area → branch; empty areas say so)
@@ -74,8 +77,8 @@ Two steps, shipping then payment, with a sticky summary:
 - **Order note** and **wallet toggle**
 - `syncSummary()` is the **only** place totals are calculated:
   `afterPromo = max(0, sub + delivery − promo)`, `wallet = min(balance, afterPromo)`
-- Step 1 validates every visible field before continuing; the stepper only lets you go back.
-- Placing an order deducts the wallet, adds points, and stores the order for the thank-you page.
+- Every visible field is validated before the button does anything; pickup needs a store and "Schedule for later" needs a slot.
+- `completeOrder()` is the one place an order is finalised (used by both pages): it deducts the wallet, adds points and stores the order for the thank-you page.
 
 Demo-only spots to wire to a backend: form submits (`data-demo-form`), card
 fields, promo validation, store and slot availability, auth/OTP.

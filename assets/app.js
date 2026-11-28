@@ -176,7 +176,9 @@
     },
     setAddresses: function (a) { persist("addresses", a); emit("addresses"); },
     lastOrder: function () { return load("last-order", null); },
-    setLastOrder: function (o) { persist("last-order", o); }
+    setLastOrder: function (o) { persist("last-order", o); },
+    pendingOrder: function () { return load("pending-order", null); },
+    setPendingOrder: function (o) { persist("pending-order", o); }
   };
   var listeners = {};
   function on(evt, fn) { (listeners[evt] = listeners[evt] || []).push(fn); }
@@ -345,7 +347,7 @@
     var mount = $("#site-header");
     if (!mount) return;
     var page = document.body.dataset.page;
-    if (page === "checkout") {
+    if (page === "checkout" || page === "payment") {
       mount.outerHTML = '<header class="header header--minimal"><div class="container header__bar">' + logoHTML() +
         '<span class="row muted" style="font-size:13px">' + icon("lock", "i-16") + "Secure checkout</span></div></header>";
       return;
@@ -368,7 +370,7 @@
   function renderFooter() {
     var mount = $("#site-footer");
     if (!mount) return;
-    if (document.body.dataset.page === "checkout") {
+    if (document.body.dataset.page === "checkout" || document.body.dataset.page === "payment") {
       mount.outerHTML = '<footer class="footer"><div class="container footer__bottom"><span>© 2026 ' + CONFIG.brand + '. All rights reserved.</span><span class="row"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="returns.html">Returns</a></span></div></footer>';
       return;
     }
@@ -970,6 +972,7 @@
       $("[data-summary-total]").textContent = money(total);
       $$("[data-wallet-balance]").forEach(function (el) { el.textContent = money(walletBal); });
       state.totals = { sub: sub, delivery: delivery, discount: discount, walletUsed: walletUsed, total: total };
+      if ($("[data-cta-label]")) syncCta();
     }
 
     // ---- Option rows ----
@@ -1004,7 +1007,7 @@
         $$("[data-address-block] [data-req]").forEach(function (i) { i.required = k !== "pickup"; });
         syncSummary();
       }
-      if (g === "payment") { $("[data-card-fields]").hidden = k !== "card"; $$("[data-card-fields] input").forEach(function (i) { i.required = k === "card"; }); }
+      if (g === "payment") syncCta();
     });
 
     // ---- Address mirror into "Deliver to my address" meta ----
@@ -1156,68 +1159,126 @@
       state.walletApplied = e.target.checked; syncSummary();
     });
 
-    // ---- Steps ----
-    function goStep(n) {
-      state.step = n;
-      $$("[data-checkout-step]").forEach(function (s) { s.hidden = +s.dataset.checkoutStep !== n; });
-      $$("[data-step-tab]").forEach(function (t) { var k = +t.dataset.stepTab; t.classList.toggle("is-current", k === n); t.classList.toggle("is-done", k < n); });
-      $("[data-step-line]").classList.toggle("is-filled", n > 1);
-      $("[data-checkout-next]").hidden = n !== 1;
-      $("[data-checkout-submit]").hidden = n !== 2;
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (n === 2) {
-        var ship = selected("shiptype"), date = selected("date");
-        $("[data-review]").innerHTML =
-          "<div><small>" + (ship === "pickup" ? "Pickup from" : "Deliver to") + "</small><b>" + esc($('[data-opt-meta="' + ship + '"]').textContent) + "</b></div>" +
-          "<div><small>When</small><b>" + esc(date === "asap" ? "As soon as possible" : $('[data-opt-meta="later"]').textContent) + "</b></div>" +
-          '<button type="button" class="link" style="font-size:13px" data-step-back>Edit</button>';
-      }
+    // ---- One page: the CTA depends on the payment method ----
+    // Card (with something left to pay) → "Continue to payment" → payment.html
+    // Cash on delivery / bank transfer / fully paid by wallet → "Place order" right here
+    function needsCardPage() { return selected("payment") === "card" && (!state.totals || state.totals.total > 0); }
+    function syncCta() {
+      var card = needsCardPage();
+      $("[data-cta-label]").textContent = card ? "Continue to payment" : "Place order";
+      $("[data-pay-hint]").hidden = !card;
     }
-    $("[data-checkout-next]").addEventListener("click", function () {
-      var fields = $$('[data-checkout-step="1"] input, [data-checkout-step="1"] select, [data-checkout-step="1"] textarea');
+    function validate() {
+      var fields = $$("input, select, textarea", form);
       for (var i = 0; i < fields.length; i++) {
-        if (fields[i].closest("[hidden]")) continue;
-        if (!fields[i].checkValidity()) { fields[i].reportValidity(); fields[i].focus(); return; }
+        if (fields[i].closest("[hidden]") || fields[i].closest("[data-promo]")) continue;
+        if (!fields[i].checkValidity()) { fields[i].scrollIntoView({ block: "center", behavior: "smooth" }); fields[i].reportValidity(); fields[i].focus({ preventScroll: true }); return false; }
       }
-      if (selected("shiptype") === "pickup" && !state.storeName) { toast("Choose a store for pickup", "error"); openOverlay("storepicker"); return; }
-      if (selected("date") === "later" && $('[data-opt-meta="later"]').classList.contains("optrow__meta--prompt")) { toast("Pick a delivery date & time", "error"); openOverlay("schedule"); return; }
-      goStep(2);
-    });
-    $$("[data-step-tab]").forEach(function (t) { t.addEventListener("click", function () { if (+t.dataset.stepTab < state.step) goStep(+t.dataset.stepTab); }); });
-    document.addEventListener("click", function (e) { if (e.target.closest("[data-step-back]")) goStep(1); });
+      if (selected("shiptype") === "pickup" && !state.storeName) { toast("Choose a store for pickup", "error"); openOverlay("storepicker"); return false; }
+      if (selected("date") === "later" && $('[data-opt-meta="later"]').classList.contains("optrow__meta--prompt")) { toast("Pick a delivery date & time", "error"); openOverlay("schedule"); return false; }
+      return true;
+    }
 
     // ---- Submit ----
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (state.step !== 2) return;
-      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (!validate()) return;
       syncSummary();
-      var t = state.totals, id = String(100246 + Math.floor(Math.random() * 800));
-      var ship = selected("shiptype");
-      var payLabel = { cod: "Cash on delivery", card: "Credit / debit card", instapay: "Bank transfer" }[selected("payment")];
-      if (t.walletUsed) {
-        Store.setWallet(Store.wallet() - t.walletUsed);
-        Store.addTx("Paid — Order #" + id, -t.walletUsed);
-        if (!t.total) payLabel = "Wallet";
-        else payLabel += " + wallet";
-      }
-      Store.setPoints(Store.points() + Math.floor(t.total));
-      Store.setLastOrder({
-        id: id, totals: t, payment: payLabel, gift: state.gift, promo: state.promo,
+      var t = state.totals, ship = selected("shiptype"), pay = selected("payment");
+      var order = {
+        id: String(100246 + Math.floor(Math.random() * 800)), totals: t, method: pay, gift: state.gift, promo: state.promo,
         ship: ship === "pickup" ? "Pickup — " + $('[data-opt-meta="pickup"]').textContent : "Delivery — " + $('[data-opt-meta="deliver"]').textContent,
         when: selected("date") === "asap" ? "As soon as possible" : $('[data-opt-meta="later"]').textContent,
         lines: Store.cart(), email: $('[name="email"]').value
-      });
+      };
       var btn = $("[data-checkout-submit]");
-      btn.disabled = true; btn.textContent = "Placing order…";
-      setTimeout(function () { Store.setCart([]); location.href = "thank-you.html"; }, 650);
+      btn.disabled = true;
+      if (needsCardPage()) {
+        Store.setPendingOrder(order);
+        $("[data-cta-label]").textContent = "Opening secure payment…";
+        setTimeout(function () { location.href = "payment.html"; }, 350);
+        return;
+      }
+      $("[data-cta-label]").textContent = "Placing order…";
+      setTimeout(function () { completeOrder(order); }, 650);
     });
 
     renderLines();
     on("cart", function () { renderLines(); syncSummary(); });
     select("shiptype", "deliver"); select("date", "asap"); select("payment", "cod");
-    goStep(1);
     syncSummary();
+    syncCta();
+  };
+
+  // Finalises an order (used by checkout for COD/transfer and by the card page after paying):
+  // deducts wallet, awards points, stores it for the thank-you page and empties the cart.
+  var PAY_LABELS = { cod: "Cash on delivery", card: "Credit / debit card", instapay: "Bank transfer" };
+  function completeOrder(o) {
+    var t = o.totals, label = PAY_LABELS[o.method] || "Card";
+    if (o.method === "card" && o.cardLast4) label = "Card •••• " + o.cardLast4;
+    if (t.walletUsed) {
+      Store.setWallet(Store.wallet() - t.walletUsed);
+      Store.addTx("Paid — Order #" + o.id, -t.walletUsed);
+      label = t.total ? label + " + wallet" : "Wallet";
+    }
+    o.payment = label;
+    Store.setPoints(Store.points() + Math.floor(t.total));
+    Store.setLastOrder(o);
+    Store.setPendingOrder(null);
+    Store.setCart([]);
+    location.href = "thank-you.html";
+  }
+
+  Pages.payment = function () {
+    var o = Store.pendingOrder();
+    if (!o || !o.lines || !o.lines.length) { location.replace("checkout.html"); return; }
+    var t = o.totals;
+    $("[data-pay-label]").textContent = "Pay " + money(t.total);
+    $("[data-pay-review]").innerHTML =
+      "<div><small>" + (o.ship.indexOf("Pickup") === 0 ? "Pickup" : "Deliver to") + "</small><b>" + esc(o.ship.replace(/^(Pickup|Delivery) — /, "")) + "</b></div>" +
+      "<div><small>When</small><b>" + esc(o.when) + "</b></div>" +
+      (o.gift ? "<div><small>Gift order</small><b>Prices hidden on invoice</b></div>" : "") +
+      "<div><small>Contact</small><b>" + esc(o.email) + "</b></div>";
+    $("[data-pay-lines]").innerHTML = o.lines.map(function (l) { return { p: byId(l.id), qty: l.qty, v: l.v }; }).filter(function (l) { return l.p; }).map(function (l) {
+      return '<div class="line" style="grid-template-columns:56px 1fr auto">' + ph(false, { ar: "1 / 1" }) + '<div><div class="line__name">' + esc(l.p.name) + '</div><div class="line__meta" style="margin:4px 0 0">' + (l.v ? l.v.split(" · ").map(function (x) { return '<span class="vtag">' + esc(x) + "</span>"; }).join("") : "") + '<span class="vtag">x' + l.qty + '</span></div></div><span class="price">' + money(l.p.price * l.qty) + "</span></div>";
+    }).join("");
+    $("[data-pay-totals]").innerHTML = "<div><span>Subtotal</span><span>" + money(t.sub) + "</span></div><div><span>Delivery fees</span><span>" + (t.delivery ? money(t.delivery) : "Free") + "</span></div>" +
+      (t.discount ? '<div><span>Discount</span><span class="neg">− ' + money(t.discount) + "</span></div>" : "") +
+      (t.walletUsed ? '<div><span>Wallet</span><span class="neg">− ' + money(t.walletUsed) + "</span></div>" : "") +
+      '<div class="grand"><span>To pay now<small>Including VAT</small></span><span>' + money(t.total) + "</span></div>";
+
+    var num = $("[data-cc-number]"), name = $("[data-cc-name]"), exp = $("[data-cc-exp]"), cvc = $("[data-cc-cvc]");
+    function brandOf(d) { return /^4/.test(d) ? "VISA" : /^(5[1-5]|2[2-7])/.test(d) ? "MASTERCARD" : /^3[47]/.test(d) ? "AMEX" : "CARD"; }
+    num.addEventListener("input", function () {
+      var d = num.value.replace(/\D/g, "").slice(0, 16);
+      num.value = d.replace(/(.{4})/g, "$1 ").trim();
+      $("[data-pc-num]").textContent = (d + "••••••••••••••••").slice(0, 16).replace(/(.{4})/g, "$1 ").trim();
+      $("[data-pc-brand]").textContent = brandOf(d);
+      num.setCustomValidity(d.length === 16 ? "" : "Enter the 16-digit card number");
+    });
+    name.addEventListener("input", function () { $("[data-pc-name]").textContent = name.value.trim() || "YOUR NAME"; });
+    exp.addEventListener("input", function (e) {
+      var d = exp.value.replace(/\D/g, "").slice(0, 4);
+      if (d.length === 1 && +d > 1) d = "0" + d;
+      exp.value = d.length > 2 || (d.length === 2 && e.inputType !== "deleteContentBackward") ? d.slice(0, 2) + "/" + d.slice(2) : d;
+      $("[data-pc-exp]").textContent = exp.value || "MM/YY";
+      var m = +d.slice(0, 2), y = 2000 + +d.slice(2), now = new Date();
+      var ok = d.length === 4 && m >= 1 && m <= 12 && (y > now.getFullYear() || (y === now.getFullYear() && m >= now.getMonth() + 1));
+      exp.setCustomValidity(ok ? "" : "Enter a valid future date (MM/YY)");
+    });
+    cvc.addEventListener("input", function () { cvc.value = cvc.value.replace(/\D/g, "").slice(0, 4); cvc.setCustomValidity(cvc.value.length >= 3 ? "" : "Enter the 3 or 4 digits on the back"); });
+    [num, exp, cvc].forEach(function (i) { i.dispatchEvent(new Event("input")); });
+
+    var payForm = $("[data-pay-form]");
+    payForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var fields = [num, name, exp, cvc];
+      for (var i = 0; i < fields.length; i++) if (!fields[i].checkValidity()) { fields[i].reportValidity(); fields[i].focus(); return; }
+      var btn = $("[data-pay-submit]");
+      btn.disabled = true; $("[data-pay-label]").textContent = "Processing payment…";
+      o.cardLast4 = num.value.replace(/\D/g, "").slice(-4);
+      setTimeout(function () { completeOrder(o); }, 900);
+    });
   };
 
   Pages.thankyou = function () {

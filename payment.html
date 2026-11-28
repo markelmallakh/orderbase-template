@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card payment — OrderBase</title>
+  <meta name="description" content="OrderBase demo store — Card payment.">
+  <meta name="theme-color" content="#4F46E5">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="payment">
+<div id="site-header"></div>
+<main>
+<section class="overflow-clip">
+  <div class="container">
+    <div class="co co--pay">
+      <div class="co__main">
+        <div class="pay-top">
+          <a class="link row" href="checkout.html" style="gap:4px;font-size:14px"><span data-i="left" class="i-16"></span>Back to checkout</a>
+          <span class="muted" style="font-size:13px">Final step · Card payment</span>
+        </div>
+        <form class="co-card" data-pay-form novalidate>
+          <div class="co-sec">
+            <h2 class="co-sec__title">Card payment <span class="pay-logos"><span>VISA</span><span>MC</span></span></h2>
+            <div class="paycard" aria-hidden="true">
+              <div class="paycard__top"><span class="paycard__chip"></span><span class="paycard__brand" data-pc-brand>CARD</span></div>
+              <div class="paycard__num" data-pc-num>•••• •••• •••• ••••</div>
+              <div class="paycard__bottom"><div><small>Card holder</small><span data-pc-name>YOUR NAME</span></div><div><small>Expires</small><span data-pc-exp>MM/YY</span></div></div>
+            </div>
+            <label class="field"><span class="field__label">Card number <span class="req">*</span></span><input class="input" name="cc-number" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="19" required data-cc-number></label>
+            <label class="field"><span class="field__label">Name on card <span class="req">*</span></span><input class="input" name="cc-name" autocomplete="cc-name" placeholder="As shown on the card" required data-cc-name></label>
+            <div class="form-row">
+              <label class="field"><span class="field__label">Expiry <span class="req">*</span></span><input class="input" name="cc-exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5" required data-cc-exp></label>
+              <label class="field"><span class="field__label">CVC <span class="req">*</span></span><input class="input" name="cc-csc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" required data-cc-cvc></label>
+            </div>
+            <label class="check"><input type="checkbox" checked><span>Save this card for faster checkout</span></label>
+          </div>
+          <div class="co-sec">
+            <button type="submit" class="btn btn--primary btn--lg btn--block" data-pay-submit><span data-i="lock" class="i-18"></span><span data-pay-label>Pay</span></button>
+            <p class="pay-note"><span data-i="shield" class="i-16"></span>Demo only: no real payment is taken. Connect your payment gateway here.</p>
+          </div>
+        </form>
+      </div>
+      <aside class="co__side">
+        <div class="summary" style="position:static">
+          <div class="row between"><h3 class="row" style="gap:8px"><span data-i="bag"></span>Order summary</h3><a class="link" style="font-size:13px" href="checkout.html">Edit</a></div>
+          <div class="pay-review" data-pay-review></div>
+          <div data-pay-lines></div>
+          <div class="totals" data-pay-totals></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>
