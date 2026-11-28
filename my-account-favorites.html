@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Favourites — OrderBase</title>
+  <meta name="description" content="OrderBase demo store — Favourites.">
+  <meta name="theme-color" content="#4F46E5">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="account" data-account="favorites">
+<div id="site-header"></div>
+<main>
+<div data-account-main>
+  <div class="acct__title"><h1>Favourites</h1></div>
+
+<div class="muted" data-fav-total style="margin-top:-14px"></div>
+<div class="grid g-3" data-shelf="favs" data-limit="50" data-fav-grid></div>
+<div class="empty panel" data-fav-empty hidden><div class="empty__icon"><span data-i="heart" class="i-28"></span></div><h3>No favourites yet</h3><p class="muted">Tap the heart on any product to save it here.</p><a class="btn btn--primary" href="shop.html">Browse products</a></div>
+
+</div>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

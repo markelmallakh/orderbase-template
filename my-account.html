@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account — OrderBase</title>
+  <meta name="description" content="OrderBase demo store — My account.">
+  <meta name="theme-color" content="#4F46E5">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="account" data-account="dashboard">
+<div id="site-header"></div>
+<main>
+<div data-account-main>
+  <div class="acct__title"><h1>Hi, <span data-user-first></span> 👋</h1></div>
+
+<div class="grid g-4">
+  <a class="stat stat--brand" href="my-account-wallet.html"><span class="stat__icon"><span data-i="wallet"></span></span><b data-wallet-amt></b><small>Wallet balance</small></a>
+  <a class="stat" href="my-account-points.html"><span class="stat__icon"><span data-i="coins"></span></span><b data-points-amt></b><small>Loyalty points</small></a>
+  <a class="stat" href="my-account-orders.html"><span class="stat__icon"><span data-i="box"></span></span><b data-orders-count></b><small>Orders</small></a>
+  <a class="stat" href="my-account-vouchers.html"><span class="stat__icon"><span data-i="ticket"></span></span><b data-vouchers-count></b><small>Active vouchers</small></a>
+</div>
+<div class="panel"><div class="panel__head"><h3>Active order</h3><span class="pill pill--brand">Live</span></div><div data-active-order><p class="muted">No active orders right now.</p></div></div>
+<div class="panel"><div class="panel__head"><h3>Recent orders</h3><a class="link" style="font-size:14px" href="my-account-orders.html">View all</a></div><div data-recent-orders></div></div>
+<div class="grid g-2">
+  <div class="panel"><div class="panel__head"><h3>Default address</h3><a class="link" style="font-size:14px" href="my-account-addresses.html">Manage</a></div><div data-default-address></div></div>
+  <div class="panel"><div class="panel__head"><h3>Need help?</h3></div><p class="muted" style="font-size:14px">Our team replies within minutes during working hours.</p><div class="row wrap" style="margin-top:14px"><a class="btn btn--secondary btn--sm" href="contact.html"><span data-i="chat" class="i-16"></span>Contact us</a><a class="btn btn--ghost btn--sm" href="faqs.html">Read FAQs</a></div></div>
+</div>
+<div class="panel"><div class="panel__head"><h3>Your favourites</h3><a class="link" style="font-size:14px" href="my-account-favorites.html">See all</a></div><div class="grid g-4" data-shelf="favs" data-limit="4"></div></div>
+
+</div>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

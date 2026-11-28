@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile — OrderBase</title>
+  <meta name="description" content="OrderBase demo store — Profile.">
+  <meta name="theme-color" content="#4F46E5">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="account" data-account="profile">
+<div id="site-header"></div>
+<main>
+<div data-account-main>
+  <div class="acct__title"><h1>Profile &amp; security</h1></div>
+
+<div class="panel"><div class="row" style="gap:18px"><span class="avatar avatar--lg" data-avatar-lg></span><div><b>Profile photo</b><p class="muted" style="font-size:13px">JPG or PNG, max 2 MB.</p><div class="row" style="margin-top:8px"><button class="btn btn--secondary btn--sm">Upload</button><button class="btn btn--ghost btn--sm">Remove</button></div></div></div></div>
+<form class="panel stack" data-profile-form data-demo-form="Profile updated" data-reset="false">
+  <div class="panel__head" style="margin:0"><h3>Personal details</h3></div>
+  <div class="form-row"><label class="field"><span class="field__label">First name</span><input class="input" name="first" required></label><label class="field"><span class="field__label">Last name</span><input class="input" name="last" required></label></div>
+  <div class="form-row"><label class="field"><span class="field__label">Email</span><input class="input" type="email" name="email" required></label><label class="field"><span class="field__label">Phone</span><div class="phone"><span class="phone__code">🇪🇬 +20</span><input class="input" name="phone" type="tel" required pattern="[0-9]{10}"></div></label></div>
+  <div class="form-row"><label class="field"><span class="field__label">Birthday</span><input class="input" type="date" name="birthday"><span class="field__hint">We send a birthday bonus 🎂</span></label><label class="field"><span class="field__label">Gender</span><select class="select"><option>Prefer not to say</option><option>Female</option><option>Male</option></select></label></div>
+  <div><button class="btn btn--primary">Save changes</button></div>
+</form>
+<form class="panel stack" data-demo-form="Password changed">
+  <div class="panel__head" style="margin:0"><h3>Change password</h3></div>
+  <label class="field"><span class="field__label">Current password</span><span class="pass-wrap"><input class="input" type="password" required autocomplete="current-password"><button type="button" data-pass-toggle aria-label="Show password"><span data-i="eye" class="i-18"></span></button></span></label>
+  <div class="form-row"><label class="field"><span class="field__label">New password</span><input class="input" type="password" required minlength="8" autocomplete="new-password"></label><label class="field"><span class="field__label">Confirm new password</span><input class="input" type="password" required minlength="8" autocomplete="new-password"></label></div>
+  <div><button class="btn btn--primary">Update password</button></div>
+</form>
+<div class="panel"><div class="panel__head"><h3>Notifications</h3></div>
+  <div class="stack">
+    <label class="row between"><span><b style="font-size:14px">Order updates</b><span class="muted" style="display:block;font-size:13px">SMS and email when your order moves</span></span><span class="switch"><input type="checkbox" checked><span class="switch__track"></span></span></label>
+    <label class="row between"><span><b style="font-size:14px">Offers &amp; newsletter</b><span class="muted" style="display:block;font-size:13px">At most once a week</span></span><span class="switch"><input type="checkbox"><span class="switch__track"></span></span></label>
+  </div>
+</div>
+<div class="panel" style="border-color:color-mix(in srgb,var(--error) 30%,transparent)"><div class="panel__head"><h3>Delete account</h3></div><p class="muted" style="font-size:14px;margin-bottom:14px">This permanently removes your orders history, wallet balance and points.</p><button class="btn btn--danger btn--sm" onclick="confirm('Delete your account? This cannot be undone.')">Delete my account</button></div>
+
+</div>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

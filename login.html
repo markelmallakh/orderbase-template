@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in — OrderBase</title>
+  <meta name="description" content="OrderBase demo store — Log in.">
+  <meta name="theme-color" content="#4F46E5">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="auth">
+<div id="site-header"></div>
+<main>
+<div class="auth">
+  <div class="auth__art"><div data-ph="Brand image" class="ph--dark"></div><div class="auth__quote"><h2>Welcome back.</h2><p style="opacity:.85">Your orders, wallet, points and saved addresses — all in one place.</p></div></div>
+  <div class="auth__form"><div class="auth__box">
+<div><h1>Log in</h1><p class="muted" style="margin-top:6px">New here? <a class="link" href="register.html">Create an account</a></p></div>
+<form class="stack" data-demo-form="Welcome back!" data-redirect="my-account.html">
+  <label class="field"><span class="field__label">Email or phone</span><input class="input" required placeholder="you@email.com" autocomplete="username"></label>
+  <label class="field"><span class="field__label row between">Password <a class="link" style="font-size:13px" href="forgot-password.html">Forgot password?</a></span><span class="pass-wrap"><input class="input" type="password" required minlength="6" placeholder="••••••••" autocomplete="current-password"><button type="button" data-pass-toggle aria-label="Show password"><span data-i="eye" class="i-18"></span></button></span></label>
+  <label class="check"><input type="checkbox" checked><span>Keep me signed in</span></label>
+  <button class="btn btn--primary btn--lg btn--block">Log in</button>
+</form><div class="divider">or continue with</div>
+<div class="socials-login"><button type="button" class="btn btn--secondary"><span data-i="google" class="i-18"></span>Google</button><button type="button" class="btn btn--secondary"><span data-i="apple" class="i-18"></span>Apple</button></div></div></div>
+</div>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

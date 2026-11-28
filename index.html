@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home — OrderBase</title>
+  <meta name="description" content="OrderBase demo store — Home.">
+  <meta name="theme-color" content="#4F46E5">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="home">
+<div id="site-header"></div>
+<main>
+<section class="hero">
+  <div class="container">
+    <div class="hero__slides">
+      <div class="hero__slide">
+        <div class="hero__inner">
+          <div>
+            <span class="eyebrow">New collection · 2026</span>
+            <h1>Your headline goes here, big and bold.</h1>
+            <p class="lead">A supporting line about your brand, your best product or this season's offer. Keep it under two lines.</p>
+            <div class="row wrap"><a href="shop.html" class="btn btn--primary btn--lg">Shop now <span data-i="arrow" class="i-18"></span></a><a href="about.html" class="btn btn--secondary btn--lg">Our story</a></div>
+            <div class="hero__trust">
+              <div><span data-i="truck" class="i-24"></span><span><b>Fast delivery</b>Same-day in your city</span></div>
+              <div><span data-i="shield" class="i-24"></span><span><b>Secure payment</b>Card, wallet or cash</span></div>
+            </div>
+          </div>
+          <div class="hero__media"><div data-ph="Hero image 1200×960" data-ar="5 / 4"></div></div>
+        </div>
+      </div>
+      <div class="hero__slide">
+        <div class="hero__inner">
+          <div>
+            <span class="eyebrow">Limited offer</span>
+            <h1>Second slide — promote a sale or a drop.</h1>
+            <p class="lead">Use the code <b>WELCOME10</b> at checkout for 10% off your first order. Swap this copy from the CMS.</p>
+            <div class="row wrap"><a href="shop.html?cat=best" class="btn btn--primary btn--lg">Shop best sellers</a></div>
+          </div>
+          <div class="hero__media"><div data-ph="Campaign image 1200×960" data-ar="5 / 4" class="ph--dark"></div></div>
+        </div>
+      </div>
+      <div class="hero__slide">
+        <div class="hero__inner">
+          <div>
+            <span class="eyebrow">Gifting</span>
+            <h1>Third slide — send a gift in two taps.</h1>
+            <p class="lead">Gift orders hide prices from the invoice and deliver straight to the recipient.</p>
+            <div class="row wrap"><a href="shop.html?cat=gifts" class="btn btn--primary btn--lg">Explore gifts</a></div>
+          </div>
+          <div class="hero__media"><div data-ph="Gift image 1200×960" data-ar="5 / 4"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero__dots"></div>
+  </div>
+</section>
+
+<section class="section--tight">
+  <div class="container">
+    <div class="section-head"><div><h2>Shop by category</h2></div><a class="link" href="shop.html">View all</a></div>
+    <div class="cats" data-cats></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">Our picks</span><h2>Trending products</h2></div>
+      <div class="tabs" data-tabs>
+        <button class="chip is-active" data-tab="best">Best sellers</button>
+        <button class="chip" data-tab="new">New arrivals</button>
+        <button class="chip" data-tab="sale">On sale</button>
+        <button class="chip" data-tab="gifts">Gifts</button>
+      </div>
+    </div>
+    <div><div class="grid g-4" data-shelf="best" data-limit="8" data-tab-grid></div></div>
+  </div>
+</section>
+
+<section class="section--tight">
+  <div class="container promo-band">
+    <a class="promo-tile" href="shop.html?cat=gifts"><div data-ph="-" class="ph--dark"></div><div class="promo-tile__body"><span class="pill" style="background:var(--accent);color:var(--on-accent)">Up to 30% off</span><h3>Promo banner headline</h3><span class="btn btn--accent btn--sm">Shop the offer</span></div></a>
+    <a class="promo-tile promo-tile--light" href="shop.html?cat=seasonal"><div data-ph="-"></div><div class="promo-tile__body"><span class="pill pill--brand">Seasonal</span><h3>Second banner headline</h3><span class="btn btn--primary btn--sm">Discover</span></div></a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Fresh in</span><h2>New arrivals</h2></div>
+      <div class="rail-nav"><button data-rail-prev="#rail-new" aria-label="Previous"><span data-i="left" class="i-18"></span></button><button data-rail-next="#rail-new" aria-label="Next"><span data-i="right" class="i-18"></span></button></div></div>
+    <div class="rail" id="rail-new" data-shelf="new" data-limit="8"></div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container features">
+    <div class="feature"><span class="feature__icon"><span data-i="truck"></span></span><div><h4>Delivery or pickup</h4><p>Get it delivered, or collect from your nearest branch.</p></div></div>
+    <div class="feature"><span class="feature__icon"><span data-i="calendar"></span></span><div><h4>Schedule for later</h4><p>Pick the day and time slot that suits you.</p></div></div>
+    <div class="feature"><span class="feature__icon"><span data-i="gift"></span></span><div><h4>Send as a gift</h4><p>Prices hidden, delivered to the recipient.</p></div></div>
+    <div class="feature"><span class="feature__icon"><span data-i="coins"></span></span><div><h4>Earn points</h4><p>Every order earns points you can turn into wallet credit.</p></div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Reviews</span><h2>What customers say</h2></div></div>
+    <div class="grid g-3">
+      <div class="review"><span class="stars"><span data-i="star"></span><span data-i="star"></span><span data-i="star"></span><span data-i="star"></span><span data-i="star"></span></span><p>“A customer review goes here. Keep it short, specific and real — two or three sentences work best.”</p><div class="review__who"><div data-ph="-" class="ph--round"></div><div><b>Customer name</b><div class="muted" style="font-size:13px">Verified buyer</div></div></div></div>
+      <div class="review"><span class="stars"><span data-i="star"></span><span data-i="star"></span><span data-i="star"></span><span data-i="star"></span><span data-i="star"></span></span><p>“Another testimonial about delivery speed, packaging or product quality. Real names build trust.”</p><div class="review__who"><div data-ph="-" class="ph--round"></div><div><b>Customer name</b><div class="muted" style="font-size:13px">Verified buyer</div></div></div></div>
+      <div class="review"><span class="stars"><span data-i="star"></span><span data-i="star"></span><span data-i="star"></span><span data-i="star"></span><span data-i="star"></span></span><p>“A third review. Swap these with reviews pulled from your platform or Google reviews.”</p><div class="review__who"><div data-ph="-" class="ph--round"></div><div><b>Customer name</b><div class="muted" style="font-size:13px">Verified buyer</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section--tight" style="padding-bottom:64px">
+  <div class="container">
+    <div class="panel" style="display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:var(--brand-50);border-color:var(--brand-100)">
+      <div><span class="eyebrow">For store owners</span><h3 style="font-size:24px">Make this template yours in seconds</h3><p class="muted" style="margin-top:6px">Pick a preset, set your own brand colours, switch to dark mode, change corners and fonts — then copy the CSS tokens.</p></div>
+      <button class="btn btn--primary btn--lg" data-open-theme><span data-i="palette" class="i-18"></span>Open customizer</button>
+    </div>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

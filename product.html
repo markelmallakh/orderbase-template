@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product — OrderBase</title>
+  <meta name="description" content="OrderBase demo store — Product.">
+  <meta name="theme-color" content="#4F46E5">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="product">
+<div id="site-header"></div>
+<main>
+<div class="container page-head" style="padding-bottom:0">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span data-i="right"></span><a href="shop.html">Shop</a><span data-i="right"></span><a data-p-cat href="shop.html"></a><span data-i="right"></span><span data-p-name></span></nav>
+</div>
+<div class="container">
+  <div class="pdp">
+    <div class="gallery">
+      <div class="gallery__thumbs" data-gallery-thumbs>
+        <button class="is-active" aria-label="Image 1"><div data-ph="-" data-ar="1 / 1"></div></button>
+        <button aria-label="Image 2"><div data-ph="-" data-ar="1 / 1"></div></button>
+        <button aria-label="Image 3"><div data-ph="-" data-ar="1 / 1"></div></button>
+        <button aria-label="Image 4"><div data-ph="-" data-ar="1 / 1"></div></button>
+      </div>
+      <div class="gallery__main" data-gallery-main><div data-ph="Product image 1" data-ar="4 / 5"></div></div>
+    </div>
+    <div>
+      <div class="row between"><span class="pill pill--brand" data-p-badge hidden></span><span class="stars" data-p-rating></span></div>
+      <h1 data-p-name></h1>
+      <p class="muted">A short product description: what it is, what it's made of and why it's special. One or two sentences pulled from your catalogue.</p>
+      <div class="pdp__price" data-p-price></div>
+      <div class="pdp__opts" data-p-opts></div>
+      <div class="pdp__buy">
+        <div class="qty"><button data-p-dec aria-label="Decrease"><span data-i="minus" class="i-18"></span></button><span data-p-qty>1</span><button data-p-inc aria-label="Increase"><span data-i="plus" class="i-18"></span></button></div>
+        <button class="btn btn--primary btn--lg" data-p-add><span data-i="bag" class="i-18"></span>Add to cart</button>
+        <button class="icon-btn" style="width:54px;height:54px;border:1.5px solid var(--line)" data-p-fav aria-label="Save to favourites"><span data-i="heart"></span></button>
+      </div>
+      <button class="btn btn--ink btn--lg btn--block" data-p-buy>Buy it now</button>
+      <div class="pdp__perks" style="margin-top:20px">
+        <div><span data-i="truck"></span>Free delivery on orders over 1,000 EGP</div>
+        <div><span data-i="store"></span>Pickup available from selected branches</div>
+        <div><span data-i="refresh"></span>Easy returns within 14 days</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="details">
+    <div class="ptabs" role="tablist"><button class="is-active" data-ptab>Description</button><button data-ptab>Ingredients / Materials</button><button data-ptab>Size guide</button><button data-ptab>Reviews</button></div>
+    <div class="ptab-panel" data-ptab-panel><p>Long product description placeholder. Tell the story behind the product, how it's made, and how customers use it. This area accepts rich text from your CMS.</p><ul style="margin-top:12px"><li>Key benefit or feature one</li><li>Key benefit or feature two</li><li>Key benefit or feature three</li></ul></div>
+    <div class="ptab-panel" data-ptab-panel hidden><p>List materials, ingredients, allergens or care instructions here.</p></div>
+    <div class="ptab-panel" data-ptab-panel hidden><p>Small — serves 2–4 · Medium — serves 6–8 · Large — serves 10–12. Replace with your own size chart.</p></div>
+    <div class="ptab-panel" data-ptab-panel hidden><div class="review"><span class="stars"><span data-i="star"></span><span data-i="star"></span><span data-i="star"></span><span data-i="star"></span><span data-i="star"></span></span><p>“Product review placeholder.”</p><b style="font-size:14px">Customer name</b></div></div>
+  </div>
+</div>
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>You may also like</h2><div class="rail-nav"><button data-rail-prev="#rail-rel" aria-label="Previous"><span data-i="left" class="i-18"></span></button><button data-rail-next="#rail-rel" aria-label="Next"><span data-i="right" class="i-18"></span></button></div></div>
+    <div class="rail" id="rail-rel" data-related data-shelf="best" data-limit="8"></div>
+  </div>
+</section>
+<div class="sticky-buy"><div style="flex:1"><b data-p-name style="display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></b><span class="price" data-sticky-price></span></div><button class="btn btn--primary" data-p-add>Add to cart</button></div>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

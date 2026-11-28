@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop — OrderBase</title>
+  <meta name="description" content="OrderBase demo store — Shop.">
+  <meta name="theme-color" content="#4F46E5">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="shop">
+<div id="site-header"></div>
+<main>
+<div class="container page-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span data-i="right"></span><a href="shop.html">Shop</a><span data-i="right" ></span><span data-crumb-cat hidden></span></nav>
+  <h1 data-shop-title>All products</h1>
+  <div class="tabs" data-cat-chips style="margin-top:18px"></div>
+</div>
+<section class="section--tight">
+  <div class="container shop">
+    <aside class="filters" aria-label="Filters">
+      <div class="row between"><h4 style="margin:0;font-size:16px">Filters</h4><button class="link" style="font-size:13px" data-clear-filters>Clear all</button></div>
+      <div><h4>Category</h4><div data-filter-cats></div></div>
+      <div><h4>Price</h4><div class="range-row"><input class="input" type="number" min="0" placeholder="Min" data-min aria-label="Min price"><span class="muted">–</span><input class="input" type="number" min="0" placeholder="Max" data-max aria-label="Max price"></div></div>
+      <div><h4>Offers</h4><label class="check"><input type="checkbox" data-sale-only><span>On sale only</span></label></div>
+      <button class="btn btn--primary filter-btn" data-filters-toggle>Show results</button>
+    </aside>
+    <div>
+      <div class="toolbar">
+        <span class="muted" data-shop-count></span>
+        <div class="row">
+          <button class="btn btn--secondary btn--sm filter-btn" data-filters-toggle><span data-i="filter" class="i-16"></span>Filters</button>
+          <select class="select" data-sort aria-label="Sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option></select>
+        </div>
+      </div>
+      <div class="grid g-3" data-shop-grid></div>
+      <nav class="pager" aria-label="Pages"><a href="#" class="is-active">1</a><a href="#">2</a><a href="#">3</a><a href="#" aria-label="Next"><span data-i="right" class="i-16"></span></a></nav>
+    </div>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account — OrderBase</title>
+  <meta name="description" content="OrderBase demo store — Create account.">
+  <meta name="theme-color" content="#4F46E5">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="auth">
+<div id="site-header"></div>
+<main>
+<div class="auth">
+  <div class="auth__art"><div data-ph="Brand image" class="ph--dark"></div><div class="auth__quote"><h2>Join the club.</h2><p style="opacity:.85">Earn points on every order, save addresses and check out in seconds.</p></div></div>
+  <div class="auth__form"><div class="auth__box">
+<div><h1>Create account</h1><p class="muted" style="margin-top:6px">Already have one? <a class="link" href="login.html">Log in</a></p></div>
+<form class="stack" data-flow="my-account.html">
+  <div class="stack" data-flow-step data-flow-toast="We sent a code to your phone">
+    <div class="form-row"><label class="field"><span class="field__label">First name</span><input class="input" required placeholder="First name" autocomplete="given-name"></label><label class="field"><span class="field__label">Last name</span><input class="input" required placeholder="Last name" autocomplete="family-name"></label></div>
+    <label class="field"><span class="field__label">Email</span><input class="input" type="email" required placeholder="you@email.com" autocomplete="email"></label>
+    <label class="field"><span class="field__label">Phone</span><div class="phone"><span class="phone__code">🇪🇬 +20</span><input class="input" type="tel" required pattern="[0-9]{10}" title="10 digits" placeholder="1000000000"></div></label>
+    <label class="field"><span class="field__label">Password</span><span class="pass-wrap"><input class="input" id="reg-pass" type="password" required minlength="8" placeholder="At least 8 characters" autocomplete="new-password"><button type="button" data-pass-toggle aria-label="Show password"><span data-i="eye" class="i-18"></span></button></span><span class="strength" data-strength-for="#reg-pass"><span></span><span></span><span></span><span></span></span></label>
+    <label class="check"><input type="checkbox" required><span>I agree to the <a class="link" href="terms.html">Terms</a> and <a class="link" href="privacy.html">Privacy Policy</a></span></label>
+    <button class="btn btn--primary btn--lg btn--block">Create account</button>
+  </div>
+  <div class="stack" data-flow-step hidden data-flow-toast="Account verified — welcome!">
+    <div><h3 style="font-size:20px">Verify your phone</h3><p class="muted" style="font-size:14px;margin-top:4px">Enter the 4-digit code we sent. (Demo: any 4 digits.)</p></div>
+    <div class="otp"><input required inputmode="numeric" maxlength="1" aria-label="Digit 1"><input required inputmode="numeric" maxlength="1" aria-label="Digit 2"><input required inputmode="numeric" maxlength="1" aria-label="Digit 3"><input required inputmode="numeric" maxlength="1" aria-label="Digit 4"></div>
+    <button class="btn btn--primary btn--lg btn--block">Verify &amp; continue</button>
+    <div class="row between"><button type="button" class="link" style="font-size:13px" data-flow-back>Change details</button><button type="button" class="btn btn--ghost btn--sm" data-resend>Resend code</button></div>
+  </div>
+</form><div class="divider">or continue with</div>
+<div class="socials-login"><button type="button" class="btn btn--secondary"><span data-i="google" class="i-18"></span>Google</button><button type="button" class="btn btn--secondary"><span data-i="apple" class="i-18"></span>Apple</button></div></div></div>
+</div>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

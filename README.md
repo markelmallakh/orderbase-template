@@ -1,0 +1,89 @@
+# OrderBase Storefront — generic template
+
+A brand-free e-commerce storefront distilled from the OrderBase builds
+(Exception, Sale Sucre, Percaal). Plain **HTML + CSS + vanilla JS**: no build
+step, no framework, no Tailwind CDN. Every image is a theme-tinted placeholder
+and every colour is a token, so one click re-skins the whole site.
+
+```bash
+node serve.js          # → http://127.0.0.1:8899  (any static server works)
+```
+
+Start at `index.html`, or open `pages.html` for a map of every page.
+
+## What's included (28 pages)
+
+| Area | Pages |
+|---|---|
+| Shopping cycle | `index` · `shop` (filters, sort, `?cat=`) · `product` (`?id=`) · `cart` + cart drawer · `checkout` · `thank-you` |
+| My account | `my-account` (dashboard) · `-orders` · `-order` (`?id=`, live tracking) · `-addresses` · `-favorites` · `-wallet` · `-points` · `-vouchers` · `-profile` |
+| Auth | `login` · `register` (+ OTP) · `forgot-password` (+ OTP) · `reset-password` |
+| Content | `about` · `branches` · `contact` · `faqs` · `terms` · `privacy` · `returns` · `404` · `pages` |
+
+## The theme customizer (the feature you sell)
+
+The floating **Customize** button opens a panel with:
+
+- 8 colour presets plus custom **brand** and **accent** pickers (hex input too)
+- **Light / Dark** mode
+
+The choice is saved per visitor in `localStorage` (`ob-theme`) and applied by
+`assets/theme.js` before first paint, so there's no flash.
+Text colour on brand buttons is picked automatically for contrast.
+
+**To ship one fixed brand:** set `DEFAULT` in `assets/theme.js` (or edit the
+TOKENS block of `styles.css`) and remove the
+`initThemePanel()` call in `app.js`.
+
+## Files
+
+```
+assets/theme.js    presets + token application (loaded in <head>)
+assets/styles.css  TOKENS block on top; every rule below uses tokens only
+assets/app.js      CONFIG + DATA → STORE → UI helpers → SHELL → PAGES
+serve.js           zero-dependency static server
+```
+
+Header, footer, cart drawer, search, location picker and toasts are injected by
+`app.js` into `#site-header` / `#site-footer`, so the shell is written once.
+Each page runs its init function from `<body data-page="…">`. Account pages
+add `data-account="…"`, which builds the sidebar and mobile tabs.
+
+## Customising the store
+
+Everything store-specific lives at the top of `assets/app.js`:
+
+- `CONFIG`: brand name, `logo` / `logoDark` (image paths that replace the text logo), currency, delivery fee, free-delivery threshold, phone, announcement bar
+- `PROMO_CODES`: `WELCOME10` (10%), `SAVE50` (50 off), `VIP20` (20%). Keep these in sync with the announcement.
+- `WALLET_VOUCHERS`: `GIFT100` / `GIFT250` / `GIFT500` top-ups on the wallet page
+- `CATEGORIES`, `PRODUCTS`, `STORE_TREE` (pickup branches), `GEO` (City → Area → District), `SLOTS`, `ORDERS`, `VOUCHERS`, `TIERS`
+
+**Images:** each placeholder is a `.ph` box that owns the aspect ratio. Put an
+`<img>` inside it (it's absolutely positioned with `object-fit: cover`), or
+replace `ph()` calls in `cardHTML()` with real image URLs.
+
+## Checkout (OrderBase blueprint)
+
+Two steps, shipping then payment, with a sticky summary:
+
+- Option rows (`data-optgroup` / `data-opt` / `data-opens` / `data-opt-meta`) for shipping type, date and payment
+- **Pickup** opens the store picker (City → Area → branch; empty areas say so)
+- **Schedule for later** opens a 7-day strip plus time slots (past and full slots are disabled)
+- **Gift order**: recipient fields become required; pickup and COD are dimmed with the reason shown in red, and the selection auto-switches. Everything is restored when gifting is turned off.
+- **Promo**: an invalid code shakes and suggests a valid one; a valid code shows confetti and a discount row
+- **Order note** and **wallet toggle**
+- `syncSummary()` is the **only** place totals are calculated:
+  `afterPromo = max(0, sub + delivery − promo)`, `wallet = min(balance, afterPromo)`
+- Step 1 validates every visible field before continuing; the stepper only lets you go back.
+- Placing an order deducts the wallet, adds points, and stores the order for the thank-you page.
+
+Demo-only spots to wire to a backend: form submits (`data-demo-form`), card
+fields, promo validation, store and slot availability, auth/OTP.
+
+## House rules
+
+1. Every colour is a token. Never hard-code a hex below the TOKENS block.
+2. Selected state = ink border, not the brand colour.
+3. The brand colour means action. Success and error colours never re-theme.
+4. Unavailable ≠ hidden: dim it and say why.
+5. Sticky elements need `overflow: clip` on ancestors, never `hidden`.
