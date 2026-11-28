@@ -17,49 +17,43 @@
 <body data-page="home">
 <div id="site-header"></div>
 <main>
-<section class="hero">
-  <div class="container">
-    <div class="hero__slides">
-      <div class="hero__slide">
-        <div class="hero__inner">
-          <div>
-            <span class="eyebrow">New collection · 2026</span>
-            <h1>Your headline goes here, big and bold.</h1>
-            <p class="lead">A supporting line about your brand, your best product or this season's offer. Keep it under two lines.</p>
-            <div class="row wrap"><a href="shop.html" class="btn btn--primary btn--lg">Shop now <span data-i="arrow" class="i-18"></span></a><a href="about.html" class="btn btn--secondary btn--lg">Our story</a></div>
-            <div class="hero__trust">
-              <div><span data-i="truck" class="i-24"></span><span><b>Fast delivery</b>Same-day in your city</span></div>
-              <div><span data-i="shield" class="i-24"></span><span><b>Secure payment</b>Card, wallet or cash</span></div>
-            </div>
-          </div>
-          <div class="hero__media"><div data-ph="Hero image 1200×960" data-ar="5 / 4"></div></div>
-        </div>
-      </div>
-      <div class="hero__slide">
-        <div class="hero__inner">
-          <div>
-            <span class="eyebrow">Limited offer</span>
-            <h1>Second slide — promote a sale or a drop.</h1>
-            <p class="lead">Use the code <b>WELCOME10</b> at checkout for 10% off your first order. Swap this copy from the CMS.</p>
-            <div class="row wrap"><a href="shop.html?cat=best" class="btn btn--primary btn--lg">Shop best sellers</a></div>
-          </div>
-          <div class="hero__media"><div data-ph="Campaign image 1200×960" data-ar="5 / 4" class="ph--dark"></div></div>
-        </div>
-      </div>
-      <div class="hero__slide">
-        <div class="hero__inner">
-          <div>
-            <span class="eyebrow">Gifting</span>
-            <h1>Third slide — send a gift in two taps.</h1>
-            <p class="lead">Gift orders hide prices from the invoice and deliver straight to the recipient.</p>
-            <div class="row wrap"><a href="shop.html?cat=gifts" class="btn btn--primary btn--lg">Explore gifts</a></div>
-          </div>
-          <div class="hero__media"><div data-ph="Gift image 1200×960" data-ar="5 / 4"></div></div>
+<section class="hero" aria-roledescription="carousel" aria-label="Featured">
+  <div class="hero__slides">
+    <div class="hero__slide is-active" role="group" aria-roledescription="slide">
+      <div class="hero__bg"><div data-ph="Campaign image 1920×800" data-ar="auto" class="ph--dark ph--flat"></div></div>
+      <div class="container hero__content">
+        <span class="eyebrow">The Winter Edit · New in</span>
+        <h1>Layers that keep up with your day.</h1>
+        <p class="lead">Knitwear, outerwear and everyday basics, just landed. Free delivery on orders over 1,000 EGP.</p>
+        <div class="row wrap"><a href="shop.html?cat=new" class="btn btn--light btn--lg">Shop the edit <span data-i="arrow" class="i-18"></span></a><a href="shop.html" class="btn btn--glass btn--lg">View all</a></div>
+        <div class="hero__trust">
+          <div><span data-i="truck" class="i-24"></span><span><b>Fast delivery</b>Same-day in your city</span></div>
+          <div><span data-i="shield" class="i-24"></span><span><b>Secure payment</b>Card, wallet or cash</span></div>
         </div>
       </div>
     </div>
-    <div class="hero__dots"></div>
+    <div class="hero__slide" role="group" aria-roledescription="slide">
+      <div class="hero__bg"><div data-ph="Sale banner 1920×800" data-ar="auto" class="ph--dark ph--flat"></div></div>
+      <div class="container hero__content">
+        <span class="eyebrow">Black Friday · Ends Sunday</span>
+        <h1>Up to 40% off our best sellers.</h1>
+        <p class="lead">The biggest sale of the year is live. First order? Take an extra 10% with code <b>WELCOME10</b>.</p>
+        <div class="row wrap"><a href="shop.html?cat=best" class="btn btn--light btn--lg">Shop the sale <span data-i="arrow" class="i-18"></span></a><a href="faqs.html" class="btn btn--glass btn--lg">Sale terms</a></div>
+      </div>
+    </div>
+    <div class="hero__slide" role="group" aria-roledescription="slide">
+      <div class="hero__bg"><div data-ph="Gift guide image 1920×800" data-ar="auto" class="ph--dark ph--flat"></div></div>
+      <div class="container hero__content">
+        <span class="eyebrow">The Gift Guide</span>
+        <h1>Gifts they'll love, delivered to their door.</h1>
+        <p class="lead">Ready-made gift boxes from 250 EGP. We leave prices off the invoice and add your note by hand.</p>
+        <div class="row wrap"><a href="shop.html?cat=gifts" class="btn btn--light btn--lg">Find a gift <span data-i="arrow" class="i-18"></span></a></div>
+      </div>
+    </div>
   </div>
+  <button type="button" class="hero__arrow hero__arrow--prev" data-hero-prev aria-label="Previous slide"><span data-i="left" class="i-24"></span></button>
+  <button type="button" class="hero__arrow hero__arrow--next" data-hero-next aria-label="Next slide"><span data-i="right" class="i-24"></span></button>
+  <div class="container hero__nav"><div class="hero__dots"></div></div>
 </section>
 
 <section class="section--tight">
