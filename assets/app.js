@@ -109,6 +109,18 @@
     Giza: { "Sheikh Zayed": ["District 1", "District 2", "Beverly Hills"], "6th of October": ["District 1", "Hosary"] },
     Alexandria: { Smouha: ["Smouha"], Gleem: ["Gleem", "San Stefano"] }
   };
+  // Approximate centre of each district, used by "Use my current location" to snap the
+  // device position to the nearest area we deliver to. Replace with your own zones.
+  var GEO_POINTS = [
+    ["Cairo", "New Cairo", "Fifth Settlement", 30.008, 31.428], ["Cairo", "New Cairo", "First Settlement", 30.059, 31.450], ["Cairo", "New Cairo", "Rehab", 30.058, 31.491],
+    ["Cairo", "Maadi", "Degla", 29.960, 31.262], ["Cairo", "Maadi", "Sarayat", 29.963, 31.249], ["Cairo", "Maadi", "Old Maadi", 29.957, 31.256],
+    ["Cairo", "Zamalek", "North Zamalek", 30.069, 31.220], ["Cairo", "Zamalek", "South Zamalek", 30.057, 31.223],
+    ["Cairo", "Heliopolis", "Korba", 30.090, 31.322], ["Cairo", "Heliopolis", "Almaza", 30.084, 31.343],
+    ["Giza", "Sheikh Zayed", "District 1", 30.044, 30.982], ["Giza", "Sheikh Zayed", "District 2", 30.050, 30.975], ["Giza", "Sheikh Zayed", "Beverly Hills", 30.064, 30.986],
+    ["Giza", "6th of October", "District 1", 29.957, 30.928], ["Giza", "6th of October", "Hosary", 29.974, 30.946],
+    ["Alexandria", "Smouha", "Smouha", 31.214, 29.944], ["Alexandria", "Gleem", "Gleem", 31.240, 29.963], ["Alexandria", "Gleem", "San Stefano", 31.245, 29.967]
+  ];
+  var SERVICE_RADIUS_KM = 30;
   var SLOTS = ["10:00 AM – 12:00 PM", "12:00 PM – 2:00 PM", "2:00 PM – 4:00 PM", "4:00 PM – 6:00 PM", "6:00 PM – 8:00 PM", "8:00 PM – 10:00 PM"];
 
   var ORDER_STATUSES = ["Placed", "Preparing", "On the way", "Delivered"];
@@ -323,6 +335,7 @@
   }
   function closeOverlay() {
     if (openEl) openEl.classList.remove("is-open");
+    document.body.classList.remove("loc-pop");
     openEl = null;
     var b = $(".backdrop");
     if (b) b.classList.remove("is-open");
@@ -354,18 +367,21 @@
     }
     var here = location.pathname.split("/").pop() || "index.html";
     var nav = NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[0] === here ? ' class="is-active"' : "") + ">" + n[1] + "</a>"; }).join("");
+    var locBtn = function (cls) { return '<button class="' + cls + '" data-open="location" aria-haspopup="dialog">' + icon("pin", "i-16") + '<span>Deliver to <b data-loc-label>New Cairo</b></span>' + icon("down", "i-16") + "</button>"; };
     mount.outerHTML =
       '<div class="announce">' + CONFIG.announcement + "</div>" +
       '<header class="header"><div class="container header__bar">' +
       '<button class="icon-btn hamburger" data-open="menu" aria-label="Open menu">' + icon("menu") + "</button>" +
-      logoHTML() + '<nav class="nav" aria-label="Main">' + nav + "</nav>" +
+      logoHTML() + locBtn("header__loc") +
       '<div class="header__actions">' +
-      '<button class="header__loc" data-open="location">' + icon("pin", "i-16") + '<span>Deliver to <b data-loc-label>New Cairo</b></span></button>' +
       '<button class="icon-btn" data-open="search" aria-label="Search">' + icon("search") + "</button>" +
       '<a class="icon-btn hide-xs" href="my-account-favorites.html" aria-label="Favourites">' + icon("heart") + '<span class="badge-count" data-fav-count></span></a>' +
       '<a class="icon-btn" href="my-account.html" aria-label="My account">' + icon("user") + "</a>" +
       '<button class="icon-btn" data-open="cart" aria-label="Cart">' + icon("bag") + '<span class="badge-count" data-cart-count></span></button>' +
-      "</div></div></header>";
+      "</div></div>" +
+      '<nav class="header__nav" aria-label="Main"><div class="container nav">' + nav + "</div></nav>" +
+      '<div class="header__locbar">' + locBtn("header__locbar-btn container") + "</div>" +
+      "</header>";
   }
   function renderFooter() {
     var mount = $("#site-footer");
@@ -401,8 +417,11 @@
       // Search
       '<div class="modal search-modal" data-overlay="search" role="dialog" aria-label="Search"><div class="search-box">' + icon("search") + '<input type="search" placeholder="Search products…" data-search-input aria-label="Search products" /><button class="icon-btn" data-close aria-label="Close">' + icon("close") + '</button></div><div class="search-results" data-search-results></div></div>' +
       // Location
-      '<div class="modal" data-overlay="location" role="dialog" aria-label="Delivery location"><div class="modal__head"><h3>Where should we deliver?</h3><button class="icon-btn" data-close aria-label="Close">' + icon("close") + '</button></div><div class="modal__body stack">' +
-      '<p class="muted" style="font-size:14px">Prices, branches and delivery slots depend on your area.</p>' +
+      '<div class="modal modal--loc" data-overlay="location" role="dialog" aria-label="Delivery location"><div class="modal__head"><h3>Where should we deliver?</h3><button class="icon-btn" data-close aria-label="Close">' + icon("close") + '</button></div><div class="modal__body stack">' +
+      '<p class="muted" style="font-size:14px">Products, prices and delivery slots depend on your area.</p>' +
+      '<button type="button" class="loc-detect" data-loc-detect>' + icon("pin", "i-18") + '<span><b>Use my current location</b><small>We’ll find the nearest area we deliver to</small></span>' + icon("right", "i-16") + "</button>" +
+      '<p class="loc-hint" data-loc-hint hidden></p>' +
+      '<div class="loc-or"><span>or choose your area</span></div>' +
       '<label class="field"><span class="field__label">City</span><select class="select" data-geo-city>' + cities + '</select></label>' +
       '<label class="field"><span class="field__label">Area</span><select class="select" data-geo-area></select></label>' +
       '<label class="field"><span class="field__label">District</span><select class="select" data-geo-district></select></label>' +
@@ -449,6 +468,37 @@
       var saved = load("location", { city: "Cairo", area: "New Cairo", district: "Fifth Settlement" });
       g.set(saved.city, saved.area, saved.district);
       $$("[data-loc-label]").forEach(function (el) { el.textContent = saved.area; });
+      // Desktop: a dropdown anchored under the "Deliver to" pill. Mobile: the bottom sheet.
+      loc.addEventListener("overlay:open", function () {
+        var pill = $$(".header__loc, .header__locbar-btn").filter(function (b) { return b.offsetParent; })[0];
+        var pop = pill && matchMedia("(min-width: 768px)").matches && pill.classList.contains("header__loc");
+        loc.classList.toggle("modal--pop", !!pop);
+        document.body.classList.toggle("loc-pop", !!pop);
+        if (pop) { var r = pill.getBoundingClientRect(); loc.style.setProperty("--pop-x", Math.max(16, Math.min(r.left, innerWidth - 426)) + "px"); loc.style.setProperty("--pop-y", r.bottom + 10 + "px"); }
+        hint.hidden = true;
+      });
+      var hint = $("[data-loc-hint]", loc), detectBtn = $("[data-loc-detect]", loc), detectLabel = $("b", detectBtn);
+      function km(a1, o1, a2, o2) {
+        var R = 6371, rad = Math.PI / 180, dA = (a2 - a1) * rad, dO = (o2 - o1) * rad;
+        var x = Math.sin(dA / 2) * Math.sin(dA / 2) + Math.cos(a1 * rad) * Math.cos(a2 * rad) * Math.sin(dO / 2) * Math.sin(dO / 2);
+        return 2 * R * Math.asin(Math.sqrt(x));
+      }
+      function say(msg, ok) { hint.textContent = msg; hint.hidden = false; hint.classList.toggle("is-ok", !!ok); }
+      detectBtn.addEventListener("click", function () {
+        if (!navigator.geolocation) { say("This browser can’t share a location — choose your area below."); return; }
+        detectBtn.disabled = true; detectLabel.textContent = "Finding your area…";
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          detectBtn.disabled = false; detectLabel.textContent = "Use my current location";
+          var best = null;
+          GEO_POINTS.forEach(function (p) { var d = km(pos.coords.latitude, pos.coords.longitude, p[3], p[4]); if (!best || d < best.d) best = { p: p, d: d }; });
+          if (!best || best.d > SERVICE_RADIUS_KM) { say("You’re outside our delivery zones for now — choose an area below to browse."); return; }
+          g.set(best.p[0], best.p[1], best.p[2]);
+          say("Found you near " + best.p[2] + ", " + best.p[1] + " (" + (best.d < 1 ? Math.round(best.d * 1000) + " m" : best.d.toFixed(1) + " km") + "). Confirm or change it below.", true);
+        }, function (err) {
+          detectBtn.disabled = false; detectLabel.textContent = "Use my current location";
+          say(err && err.code === 1 ? "Location access is off — choose your area below and we’ll remember it." : "Couldn’t get your location — choose your area below.");
+        }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 });
+      });
       $("[data-loc-confirm]", loc).addEventListener("click", function () {
         var v = { city: $("[data-geo-city]", loc).value, area: $("[data-geo-area]", loc).value, district: $("[data-geo-district]", loc).value };
         persist("location", v);
@@ -1370,18 +1420,41 @@
     var main = $("[data-account-main]");
     if (!main) return;
     var nav = ACCT_NAV.map(function (n) {
-      var extra = n[0] === "wallet" ? '<span class="pill" data-side-wallet>' + money(Store.wallet()) + "</span>" : n[0] === "vouchers" ? '<span class="pill pill--brand">' + VOUCHERS.filter(function (v) { return !v.used; }).length + "</span>" : "";
-      return '<a href="' + n[1] + '"' + (n[0] === sec ? ' class="is-active" aria-current="page"' : "") + ">" + icon(n[3], "i-18") + n[2] + extra + "</a>";
+      var extra = navExtra(n[0]);
+      return '<a href="' + n[1] + '" data-nav="' + n[0] + '"' + (n[0] === sec ? ' class="is-active" aria-current="page"' : "") + ">" + icon(n[3], "i-18") + n[2] + extra + "</a>";
     }).join("");
     var wrap = document.createElement("div");
     wrap.className = "container acct";
     wrap.innerHTML = '<aside class="acct__side"><div class="acct__user"><span class="avatar">' + initials() + "</span><div><b>" + USER.first + " " + USER.last + "</b><small>" + USER.email + '</small></div></div><nav class="acct__nav">' + nav + '<hr><a href="login.html" class="acct__logout">' + icon("logout", "i-18") + "Log out</a></nav></aside>";
-    var tabs = '<nav class="acct-tabs" aria-label="Account sections">' + ACCT_NAV.map(function (n) { return '<a class="chip' + (n[0] === sec ? " is-active" : "") + '" href="' + n[1] + '">' + icon(n[3], "i-16") + n[2] + "</a>"; }).join("") + "</nav>";
+    var tabs = '<nav class="acct-tabs" aria-label="Account sections">' + ACCT_NAV.map(function (n) { return '<a class="chip' + (n[0] === sec ? " is-active" : "") + '" href="' + n[1] + '" data-nav="' + n[0] + '">' + icon(n[3], "i-16") + n[2] + navExtra(n[0]) + "</a>"; }).join("") + "</nav>";
     main.parentNode.insertBefore(wrap, main);
     main.insertAdjacentHTML("afterbegin", tabs);
     wrap.appendChild(main);
     main.classList.add("acct__main");
     on("wallet", function () { $$("[data-side-wallet]").forEach(function (el) { el.textContent = money(Store.wallet()); }); });
+    on("points", function () { $$("[data-side-points]").forEach(function (el) { el.textContent = Store.points().toLocaleString(); }); });
+  }
+  function navExtra(key) {
+    if (key === "wallet") return '<span class="pill" data-side-wallet>' + money(Store.wallet()) + "</span>";
+    if (key === "points") return '<span class="pill" data-side-points>' + Store.points().toLocaleString() + "</span>";
+    if (key === "vouchers") return '<span class="pill pill--brand">' + VOUCHERS.filter(function (v) { return !v.used; }).length + "</span>";
+    return "";
+  }
+  // Count a number up/down inside every matching element (used after redeeming)
+  function countTo(sel, from, to, fmt) {
+    var els = $$(sel), t0 = null, dur = 900;
+    if (!els.length) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { els.forEach(function (el) { el.textContent = fmt(to); }); return; }
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3), v = from + (to - from) * e;
+      els.forEach(function (el) { el.textContent = fmt(k < 1 ? Math.round(v) : to); });
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function flashNav(key) {
+    $$('[data-nav="' + key + '"]').forEach(function (el) { el.classList.remove("is-flash"); void el.offsetWidth; el.classList.add("is-flash"); });
   }
 
   Pages.account = function () {
@@ -1506,20 +1579,56 @@
         $("[data-tier-bar]").style.width = (nxt ? ((pts - cur.from) / (nxt.from - cur.from)) * 100 : 100) + "%";
         $("[data-tiers]").innerHTML = TIERS.map(function (t) { return '<div class="tier-card' + (t === cur ? " is-current" : "") + '">' + (t === cur ? '<span class="pill pill--brand">Current</span>' : '<span class="muted">from ' + t.from.toLocaleString() + "</span>") + "<b>" + t.name + '</b><span class="muted">' + t.perk + "</span></div>"; }).join("");
       }
-      $("[data-convert]").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var n = +$("input", e.target).value;
-        if (!n || n < 100 || n % 100) { toast("Convert in steps of 100 points", "error"); return; }
-        if (n > Store.points()) { toast("You don’t have enough points", "error"); return; }
-        var val = n / CONFIG.pointsPerCurrency;
-        Store.setPoints(Store.points() - n);
-        Store.setWallet(Store.wallet() + val);
-        Store.addTx(n + " points converted", val);
-        e.target.reset(); paint(); toast(money(val) + " moved to your wallet");
+      // ---- Redeem points → wallet ----
+      var STEP = 100, rate = CONFIG.pointsPerCurrency, modal = $('[data-modal="redeem"]');
+      var inp = $("[data-rd-input]", modal), all = $("[data-rd-all]", modal), err = $("[data-rd-error]", modal), confirmBtn = $("[data-rd-confirm]", modal);
+      function maxPts() { return Math.floor(Store.points() / STEP) * STEP; }
+      function sync() {
+        var max = maxPts(), n = all.checked ? max : Math.max(0, Math.floor(+inp.value || 0));
+        if (all.checked) inp.value = max;
+        inp.disabled = all.checked;
+        var msg = "";
+        if (!max) msg = "You need at least " + STEP + " points to redeem.";
+        else if (n && n % STEP) msg = "Redeem in steps of " + STEP + " points.";
+        else if (n > max) msg = "You can redeem up to " + max.toLocaleString() + " points.";
+        err.textContent = msg; err.hidden = !msg;
+        var ok = !msg && n >= STEP;
+        confirmBtn.disabled = !ok;
+        confirmBtn.textContent = ok ? "Redeem " + money(n / rate) : "Redeem";
+        return ok ? n : 0;
+      }
+      function openRedeem() {
+        var max = maxPts();
+        $("[data-rd-max-pts]", modal).textContent = max.toLocaleString();
+        $("[data-rd-max-val]", modal).textContent = money(max / rate);
+        $("[data-rd-all-pts]", modal).textContent = max.toLocaleString();
+        $("[data-rd-all-val]", modal).textContent = money(max / rate);
+        $("[data-rd-rate]", modal).textContent = money(STEP / rate);
+        inp.max = max; inp.value = Math.min(500, max) || ""; all.checked = false;
+        sync(); openOverlay("redeem");
+        setTimeout(function () { inp.focus(); inp.select(); }, 60);
+      }
+      $("[data-redeem-open]").addEventListener("click", openRedeem);
+      inp.addEventListener("input", sync);
+      all.addEventListener("change", sync);
+      $("[data-redeem-form]").addEventListener("submit", function (e) { e.preventDefault(); confirmBtn.click(); });
+      confirmBtn.addEventListener("click", function () {
+        var n = sync(); if (!n) return;
+        var val = n / rate, oldPts = Store.points(), oldWallet = Store.wallet();
+        Store.setPoints(oldPts - n);
+        Store.setWallet(oldWallet + val);
+        Store.addTx(n.toLocaleString() + " points redeemed", val);
+        closeOverlay(); paint();
+        countTo("[data-side-wallet]", oldWallet, oldWallet + val, money);
+        countTo("[data-side-points]", oldPts, oldPts - n, function (v) { return v.toLocaleString(); });
+        countTo("[data-points-amt]", oldPts, oldPts - n, function (v) { return v.toLocaleString(); });
+        flashNav("wallet");
+        var r = $("[data-redeem-open]").getBoundingClientRect(); confetti(r.left + r.width / 2, r.top);
+        toast(money(val) + " added to your wallet");
       });
       $("[data-points-history]").innerHTML = [
-        { t: "Order #100231", a: 1250, d: "Nov 12, 2026" }, { t: "Order #100198", a: 1890, d: "Oct 30, 2026" }, { t: "Converted to wallet", a: -600, d: "Aug 22, 2026" }, { t: "Birthday bonus", a: 200, d: "Jan 01, 2026" }
-      ].map(function (x) { return '<div class="tx"><span class="tx__icon ' + (x.a > 0 ? "tx__icon--in" : "tx__icon--out") + '">' + icon(x.a > 0 ? "plus" : "minus", "i-18") + '</span><div class="tx__body">' + x.t + "<small>" + x.d + '</small></div><span class="tx__amt ' + (x.a > 0 ? "text-success" : "text-error") + '">' + (x.a > 0 ? "+" : "") + x.a.toLocaleString() + " pts</span></div>"; }).join("");
+        { t: "Order #100231", a: 1250, d: "Nov 12, 2026" }, { t: "Order #100198", a: 1890, d: "Oct 30, 2026" }, { t: "Redeemed to wallet", a: -600, d: "Aug 22, 2026" }, { t: "Birthday bonus", a: 200, d: "Jan 01, 2026" }
+      ].map(function (x) { return '<div class="tx"><span class="tx__icon ' + (x.a > 0 ? "tx__icon--in" : "tx__icon--out") + '">' + icon(x.a > 0 ? "plus" : "minus", "i-18") + '</span><div class="tx__body">' + x.t + "<small>" + x.d + '</small></div><span class="tx__amt ' + (x.a > 0 ? "text-success" : "text-error") + '">' + (x.a > 0 ? "+" : "") + x.a.toLocaleString() + " points</span></div>"; }).join("");
       paint();
     },
     vouchers: function () {

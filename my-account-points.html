@@ -20,19 +20,47 @@
 <div data-account-main>
   <div class="acct__title"><h1>Loyalty points</h1></div>
 
-<div class="grid g-2" style="align-items:stretch">
-  <div class="stat stat--brand" style="padding:24px"><span class="stat__icon"><span data-i="coins"></span></span><b style="font-size:36px"><span data-points-amt></span> pts</b><small>Worth <span data-points-value></span> in wallet credit</small></div>
-  <div class="panel tier"><div class="row between"><span class="muted" style="font-size:13px">Current tier</span><span class="pill pill--brand" data-tier-name></span></div><div class="tier__bar"><span data-tier-bar></span></div><p style="font-size:14px" data-tier-next></p></div>
+<div class="pts-card">
+  <div class="pts-card__top">
+    <div class="pts-card__bal">
+      <span class="stat__icon"><span data-i="coins"></span></span>
+      <div><b><span data-points-amt></span> points</b><small>Worth <span data-points-value></span> in wallet credit</small></div>
+    </div>
+    <button type="button" class="btn btn--light btn--lg" data-redeem-open><span data-i="wallet" class="i-18"></span>Redeem</button>
+  </div>
+  <div class="pts-card__tier">
+    <div class="row between"><span>Current tier</span><span class="pts-card__pill" data-tier-name></span></div>
+    <div class="tier__bar tier__bar--on-brand"><span data-tier-bar></span></div>
+    <p data-tier-next></p>
+  </div>
 </div>
 <div class="panel"><div class="panel__head"><h3>Tiers &amp; perks</h3></div><div class="tiers" data-tiers></div></div>
-<div class="grid g-2" style="align-items:start">
-  <div class="panel"><div class="panel__head"><h3>Convert to wallet</h3></div><p class="muted" style="font-size:14px;margin-bottom:14px">100 points = 10 EGP. Converted credit moves to your wallet instantly.</p>
-    <form class="row" data-convert><input class="input" type="number" min="100" step="100" required placeholder="e.g. 500" aria-label="Points to convert" style="flex:1"><button class="btn btn--primary">Convert</button></form></div>
-  <div class="panel"><div class="panel__head"><h3>History</h3></div><div data-points-history></div></div>
-</div>
+<div class="panel"><div class="panel__head"><h3>History</h3></div><div data-points-history></div></div>
 
 </div>
 </main>
+<div class="modal" data-modal="redeem" role="dialog" aria-label="Redeem points">
+  <div class="modal__head"><h3>Redeem points</h3><button type="button" class="icon-btn" data-close aria-label="Close"><span data-i="close"></span></button></div>
+  <form class="modal__body redeem" data-redeem-form novalidate>
+    <div class="redeem__avail">
+      <div><small>Available to redeem</small><b><span data-rd-max-pts></span> points</b></div>
+      <span class="redeem__eq">=</span>
+      <div><small>Wallet value</small><b data-rd-max-val></b></div>
+    </div>
+    <label class="field"><span class="field__label">Points to redeem</span>
+      <div class="redeem__input"><input class="input" type="number" inputmode="numeric" min="100" step="100" data-rd-input aria-describedby="rd-hint"><span>points</span></div>
+      <span class="field__hint" id="rd-hint">In steps of 100 · 100 points = <span data-rd-rate></span></span>
+    </label>
+    <label class="toggle-card">
+      <span class="toggle-card__icon"><span data-i="coins"></span></span>
+      <div class="toggle-card__body"><div class="toggle-card__title">Redeem all points</div><div class="toggle-card__sub"><span data-rd-all-pts></span> points → <b data-rd-all-val></b></div></div>
+      <span class="switch"><input type="checkbox" data-rd-all aria-label="Redeem all points"><span class="switch__track"></span></span>
+    </label>
+    <p class="field__hint text-error" data-rd-error hidden></p>
+  </form>
+  <div class="modal__foot"><button type="button" class="btn btn--secondary" data-close>Cancel</button><button type="button" class="btn btn--primary" data-rd-confirm>Redeem</button></div>
+</div>
+
 <div id="site-footer"></div>
 </body>
 </html>

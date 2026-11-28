@@ -56,7 +56,8 @@ Everything store-specific lives at the top of `assets/app.js`:
 - `CONFIG`: brand name, `logo` / `logoDark` (image paths that replace the text logo), currency, delivery fee, free-delivery threshold, phone, announcement bar
 - `PROMO_CODES`: `WELCOME10` (10%), `SAVE50` (50 off), `VIP20` (20%). Keep these in sync with the announcement.
 - `WALLET_VOUCHERS`: `GIFT100` / `GIFT250` / `GIFT500` top-ups on the wallet page
-- `CATEGORIES`, `PRODUCTS`, `STORE_TREE` (pickup branches), `GEO` (City → Area → District), `SLOTS`, `ORDERS`, `VOUCHERS`, `TIERS`
+- `CATEGORIES`, `PRODUCTS`, `STORE_TREE` (pickup branches), `GEO` (City → Area → District), `GEO_POINTS` + `SERVICE_RADIUS_KM` (district centres used by "Use my current location", which snaps to the nearest area without any map API), `SLOTS`, `ORDERS`, `VOUCHERS`, `TIERS`
+- `pointsPerCurrency`: the redeem rate (default 10 points = 1 EGP, redeemed in steps of 100 from the points page)
 
 **Images:** each placeholder is a `.ph` box that owns the aspect ratio. Put an
 `<img>` inside it (it's absolutely positioned with `object-fit: cover`), or
