@@ -335,7 +335,6 @@
   }
   function closeOverlay() {
     if (openEl) openEl.classList.remove("is-open");
-    document.body.classList.remove("loc-pop");
     openEl = null;
     var b = $(".backdrop");
     if (b) b.classList.remove("is-open");
@@ -367,12 +366,21 @@
     }
     var here = location.pathname.split("/").pop() || "index.html";
     var nav = NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[0] === here ? ' class="is-active"' : "") + ">" + n[1] + "</a>"; }).join("");
-    var locBtn = function (cls) { return '<button class="' + cls + '" data-open="location" aria-haspopup="dialog">' + icon("pin", "i-16") + '<span>Deliver to <b data-loc-label>New Cairo</b></span>' + icon("down", "i-16") + "</button>"; };
+    var locMenu = '<div class="locmenu" data-locmenu>' +
+      '<button type="button" class="locmenu__toggle" data-loc-toggle aria-haspopup="true" aria-expanded="false"><span class="locmenu__tag">Location</span>' + icon("truck", "i-18") +
+      '<span class="locmenu__text"><span data-loc-street>Street 9</span> <b data-loc-place>| New Cairo, Cairo</b></span></button>' +
+      '<form class="locmenu__panel" data-loc-form>' +
+      '<p class="locmenu__title">Choose your delivery location</p>' +
+      '<p class="loc-gate-only locmenu__copy">Stock differs by branch: pick your area and we’ll only show what we can deliver to you.</p>' +
+      '<p class="loc-hint" data-loc-hint hidden></p>' + geoRows(false) +
+      '<button type="submit" class="btn btn--primary btn--block">Confirm location</button></form></div>';
+    var locBar = '<div class="header__locbar"><div class="container"><button type="button" class="locbar" data-open="location">' + icon("truck", "i-18") +
+      '<span class="locbar__text"><small>Location</small> <b><span data-loc-street>Street 9</span> <span data-loc-place>| New Cairo, Cairo</span></b></span>' + icon("down", "i-16") + "</button></div></div>";
     mount.outerHTML =
       '<div class="announce">' + CONFIG.announcement + "</div>" +
       '<header class="header"><div class="container header__bar">' +
       '<button class="icon-btn hamburger" data-open="menu" aria-label="Open menu">' + icon("menu") + "</button>" +
-      logoHTML() + locBtn("header__loc") +
+      logoHTML() + locMenu +
       '<div class="header__actions">' +
       '<button class="icon-btn" data-open="search" aria-label="Search">' + icon("search") + "</button>" +
       '<a class="icon-btn hide-xs" href="my-account-favorites.html" aria-label="Favourites">' + icon("heart") + '<span class="badge-count" data-fav-count></span></a>' +
@@ -380,7 +388,7 @@
       '<button class="icon-btn" data-open="cart" aria-label="Cart">' + icon("bag") + '<span class="badge-count" data-cart-count></span></button>' +
       "</div></div>" +
       '<nav class="header__nav" aria-label="Main"><div class="container nav">' + nav + "</div></nav>" +
-      '<div class="header__locbar">' + locBtn("header__locbar-btn container") + "</div>" +
+      locBar +
       "</header>";
   }
   function renderFooter() {
@@ -416,20 +424,27 @@
       '<a href="faqs.html">FAQs' + icon("right", "i-16") + '</a></nav><div class="stack" style="margin-top:24px"><a class="btn btn--primary btn--block" href="login.html">Log in</a><a class="btn btn--secondary btn--block" href="register.html">Create account</a></div></div></aside>' +
       // Search
       '<div class="modal search-modal" data-overlay="search" role="dialog" aria-label="Search"><div class="search-box">' + icon("search") + '<input type="search" placeholder="Search products…" data-search-input aria-label="Search products" /><button class="icon-btn" data-close aria-label="Close">' + icon("close") + '</button></div><div class="search-results" data-search-results></div></div>' +
-      // Location
-      '<div class="modal modal--loc" data-overlay="location" role="dialog" aria-label="Delivery location"><div class="modal__head"><h3>Where should we deliver?</h3><button class="icon-btn" data-close aria-label="Close">' + icon("close") + '</button></div><div class="modal__body stack">' +
-      '<p class="muted" style="font-size:14px">Products, prices and delivery slots depend on your area.</p>' +
-      '<button type="button" class="loc-detect" data-loc-detect>' + icon("pin", "i-18") + '<span><b>Use my current location</b><small>We’ll find the nearest area we deliver to</small></span>' + icon("right", "i-16") + "</button>" +
-      '<p class="loc-hint" data-loc-hint hidden></p>' +
-      '<div class="loc-or"><span>or choose your area</span></div>' +
-      '<label class="field"><span class="field__label">City</span><select class="select" data-geo-city>' + cities + '</select></label>' +
-      '<label class="field"><span class="field__label">Area</span><select class="select" data-geo-area></select></label>' +
-      '<label class="field"><span class="field__label">District</span><select class="select" data-geo-district></select></label>' +
-      '</div><div class="modal__foot"><button class="btn btn--primary btn--block" data-loc-confirm>Confirm location</button></div></div>' +
+      // Location: bottom sheet on phones (the desktop picker is the header dropdown)
+      '<form class="modal modal--sheet" data-overlay="location" data-loc-form role="dialog" aria-label="Choose your location"><span class="sheet-handle" aria-hidden="true"></span>' +
+      '<div class="modal__head"><h3>Choose your location</h3><button type="button" class="icon-btn" data-close aria-label="Close">' + icon("close") + "</button></div>" +
+      '<div class="modal__body stack"><p class="loc-gate-only locmenu__copy">Stock differs by branch: pick your area and we’ll only show what we can deliver to you.</p><p class="loc-hint" data-loc-hint hidden></p>' +
+      geoRows(true) + '<button type="submit" class="btn btn--primary btn--block btn--lg">Confirm location</button></div></form>' +
+      // First visit: ask for location once, then fall back to the picker
+      '<div class="modal modal--welcome" data-overlay="welcome" role="dialog" aria-label="Allow location"><div class="wc">' +
+      '<span class="wc__art" aria-hidden="true"><i></i><i></i>' + icon("pin", "i-28") + "</span>" +
+      "<h2>Allow location for a better experience</h2>" +
+      "<p>We deliver from the branch nearest to you, and stock differs by branch. Share your location once and we’ll pick your area automatically.</p>" +
+      '<button type="button" class="btn btn--primary btn--block btn--lg" data-wc-allow>Allow location</button>' +
+      '<button type="button" class="wc__skip" data-wc-skip>I’ll choose my area</button></div></div>' +
       '<div class="toast-wrap" aria-live="polite"></div>'
     );
   }
 
+  function geoRows(stacked) {
+    var row = function (label, attr, opts) { return '<label class="locrow' + (stacked ? " locrow--stack" : "") + '"><span>' + label + '</span><select class="select" ' + attr + ">" + opts + "</select></label>"; };
+    return row("City", "data-geo-city", cityOptions()) + row("Area", "data-geo-area", "") + row("District", "data-geo-district", "");
+  }
+  function cityOptions() { return Object.keys(GEO).map(function (c) { return "<option>" + c + "</option>"; }).join(""); }
   // Cascading City → Area → District selects. Works for any container holding the three data attributes.
   function bindGeo(root, onChange) {
     var c = $("[data-geo-city]", root), a = $("[data-geo-area]", root), d = $("[data-geo-district]", root);
@@ -461,51 +476,86 @@
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeOverlay(); });
 
-    // Location
-    var loc = $('[data-overlay="location"]');
-    if (loc) {
-      var g = bindGeo(loc);
-      var saved = load("location", { city: "Cairo", area: "New Cairo", district: "Fifth Settlement" });
-      g.set(saved.city, saved.area, saved.district);
-      $$("[data-loc-label]").forEach(function (el) { el.textContent = saved.area; });
-      // Desktop: a dropdown anchored under the "Deliver to" pill. Mobile: the bottom sheet.
-      loc.addEventListener("overlay:open", function () {
-        var pill = $$(".header__loc, .header__locbar-btn").filter(function (b) { return b.offsetParent; })[0];
-        var pop = pill && matchMedia("(min-width: 768px)").matches && pill.classList.contains("header__loc");
-        loc.classList.toggle("modal--pop", !!pop);
-        document.body.classList.toggle("loc-pop", !!pop);
-        if (pop) { var r = pill.getBoundingClientRect(); loc.style.setProperty("--pop-x", Math.max(16, Math.min(r.left, innerWidth - 426)) + "px"); loc.style.setProperty("--pop-y", r.bottom + 10 + "px"); }
-        hint.hidden = true;
+    // Location — Exception pattern.
+    // Desktop: the header pill toggles a dropdown. Phones: the location card opens a bottom sheet.
+    // First visit: a one-time "Allow location" prompt. Detection snaps to the nearest district in
+    // GEO_POINTS (no map API); every failure lands on the manual picker, and dismissing the picker
+    // during that first visit accepts the default area, so an area is always resolved.
+    var DEFAULT_LOC = { city: "Cairo", area: "New Cairo", district: "Fifth Settlement" };
+    var locForms = $$("[data-loc-form]"), menu = $("[data-locmenu]");
+    var geos = locForms.map(function (f) { return bindGeo(f); });
+    function current() { return load("location", null) || DEFAULT_LOC; }
+    function paintLoc(v) {
+      $$("[data-loc-place]").forEach(function (el) { el.textContent = "| " + v.area + ", " + v.city; });
+      $$("[data-loc-street]").forEach(function (el) { el.textContent = v.district; });
+      $$("[data-loc-label]").forEach(function (el) { el.textContent = v.area; });
+    }
+    function fillForms(v) { geos.forEach(function (g) { if (g) g.set(v.city, v.area, v.district); }); }
+    function hint(msg) { $$("[data-loc-hint]").forEach(function (el) { el.textContent = msg || ""; el.hidden = !msg; }); }
+    function closeMenu() { if (menu) { menu.classList.remove("is-open"); $("[data-loc-toggle]", menu).setAttribute("aria-expanded", "false"); } }
+    function endGate() { document.body.classList.remove("loc-gate"); $(".backdrop").classList.remove("is-open"); document.body.classList.remove("no-scroll"); }
+    function commit(v, quiet) {
+      persist("location", v); paintLoc(v); fillForms(v); closeMenu(); endGate(); closeOverlay();
+      if (!quiet) toast("Delivering to " + v.area + ", " + v.city);
+    }
+    function openPicker() {
+      var desktop = menu && menu.offsetParent && matchMedia("(min-width: 768px)").matches;
+      if (desktop) { menu.classList.add("is-open"); $("[data-loc-toggle]", menu).setAttribute("aria-expanded", "true"); } else openOverlay("location");
+      if (document.body.classList.contains("loc-gate")) { $(".backdrop").classList.add("is-open"); document.body.classList.add("no-scroll"); }
+    }
+    function dismissGate() { if (document.body.classList.contains("loc-gate")) commit(current(), true); }
+    paintLoc(current()); fillForms(current());
+    locForms.forEach(function (f) {
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        commit({ city: $("[data-geo-city]", f).value, area: $("[data-geo-area]", f).value, district: $("[data-geo-district]", f).value });
       });
-      var hint = $("[data-loc-hint]", loc), detectBtn = $("[data-loc-detect]", loc), detectLabel = $("b", detectBtn);
-      function km(a1, o1, a2, o2) {
-        var R = 6371, rad = Math.PI / 180, dA = (a2 - a1) * rad, dO = (o2 - o1) * rad;
-        var x = Math.sin(dA / 2) * Math.sin(dA / 2) + Math.cos(a1 * rad) * Math.cos(a2 * rad) * Math.sin(dO / 2) * Math.sin(dO / 2);
-        return 2 * R * Math.asin(Math.sqrt(x));
-      }
-      function say(msg, ok) { hint.textContent = msg; hint.hidden = false; hint.classList.toggle("is-ok", !!ok); }
-      detectBtn.addEventListener("click", function () {
-        if (!navigator.geolocation) { say("This browser can’t share a location — choose your area below."); return; }
-        detectBtn.disabled = true; detectLabel.textContent = "Finding your area…";
+    });
+    if (menu) {
+      $("[data-loc-toggle]", menu).addEventListener("click", function () {
+        if (menu.classList.contains("is-open")) { if (!document.body.classList.contains("loc-gate")) closeMenu(); return; }
+        hint(""); fillForms(current()); openPicker();
+      });
+      document.addEventListener("click", function (e) {
+        if (!menu.classList.contains("is-open") || e.target.closest("[data-locmenu]") || e.target.closest("[data-overlay]")) return;
+        if (document.body.classList.contains("loc-gate")) dismissGate(); else closeMenu();
+      });
+    }
+    $('[data-overlay="location"]') && $('[data-overlay="location"]').addEventListener("overlay:open", function () { fillForms(current()); });
+    $(".backdrop").addEventListener("click", dismissGate);
+    document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; if (document.body.classList.contains("loc-gate")) dismissGate(); else closeMenu(); });
+
+    // First-visit prompt
+    function km(a1, o1, a2, o2) {
+      var rad = Math.PI / 180, dA = (a2 - a1) * rad, dO = (o2 - o1) * rad;
+      var x = Math.sin(dA / 2) * Math.sin(dA / 2) + Math.cos(a1 * rad) * Math.cos(a2 * rad) * Math.sin(dO / 2) * Math.sin(dO / 2);
+      return 12742 * Math.asin(Math.sqrt(x));
+    }
+    function toPicker(v, msg) {
+      closeOverlay();
+      setTimeout(function () { if (v) fillForms(v); document.body.classList.add("loc-gate"); hint(msg); openPicker(); }, 0);
+    }
+    var wc = $('[data-overlay="welcome"]');
+    if (wc && load("location", null) === null && !load("loc-asked", false) && document.body.dataset.page !== "checkout" && document.body.dataset.page !== "payment") {
+      persist("loc-asked", true);
+      var allow = $("[data-wc-allow]", wc);
+      allow.addEventListener("click", function () {
+        if (!navigator.geolocation) return toPicker(null, "This browser can’t share a location — pick your area below.");
+        allow.disabled = true; allow.textContent = "Finding your area…";
         navigator.geolocation.getCurrentPosition(function (pos) {
-          detectBtn.disabled = false; detectLabel.textContent = "Use my current location";
           var best = null;
           GEO_POINTS.forEach(function (p) { var d = km(pos.coords.latitude, pos.coords.longitude, p[3], p[4]); if (!best || d < best.d) best = { p: p, d: d }; });
-          if (!best || best.d > SERVICE_RADIUS_KM) { say("You’re outside our delivery zones for now — choose an area below to browse."); return; }
-          g.set(best.p[0], best.p[1], best.p[2]);
-          say("Found you near " + best.p[2] + ", " + best.p[1] + " (" + (best.d < 1 ? Math.round(best.d * 1000) + " m" : best.d.toFixed(1) + " km") + "). Confirm or change it below.", true);
+          if (!best || best.d > SERVICE_RADIUS_KM) return toPicker(null, "You’re outside our delivery range — pick an area below to browse.");
+          var v = { city: best.p[0], area: best.p[1], district: best.p[2] };
+          persist("location", v); paintLoc(v);
+          var dist = best.d < 1 ? Math.round(best.d * 1000) + " m" : best.d.toFixed(1) + " km";
+          toPicker(v, "Nearest area: " + v.district + ", " + v.area + " (" + dist + " away). Change it if that’s not right.");
         }, function (err) {
-          detectBtn.disabled = false; detectLabel.textContent = "Use my current location";
-          say(err && err.code === 1 ? "Location access is off — choose your area below and we’ll remember it." : "Couldn’t get your location — choose your area below.");
+          toPicker(null, err && err.code === 1 ? "Location is off — pick your area below and we’ll remember it." : "Couldn’t get a location — pick your area below.");
         }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 });
       });
-      $("[data-loc-confirm]", loc).addEventListener("click", function () {
-        var v = { city: $("[data-geo-city]", loc).value, area: $("[data-geo-area]", loc).value, district: $("[data-geo-district]", loc).value };
-        persist("location", v);
-        $$("[data-loc-label]").forEach(function (el) { el.textContent = v.area; });
-        closeOverlay();
-        toast("Delivering to " + v.area + ", " + v.district);
-      });
+      $("[data-wc-skip]", wc).addEventListener("click", function () { toPicker(null, ""); });
+      setTimeout(function () { openOverlay("welcome"); }, 500);
     }
 
     // Search
@@ -595,7 +645,7 @@
     var tags = (l.v ? l.v.split(" · ") : []).map(function (t) { return '<span class="vtag">' + esc(t) + "</span>"; }).join("");
     var price = l.p.old ? '<span class="price price--sale">' + money(l.p.price * l.qty) + '</span><div class="price__old" style="margin:0">' + money(l.p.old * l.qty) + "</div>" : '<span class="price">' + money(l.p.price * l.qty) + "</span>";
     return '<div class="line"><a href="product.html?id=' + l.p.id + '">' + ph(false, { ar: "1 / 1" }) + "</a><div>" +
-      '<a class="line__name" href="product.html?id=' + l.p.id + '">' + esc(l.p.name) + '</a><div class="line__meta">' + tags + '<span class="vtag">' + money(l.p.price) + " each</span></div>" +
+      '<a class="line__name" href="product.html?id=' + l.p.id + '">' + esc(l.p.name) + '</a><div class="line__meta">' + tags + '<span class="vtag">' + l.qty + " × " + l.p.price.toLocaleString("en-US") + "</span></div>" +
       '<div class="qty qty--sm"><button data-qty-dec="' + i + '" aria-label="Decrease">' + icon("minus", "i-16") + "</button><span>" + l.qty + '</span><button data-qty-inc="' + i + '" aria-label="Increase">' + icon("plus", "i-16") + "</button></div>" +
       '</div><div class="line__price">' + price + '<div><button class="line__remove" data-qty-remove="' + i + '">' + icon("trash", "i-16") + "Remove</button></div></div></div>";
   }
