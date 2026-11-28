@@ -390,7 +390,7 @@
     document.body.insertAdjacentHTML("beforeend",
       '<div class="backdrop" data-close></div>' +
       // Cart drawer
-      '<aside class="drawer" data-overlay="cart" aria-label="Cart"><div class="drawer__head"><h3>Your cart <span class="muted" data-cart-items-label></span></h3><button class="icon-btn" data-close aria-label="Close">' + icon("close") + '</button></div>' +
+      '<aside class="drawer" data-overlay="cart" aria-label="Cart"><div class="drawer__head"><h3>Your cart <span class="muted" data-cart-items-label></span></h3><a href="cart.html" class="link drawer__head-link">View cart</a><button class="icon-btn" data-close aria-label="Close">' + icon("close") + '</button></div>' +
       '<div class="drawer__body" data-cart-drawer></div><div class="drawer__foot" data-cart-foot></div></aside>' +
       // Mobile menu
       '<aside class="drawer drawer--left" data-overlay="menu" aria-label="Menu"><div class="drawer__head">' + logoHTML() + '<button class="icon-btn" data-close aria-label="Close">' + icon("close") + '</button></div><div class="drawer__body"><nav class="mobile-nav">' +
@@ -568,7 +568,7 @@
       body.innerHTML = lines.length ? lines.map(function (l, i) { return lineHTML(l, i); }).join("") : emptyCartHTML();
       foot.hidden = !lines.length;
       foot.innerHTML = shipMeterHTML(sub) + '<div class="totals"><div class="grand" style="border:0;padding:0"><span>Subtotal</span><span>' + money(sub) + '</span></div></div><p class="muted" style="font-size:12px;margin-top:-4px">Delivery and discounts are calculated at checkout.</p>' +
-        '<a href="checkout.html" class="btn btn--primary btn--lg btn--block">Checkout</a><a href="cart.html" class="btn btn--secondary btn--block">View cart</a>';
+        '<a href="checkout.html" class="btn btn--primary btn--lg btn--block">Checkout</a><button type="button" class="btn btn--secondary btn--block" data-close>Continue shopping</button>';
     }
     emit("cart-rendered");
   }
