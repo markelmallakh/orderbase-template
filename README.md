@@ -24,7 +24,7 @@ Start at `index.html`, or open `pages.html` for a map of every page.
 
 The floating **Customize** button opens a panel with:
 
-- 8 colour presets plus custom **brand** and **accent** pickers (hex input too)
+- **Brand** and **accent** colour pickers (hex input too); every tint, hover and surface is derived from these two
 - **Light / Dark** mode
 
 ### Layout styles (for client demos)
@@ -41,6 +41,7 @@ The same panel has a **Layout styles** section. Each area switches live, and “
 | Nutrition facts | Classic label · Macro cards · Daily-value bars · Per 100 g table |
 | About page | Story · Alternating · Timeline · Magazine |
 | Flash sale | Toggle: countdown in the top bar and on product pages |
+| Header over hero | Toggle (under Hero banner): transparent header on the Full width / Full + 2 below banner, white once you scroll |
 
 Each choice is stored with the theme and set on `<html>` as `data-ly-<area>` before first paint; CSS shows the matching variant. **To ship one layout:** set the values in `DEFAULT` in `assets/theme.js`, then delete the unused variants' markup/CSS if you want a lean build.
 

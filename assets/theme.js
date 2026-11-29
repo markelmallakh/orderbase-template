@@ -26,7 +26,7 @@
 
   var DEFAULT = { preset: "ink", brand: "#1C1917", accent: "#B45309", mode: "light", radius: "soft", font: "modern",
     // Layout styles (each becomes a data-* attribute on <html>; CSS shows the matching variant)
-    nav: "classic", hero: "full", card: "classic", filters: "sidebar", cats: "circles", about: "story", nutrition: "label", flash: "off" };
+    nav: "classic", hero: "full", card: "classic", filters: "sidebar", cats: "circles", about: "story", nutrition: "label", flash: "off", overlay: "off" };
   var LAYOUTS = {
     nav:     [["classic", "Classic"], ["mega", "All-products menu"], ["inline", "Inline categories"], ["centered", "Centered logo"]],
     hero:    [["full", "Full width"], ["peek", "Center + peek"], ["product", "3D product"], ["split", "Banner + 2 side"], ["stacked", "Full + 2 below"]],
@@ -101,6 +101,7 @@
     root.setAttribute("data-theme", t.mode === "dark" ? "dark" : "light");
     for (var k in LAYOUTS) root.setAttribute("data-ly-" + k, t[k] || DEFAULT[k]);
     root.setAttribute("data-ly-flash", t.flash === "on" ? "on" : "off");
+    root.setAttribute("data-ly-overlay", t.overlay === "on" ? "on" : "off");
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", t.brand);
   }

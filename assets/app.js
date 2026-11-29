@@ -451,6 +451,19 @@
     return '<div class="mega" data-mega><button type="button" class="mega__btn" data-mega-toggle aria-expanded="false">' + icon("menu", "i-18") + "All products" + icon("down", "i-16") + "</button>" +
       '<div class="mega__panel"><div class="mega__side">' + side + '<a class="mega__all" href="shop.html">View all products' + icon("arrow", "i-16") + "</a></div>" + panes + "</div></div>";
   }
+  // Header over hero: the page measures the header so the hero can slide under it,
+  // and the header turns solid once the page scrolls.
+  function initHeaderOverlay() {
+    var hdr = $(".header"); if (!hdr || document.body.dataset.page !== "home") return;
+    var root = document.documentElement;
+    function measure() { root.style.setProperty("--hdr-real", hdr.offsetHeight + "px"); }
+    function onScroll() { hdr.classList.toggle("is-solid", scrollY > 24 || !!$(".header [data-locmenu].is-open, .header [data-mega].is-open, .header [data-quickmenu].is-open")); }
+    measure(); onScroll();
+    addEventListener("resize", measure);
+    addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("click", function () { setTimeout(onScroll, 0); });
+    document.addEventListener("ob:layout", function () { setTimeout(function () { measure(); onScroll(); }, 30); });
+  }
   function initHeaderMenus() {
     function wire(rootSel, toggleSel) {
       var root = $(rootSel); if (!root) return;
@@ -709,6 +722,7 @@
     initCart();
     initWidgets();
     initHeaderMenus();
+    initHeaderOverlay();
     initCountdowns();
     initThemePanel();
   }
@@ -904,7 +918,8 @@
     return '<div class="tp__layout"><h5>Layout styles</h5><p class="tp__note">Switch any area live. “View” opens the page where it shows.</p>' +
       Object.keys(LAYOUT_META).map(function (k) {
         return '<div class="tp__group"><div class="tp__group-head"><b>' + LAYOUT_META[k][0] + '</b><a href="' + LAYOUT_META[k][1] + '" class="link">View</a></div><div class="tp__opts">' +
-          T.LAYOUTS[k].map(function (o) { return '<button type="button" data-tp-layout="' + k + '" data-v="' + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div></div>";
+          T.LAYOUTS[k].map(function (o) { return '<button type="button" data-tp-layout="' + k + '" data-v="' + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div>" +
+          (k === "hero" ? '<label class="tp__switch"><span><b>Header over hero</b><small>Transparent header on the banner, white once you scroll. Full width and Full + 2 below.</small></span><span class="switch"><input type="checkbox" data-tp-overlay><span class="switch__track"></span></span></label>' : "") + "</div>";
       }).join("") +
       '<label class="tp__flash"><span class="tp__flash-icon">' + icon("bolt", "i-18") + '</span><span><b>Flash sale</b><small>Countdown in the top bar and on product pages</small></span><span class="switch"><input type="checkbox" data-tp-flash><span class="switch__track"></span></span></label>' +
       '<button type="button" class="btn btn--secondary btn--sm" data-tp-layout-reset>Reset layout</button></div>';
@@ -925,8 +940,7 @@
       '<button class="tp-fab" data-tp-open aria-label="Customize theme"><span class="tp-fab__dots"><span style="background:var(--brand)"></span><span style="background:var(--accent)"></span><span style="background:var(--paper)"></span></span>Customize</button>' +
       '<aside class="tp" data-tp aria-label="Theme customizer"><div class="drawer__head"><div><h3 style="font-size:18px">Customize theme</h3><p class="muted" style="font-size:12.5px">Every colour on the site follows these tokens.</p></div><div class="tp__head-actions"><div class="tp__seg tp__seg--icons" role="group" aria-label="Colour mode"><button data-tp-mode="light" aria-label="Light mode" title="Light">' + icon("sun", "i-18") + '</button><button data-tp-mode="dark" aria-label="Dark mode" title="Dark">' + icon("moon", "i-18") + '</button></div><button class="icon-btn" data-tp-close aria-label="Close">' + icon("close") + "</button></div></div>" +
       '<div class="tp__body">' +
-      "<div><h5>Colour presets</h5><div class=\"tp__presets\">" + presets + "</div></div>" +
-      "<div><h5>Custom colours</h5>" +
+      "<div><h5>Brand colours</h5>" +
       '<label class="tp__color"><input type="color" data-tp-color="brand" aria-label="Brand colour" /><div>Brand<small>Buttons, links, highlights</small></div><input type="text" data-tp-hex="brand" maxlength="7" aria-label="Brand hex" /></label>' +
       '<label class="tp__color"><input type="color" data-tp-color="accent" aria-label="Accent colour" /><div>Accent<small>Badges, ratings, decoration</small></div><input type="text" data-tp-hex="accent" maxlength="7" aria-label="Accent hex" /></label></div>' +
       layoutControls() +
@@ -939,16 +953,18 @@
       ["brand", "accent"].forEach(function (k) { $('[data-tp-color="' + k + '"]', panel).value = state[k]; $('[data-tp-hex="' + k + '"]', panel).value = state[k].toUpperCase(); });
       $$("[data-tp-layout]", panel).forEach(function (b) { b.classList.toggle("is-active", (state[b.dataset.tpLayout] || T.DEFAULT[b.dataset.tpLayout]) === b.dataset.v); });
       $("[data-tp-flash]", panel).checked = state.flash === "on";
+      $("[data-tp-overlay]", panel).checked = state.overlay === "on";
     }
     function commit() { state.radius = T.DEFAULT.radius; state.font = T.DEFAULT.font; T.save(state); T.apply(state); paint(); document.dispatchEvent(new CustomEvent("ob:theme-changed")); }
     panel.addEventListener("click", function (e) {
       var lb = e.target.closest("[data-tp-layout]");
       if (lb) { state[lb.dataset.tpLayout] = lb.dataset.v; commit(); document.dispatchEvent(new CustomEvent("ob:layout", { detail: { key: lb.dataset.tpLayout } })); return; }
-      if (e.target.closest("[data-tp-layout-reset]")) { Object.keys(T.LAYOUTS).concat(["flash"]).forEach(function (k) { state[k] = T.DEFAULT[k]; }); commit(); document.dispatchEvent(new CustomEvent("ob:layout")); toast("Layout reset"); return; }
+      if (e.target.closest("[data-tp-layout-reset]")) { Object.keys(T.LAYOUTS).concat(["flash", "overlay"]).forEach(function (k) { state[k] = T.DEFAULT[k]; }); commit(); document.dispatchEvent(new CustomEvent("ob:layout")); toast("Layout reset"); return; }
       var pr = e.target.closest("[data-tp-preset]");
       if (pr) { var p = T.PRESETS[pr.dataset.tpPreset]; state.preset = pr.dataset.tpPreset; state.brand = p.brand; state.accent = p.accent; commit(); return; }
       ["mode"].forEach(function (k) { var b = e.target.closest("[data-tp-" + k + "]"); if (b) { state[k] = b.getAttribute("data-tp-" + k); commit(); } });
     });
+    $("[data-tp-overlay]", panel).addEventListener("change", function (e) { state.overlay = e.target.checked ? "on" : "off"; commit(); document.dispatchEvent(new CustomEvent("ob:layout", { detail: { key: "overlay" } })); });
     $("[data-tp-flash]", panel).addEventListener("change", function (e) { state.flash = e.target.checked ? "on" : "off"; commit(); document.dispatchEvent(new CustomEvent("ob:layout", { detail: { key: "flash" } })); });
     $$("[data-tp-color]", panel).forEach(function (inp) {
       inp.addEventListener("input", function () { state[inp.dataset.tpColor] = inp.value; state.preset = "custom"; commit(); });

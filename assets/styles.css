@@ -1121,10 +1121,9 @@ body.loc-gate .modal--sheet .locrow:first-of-type, .modal--sheet .loc-hint:not([
 
 @media (min-width: 1024px) {
   /* mega: brand bar with the All-products button first */
-  html[data-ly-nav="mega"] .header__nav { background: var(--brand); border-top: 0; }
   html[data-ly-nav="mega"] .header__nav .nav { overflow: visible; }
-  html[data-ly-nav="mega"] .header__nav .nav > a { color: color-mix(in srgb, var(--on-brand) 85%, transparent); }
-  html[data-ly-nav="mega"] .header__nav .nav > a:hover, html[data-ly-nav="mega"] .header__nav .nav > a.is-active { color: var(--on-brand); background: color-mix(in srgb, var(--on-brand) 14%, transparent); }
+  html[data-ly-nav="mega"] .mega__btn { background: var(--brand); color: var(--on-brand); height: 38px; border-radius: var(--r-sm); }
+  html[data-ly-nav="mega"] .mega__btn:hover { background: var(--brand-hover); }
   html[data-ly-nav="mega"] .header__nav .nav > a:first-of-type { display: none; }
   html[data-ly-nav="mega"] .mega { display: block; }
   /* inline (Sale Sucre): categories in the main bar, info links in a menu */
@@ -1562,3 +1561,46 @@ html.reveal-on .hero-v { animation: heroIn .9s var(--ease) both; }
 .panel, .catcard, .tier-card, .nc__card, .tl__card, .addr { border-radius: var(--r-lg); }
 .highlights .highlight { padding-block: var(--s-5); }
 .footer { margin-top: 0; }
+
+/* ---- Panel switch row ---- */
+.tp__switch { display: flex; align-items: center; gap: 12px; margin-top: 4px; padding: 10px 12px; border-radius: var(--r); background: var(--surface); cursor: pointer; }
+.tp__switch > span:first-child { flex: 1; display: grid; font-size: 13px; }
+.tp__switch small { color: var(--muted); font-size: 11.5px; line-height: 1.4; }
+
+/* ---- Header over hero (home, full-bleed heroes) ---- */
+html[data-ly-overlay="on"]:is([data-ly-hero="full"], [data-ly-hero="stacked"]) body[data-page="home"] {
+  --ov: 1;
+}
+html[data-ly-overlay="on"]:is([data-ly-hero="full"], [data-ly-hero="stacked"]) body[data-page="home"] .header:not(.is-solid) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--scrim) 70%, transparent), transparent); backdrop-filter: none; border-bottom-color: transparent; color: var(--on-image);
+}
+html[data-ly-overlay="on"]:is([data-ly-hero="full"], [data-ly-hero="stacked"]) body[data-page="home"] .header {
+  transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+}
+html[data-ly-overlay="on"]:is([data-ly-hero="full"], [data-ly-hero="stacked"]) body[data-page="home"] .header:not(.is-solid) :is(.header__nav, .header__locbar) { border-top-color: color-mix(in srgb, var(--on-image) 18%, transparent); background: transparent; }
+html[data-ly-overlay="on"]:is([data-ly-hero="full"], [data-ly-hero="stacked"]) body[data-page="home"] .header:not(.is-solid) :is(.nav > a, .hdr-inline a) { color: color-mix(in srgb, var(--on-image) 86%, transparent); }
+html[data-ly-overlay="on"]:is([data-ly-hero="full"], [data-ly-hero="stacked"]) body[data-page="home"] .header:not(.is-solid) :is(.nav > a, .hdr-inline a):is(:hover, .is-active) { color: var(--on-image); background: color-mix(in srgb, var(--on-image) 14%, transparent); }
+html[data-ly-overlay="on"]:is([data-ly-hero="full"], [data-ly-hero="stacked"]) body[data-page="home"] .header:not(.is-solid) :is(.locmenu__toggle, .locbar) { background: color-mix(in srgb, var(--on-image) 14%, transparent); color: var(--on-image); box-shadow: none; backdrop-filter: blur(8px); }
+html[data-ly-overlay="on"]:is([data-ly-hero="full"], [data-ly-hero="stacked"]) body[data-page="home"] .header:not(.is-solid) :is(.locmenu__toggle, .locbar) .i, html[data-ly-overlay="on"]:is([data-ly-hero="full"], [data-ly-hero="stacked"]) body[data-page="home"] .header:not(.is-solid) .locbar__text small { color: inherit; }
+html[data-ly-overlay="on"]:is([data-ly-hero="full"], [data-ly-hero="stacked"]) body[data-page="home"] .header:not(.is-solid) .logo-img--light { display: none; }
+html[data-ly-overlay="on"]:is([data-ly-hero="full"], [data-ly-hero="stacked"]) body[data-page="home"] .header:not(.is-solid) .logo-img--dark { display: block; }
+html[data-ly-overlay="on"]:is([data-ly-hero="full"], [data-ly-hero="stacked"]) body[data-page="home"] .header:not(.is-solid) .badge-count { background: var(--on-image); color: var(--ink-fixed); }
+/* the hero slides up under the header and keeps its copy clear of it */
+html[data-ly-overlay="on"][data-ly-hero="full"] body[data-page="home"] .hero[data-hero-v="full"],
+html[data-ly-overlay="on"][data-ly-hero="stacked"] body[data-page="home"] .hero-stacked__main { margin-top: calc(-1 * var(--hdr-real, var(--header-stack))); }
+html[data-ly-overlay="on"][data-ly-hero="full"] body[data-page="home"] .hero__slides { height: calc(clamp(480px, 72vh, 640px) + var(--hdr-real, var(--header-stack))); }
+html[data-ly-overlay="on"][data-ly-hero="full"] body[data-page="home"] .hero__slide,
+html[data-ly-overlay="on"][data-ly-hero="stacked"] body[data-page="home"] .hero-stacked__main .ov-slide { padding-top: var(--hdr-real, var(--header-stack)); }
+html[data-ly-overlay="on"][data-ly-hero="stacked"] body[data-page="home"] .hero-stacked__main { height: calc(clamp(420px, 56vh, 580px) + var(--hdr-real, var(--header-stack))); }
+html[data-ly-overlay="on"][data-ly-hero="full"] body[data-page="home"] .hero .slider-arrow,
+html[data-ly-overlay="on"][data-ly-hero="full"] body[data-page="home"] .hero__arrow { margin-top: calc(var(--hdr-real, 0px) / 2 - 26px); }
+
+/* Sticky: on desktop only the category row stays pinned (the logo bar scrolls away).
+   The Inline-categories style has no separate row, so its whole header stays. */
+@media (min-width: 1024px) {
+  :root { --header-stack: 46px; }
+  .header:not(.header--minimal) { top: calc(-1 * var(--header-h)); }
+  html[data-ly-nav="inline"] .header { top: 0; }
+}
+html[data-ly-overlay="on"] body[data-page="home"] .hero__bg .ph__label,
+html[data-ly-overlay="on"] body[data-page="home"] .hero-stacked__main .ov-slide__bg .ph__label { top: calc(var(--hdr-real, 120px) + 16px); bottom: auto; }
