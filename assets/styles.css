@@ -992,9 +992,10 @@ body[data-page="checkout"] .tp-fab, body[data-page="product"] .tp-fab { bottom: 
 
 /* ---------- Delivery location (Exception pattern) ---------- */
 .locmenu { position: relative; min-width: 0; }
-.locmenu__toggle { position: relative; display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; border-radius: 6px; background: var(--brand-50); color: var(--ink); min-width: 0; max-width: 300px; }
-.locmenu__toggle > .i { color: var(--brand-text); flex: none; }
-.locmenu__tag { position: absolute; top: -9px; left: 8px; transform: rotate(-4deg); background: var(--accent); color: var(--on-accent); font-size: 10.5px; font-weight: 600; line-height: 1; padding: 3px 6px; border-radius: 4px; }
+.locmenu__toggle { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; column-gap: 8px; row-gap: 1px; height: 44px; padding: 0 12px; text-align: left; border-radius: 6px; background: var(--brand-50); color: var(--ink); min-width: 0; max-width: 300px; }
+.locmenu__toggle > .i { grid-column: 1; grid-row: 1 / 3; color: var(--brand-text); }
+.locmenu__tag { grid-column: 2; grid-row: 1; align-self: end; color: var(--muted); font-size: 10.5px; font-weight: 600; line-height: 1.1; letter-spacing: .04em; text-transform: uppercase; }
+.locmenu__toggle .locmenu__text { grid-column: 2; grid-row: 2; align-self: start; line-height: 1.25; }
 .locmenu__text { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .locmenu__text b { font-weight: 600; }
 .locmenu__panel { display: none; position: absolute; top: calc(100% + 8px); left: 0; z-index: 60; width: 340px; padding: 16px; border-radius: 12px; background: var(--paper); box-shadow: var(--shadow-lg); border: 1px solid var(--line); }
@@ -1679,3 +1680,4 @@ html[data-ly-overlay="on"]:is([data-ly-hero="full"], [data-ly-hero="stacked"]) b
 .cart-dock.is-shown { opacity: 1; transform: none; pointer-events: auto; }
 @media (min-width: 1024px) { .cart-dock { display: inline-flex; } html[data-ly-nav="inline"] .cart-dock { display: none; } }
 @media (prefers-reduced-motion: reduce) { .cart-dock { transition: none; } }
+html[data-ly-overlay="on"]:is([data-ly-hero="full"], [data-ly-hero="stacked"]) body[data-page="home"] .header:not(.is-solid) .locmenu__tag { color: color-mix(in srgb, var(--on-image) 75%, transparent); }
