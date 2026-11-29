@@ -11,14 +11,14 @@ node serve.js          # → http://127.0.0.1:8899  (any static server works)
 
 Start at `index.html`, or open `pages.html` for a map of every page.
 
-## What's included (29 pages)
+## What's included (31 pages)
 
 | Area | Pages |
 |---|---|
 | Shopping cycle | `index` · `shop` (filters, sort, `?cat=`) · `product` (`?id=`) · `cart` + cart drawer · `checkout` · `payment` (card) · `thank-you` |
 | My account | `my-account` (dashboard) · `-orders` · `-order` (`?id=`, live tracking) · `-addresses` · `-favorites` · `-wallet` · `-points` · `-vouchers` · `-profile` |
 | Auth | `login` · `register` (+ OTP) · `forgot-password` (+ OTP) · `reset-password` |
-| Content | `about` · `branches` · `contact` · `faqs` · `terms` · `privacy` · `returns` · `404` · `pages` |
+| Content | `about` · `branches` · `blog` · `blog-post` · `contact` · `faqs` · `terms` · `privacy` · `returns` · `404` · `pages` |
 
 ## The theme customizer (the feature you sell)
 

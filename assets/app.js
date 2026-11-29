@@ -344,10 +344,9 @@
   /* ================================================================
      4. SHELL — header, footer, drawers, search, theme panel
      ================================================================ */
-  var NAV = [
-    ["index.html", "Home"], ["shop.html", "Shop"], ["shop.html?cat=new", "New In"], ["shop.html?cat=gifts", "Gifts"],
-    ["about.html", "About"], ["branches.html", "Branches"], ["contact.html", "Contact"]
-  ];
+  // Main row = product categories (built from CATEGORIES). Info pages sit small in the top bar.
+  function catNav() { return [["shop.html", "All products"]].concat(CATEGORIES.map(function (c) { return ["shop.html?cat=" + c.slug, c.name]; })); }
+  var INFO_NAV = [["about.html", "About"], ["branches.html", "Branches"], ["blog.html", "Blog"], ["contact.html", "Contact us"], ["faqs.html", "FAQs"]];
   function logoHTML() {
     if (CONFIG.logo) {
       return '<a href="index.html" class="logo" aria-label="' + CONFIG.brand + ' home"><img class="logo-img' + (CONFIG.logoDark ? " logo-img--light" : "") + '" src="' + CONFIG.logo + '" alt="' + CONFIG.brand + '">' +
@@ -364,8 +363,9 @@
         '<span class="row muted" style="font-size:13px">' + icon("lock", "i-16") + "Secure checkout</span></div></header>";
       return;
     }
-    var here = location.pathname.split("/").pop() || "index.html";
-    var nav = NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[0] === here ? ' class="is-active"' : "") + ">" + n[1] + "</a>"; }).join("");
+    var here = (location.pathname.split("/").pop() || "index.html") + location.search;
+    var nav = catNav().map(function (n) { return '<a href="' + n[0] + '"' + (n[0] === here ? ' class="is-active" aria-current="page"' : "") + ">" + n[1] + "</a>"; }).join("");
+    var info = INFO_NAV.map(function (n) { return '<a href="' + n[0] + '"' + (here.indexOf(n[0]) === 0 || (n[0] === "blog.html" && here.indexOf("blog-post.html") === 0) ? ' class="is-active"' : "") + ">" + n[1] + "</a>"; }).join("");
     var locMenu = '<div class="locmenu" data-locmenu>' +
       '<button type="button" class="locmenu__toggle" data-loc-toggle aria-haspopup="true" aria-expanded="false"><span class="locmenu__tag">Location</span>' + icon("truck", "i-18") +
       '<span class="locmenu__text"><span data-loc-street>Street 9</span> <b data-loc-place>| New Cairo, Cairo</b></span></button>' +
@@ -377,7 +377,7 @@
     var locBar = '<div class="header__locbar"><div class="container"><button type="button" class="locbar" data-open="location">' + icon("truck", "i-18") +
       '<span class="locbar__text"><small>Location</small> <b><span data-loc-street>Street 9</span> <span data-loc-place>| New Cairo, Cairo</span></b></span>' + icon("down", "i-16") + "</button></div></div>";
     mount.outerHTML =
-      '<div class="announce">' + CONFIG.announcement + "</div>" +
+      '<div class="topbar"><div class="container topbar__inner"><p class="topbar__promo">' + CONFIG.announcement + '</p><nav class="topbar__links" aria-label="Information">' + info + "</nav></div></div>" +
       '<header class="header"><div class="container header__bar">' +
       '<button class="icon-btn hamburger" data-open="menu" aria-label="Open menu">' + icon("menu") + "</button>" +
       logoHTML() + locMenu +
@@ -387,7 +387,7 @@
       '<a class="icon-btn" href="my-account.html" aria-label="My account">' + icon("user") + "</a>" +
       '<button class="icon-btn" data-open="cart" aria-label="Cart">' + icon("bag") + '<span class="badge-count" data-cart-count></span></button>' +
       "</div></div>" +
-      '<nav class="header__nav" aria-label="Main"><div class="container nav">' + nav + "</div></nav>" +
+      '<nav class="header__nav" aria-label="Shop categories"><div class="container nav">' + nav + "</div></nav>" +
       locBar +
       "</header>";
   }
@@ -420,8 +420,9 @@
       '<div class="drawer__body" data-cart-drawer></div><div class="drawer__foot" data-cart-foot></div></aside>' +
       // Mobile menu
       '<aside class="drawer drawer--left" data-overlay="menu" aria-label="Menu"><div class="drawer__head">' + logoHTML() + '<button class="icon-btn" data-close aria-label="Close">' + icon("close") + '</button></div><div class="drawer__body"><nav class="mobile-nav">' +
-      NAV.map(function (n) { return '<a href="' + n[0] + '">' + n[1] + icon("right", "i-16") + "</a>"; }).join("") +
-      '<a href="faqs.html">FAQs' + icon("right", "i-16") + '</a></nav><div class="stack" style="margin-top:24px"><a class="btn btn--primary btn--block" href="login.html">Log in</a><a class="btn btn--secondary btn--block" href="register.html">Create account</a></div></div></aside>' +
+      '<p class="mobile-nav__title">Shop</p>' + catNav().map(function (n) { return '<a href="' + n[0] + '">' + n[1] + icon("right", "i-16") + "</a>"; }).join("") +
+      '<p class="mobile-nav__title">Information</p>' + INFO_NAV.map(function (n) { return '<a href="' + n[0] + '">' + n[1] + icon("right", "i-16") + "</a>"; }).join("") +
+      '</nav><div class="stack" style="margin-top:24px"><a class="btn btn--primary btn--block" href="login.html">Log in</a><a class="btn btn--secondary btn--block" href="register.html">Create account</a></div></div></aside>' +
       // Search
       '<div class="modal search-modal" data-overlay="search" role="dialog" aria-label="Search"><div class="search-box">' + icon("search") + '<input type="search" placeholder="Search products…" data-search-input aria-label="Search products" /><button class="icon-btn" data-close aria-label="Close">' + icon("close") + '</button></div><div class="search-results" data-search-results></div></div>' +
       // Location: bottom sheet on phones (the desktop picker is the header dropdown)
