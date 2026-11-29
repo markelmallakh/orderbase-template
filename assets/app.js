@@ -40,12 +40,12 @@
   var WALLET_VOUCHERS = { GIFT100: 100, GIFT250: 250, GIFT500: 500 };
 
   var CATEGORIES = [
-    { slug: "new", name: "New Arrivals", icon: "sparkle" },
-    { slug: "best", name: "Best Sellers", icon: "star" },
-    { slug: "gifts", name: "Gift Boxes", icon: "gift" },
-    { slug: "essentials", name: "Essentials", icon: "box" },
-    { slug: "seasonal", name: "Seasonal", icon: "leaf" },
-    { slug: "accessories", name: "Accessories", icon: "tag" }
+    { slug: "new", name: "New Arrivals", icon: "sparkle", subs: ["This week", "Back in stock", "Limited drops", "Coming soon"] },
+    { slug: "best", name: "Best Sellers", icon: "star", subs: ["Top rated", "Most gifted", "Staff picks", "Under EGP 500"] },
+    { slug: "gifts", name: "Gift Boxes", icon: "gift", menu: true, subs: ["Gift boxes", "Hampers", "Corporate gifts", "Personalised", "Gift cards", "Add-ons & cards"] },
+    { slug: "essentials", name: "Essentials", icon: "box", subs: ["Everyday", "Bundles & packs", "Refills", "Travel size"] },
+    { slug: "seasonal", name: "Seasonal", icon: "leaf", menu: true, subs: ["Winter edit", "Ramadan & Eid", "Holidays", "Valentine’s", "Mother’s Day"] },
+    { slug: "accessories", name: "Accessories", icon: "tag", subs: ["Bags", "Packaging", "Candles", "Cards & notes"] }
   ];
 
   var SIZES = ["Small", "Medium", "Large"];
@@ -384,6 +384,7 @@
      4. SHELL — header, footer, drawers, search, theme panel
      ================================================================ */
   // Main row = product categories (built from CATEGORIES). Info pages sit small in the top bar.
+  function subHref(c, sub) { return "shop.html?cat=" + c.slug + "&sub=" + encodeURIComponent(sub.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")); }
   function catNav() { return [["shop.html", "All products"]].concat(CATEGORIES.map(function (c) { return ["shop.html?cat=" + c.slug, c.name]; })); }
   var INFO_NAV = [["about.html", "About"], ["branches.html", "Branches"], ["blog.html", "Blog"], ["contact.html", "Contact us"], ["faqs.html", "FAQs"]];
   function logoHTML() {
@@ -403,7 +404,14 @@
       return;
     }
     var here = (location.pathname.split("/").pop() || "index.html") + location.search;
-    var nav = catNav().map(function (n) { return '<a href="' + n[0] + '"' + (n[0] === here ? ' class="is-active" aria-current="page"' : "") + ">" + n[1] + "</a>"; }).join("");
+    var nav = catNav().map(function (n) {
+      var link = '<a href="' + n[0] + '"' + (n[0] === here ? ' class="is-active" aria-current="page"' : "") + ">" + n[1] + "</a>";
+      var c = CATEGORIES.filter(function (x) { return "shop.html?cat=" + x.slug === n[0]; })[0];
+      if (!c || !c.menu || !c.subs) return link;
+      return '<div class="navdrop" data-navdrop><a href="' + n[0] + '" class="navdrop__link' + (n[0] === here ? " is-active" : "") + '" aria-haspopup="true" aria-expanded="false">' + n[1] + icon("down", "i-16") + "</a>" +
+        '<div class="navdrop__panel"><div class="navdrop__list">' + c.subs.map(function (sb) { return '<a href="' + subHref(c, sb) + '">' + sb + "</a>"; }).join("") + "</div>" +
+        '<a class="navdrop__all" href="' + n[0] + '">Shop all ' + c.name.toLowerCase() + icon("arrow", "i-16") + "</a></div></div>";
+    }).join("");
     var info = INFO_NAV.map(function (n) { return '<a href="' + n[0] + '"' + (here.indexOf(n[0]) === 0 || (n[0] === "blog.html" && here.indexOf("blog-post.html") === 0) ? ' class="is-active"' : "") + ">" + n[1] + "</a>"; }).join("");
     var locMenu = '<div class="locmenu" data-locmenu>' +
       '<button type="button" class="locmenu__toggle" data-loc-toggle aria-haspopup="true" aria-expanded="false"><span class="locmenu__tag">Location</span>' + icon("truck", "i-18") +
@@ -442,11 +450,10 @@
   function megaHTML() {
     var side = CATEGORIES.map(function (c, i) { return '<button type="button" class="mega__cat' + (i ? "" : " is-active") + '" data-mega-cat="' + c.slug + '">' + icon(c.icon, "i-18") + "<span>" + c.name + "</span>" + icon("right", "i-16") + "</button>"; }).join("");
     var panes = CATEGORIES.map(function (c, i) {
-      var items = PRODUCTS.filter(function (p) { return p.cat === c.slug; }).slice(0, 4);
-      if (items.length < 4) items = items.concat(PRODUCTS.filter(function (p) { return p.cat !== c.slug; }).slice(0, 4 - items.length));
-      return '<div class="mega__pane' + (i ? "" : " is-active") + '" data-mega-pane="' + c.slug + '"><div class="mega__head"><b>' + c.name + '</b><a class="link" href="shop.html?cat=' + c.slug + '">Shop all ' + c.name.toLowerCase() + "</a></div>" +
-        '<div class="mega__grid">' + items.map(function (p) { return '<a class="mega__item" href="product.html?id=' + p.id + '">' + ph(false, { ar: "1 / 1" }) + "<span>" + esc(p.name) + "</span><b>" + money(p.price) + "</b></a>"; }).join("") +
-        '<a class="mega__promo" href="shop.html?cat=' + c.slug + '">' + ph("Promo 600×800", { cls: "ph--dark", ar: "3 / 4" }) + "<span><small>This week</small><b>Save up to 25%</b></span></a></div></div>";
+      var count = PRODUCTS.filter(function (p) { return p.cat === c.slug; }).length;
+      return '<div class="mega__pane' + (i ? "" : " is-active") + '" data-mega-pane="' + c.slug + '"><div class="mega__head"><span><b>' + c.name + "</b><small>" + c.subs.length + " collections · " + count + ' products</small></span><a class="link" href="shop.html?cat=' + c.slug + '">Shop all ' + c.name.toLowerCase() + "</a></div>" +
+        '<div class="mega__body"><div class="mega__subs">' + c.subs.map(function (sb) { return '<a class="mega__sub" href="' + subHref(c, sb) + '"><span>' + sb + "</span>" + icon("arrow", "i-16") + "</a>"; }).join("") + "</div>" +
+        '<a class="mega__promo" href="shop.html?cat=' + c.slug + '">' + ph("Promo 600×800", { cls: "ph--dark", ar: "3 / 4" }) + "<span><small>This week</small><b>Save up to 25% on " + c.name.toLowerCase() + "</b></span></a></div></div>";
     }).join("");
     return '<div class="mega" data-mega><button type="button" class="mega__btn" data-mega-toggle aria-expanded="false">' + icon("menu", "i-18") + "All products" + icon("down", "i-16") + "</button>" +
       '<div class="mega__panel"><div class="mega__side">' + side + '<a class="mega__all" href="shop.html">View all products' + icon("arrow", "i-16") + "</a></div>" + panes + "</div></div>";
@@ -463,6 +470,18 @@
     addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("click", function () { setTimeout(onScroll, 0); });
     document.addEventListener("ob:layout", function () { setTimeout(function () { measure(); onScroll(); }, 30); });
+  }
+  function initNavDrops() {
+    $$("[data-navdrop]").forEach(function (d) {
+      var link = $(".navdrop__link", d), t;
+      function set(open) { d.classList.toggle("is-open", open); link.setAttribute("aria-expanded", String(open)); }
+      d.addEventListener("mouseenter", function () { clearTimeout(t); set(true); });
+      d.addEventListener("mouseleave", function () { t = setTimeout(function () { set(false); }, 120); });
+      d.addEventListener("focusin", function () { set(true); });
+      d.addEventListener("focusout", function (e) { if (!d.contains(e.relatedTarget)) set(false); });
+      link.addEventListener("keydown", function (e) { if (e.key === "ArrowDown") { e.preventDefault(); set(true); var f = $(".navdrop__list a", d); if (f) f.focus(); } });
+      d.addEventListener("keydown", function (e) { if (e.key === "Escape") { set(false); link.focus(); } });
+    });
   }
   function initHeaderMenus() {
     function wire(rootSel, toggleSel) {
@@ -722,6 +741,7 @@
     initCart();
     initWidgets();
     initHeaderMenus();
+    initNavDrops();
     initHeaderOverlay();
     initCountdowns();
     initThemePanel();
