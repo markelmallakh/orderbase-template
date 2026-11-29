@@ -439,7 +439,7 @@
       '<button class="icon-btn" data-open="search" aria-label="Search">' + icon("search") + "</button>" +
       '<a class="icon-btn hide-xs" href="my-account-favorites.html" aria-label="Favourites">' + icon("heart") + '<span class="badge-count" data-fav-count></span></a>' +
       '<a class="icon-btn" href="my-account.html" aria-label="My account">' + icon("user") + "</a>" +
-      '<button class="icon-btn" data-open="cart" aria-label="Cart">' + icon("bag") + '<span class="badge-count" data-cart-count></span></button>' +
+      '<button class="icon-btn cartbtn" data-open="cart" aria-label="Cart">' + icon("bag") + '<span class="badge-count badge-hot" data-cart-count></span></button>' +
       quick + "</div></div>" +
       '<nav class="header__nav" aria-label="Shop categories"><div class="container nav">' + megaHTML() + nav + "</div></nav>" +
       locBar +
@@ -460,6 +460,15 @@
   }
   // Header over hero: the page measures the header so the hero can slide under it,
   // and the header turns solid once the page scrolls.
+  // Floating cart: appears under the sticky category row when the header bar (and its cart) scrolls away
+  function initCartDock() {
+    var hdr = $(".header:not(.header--minimal)"); if (!hdr) return;
+    document.body.insertAdjacentHTML("beforeend", '<button type="button" class="cart-dock" data-open="cart" aria-label="Open cart"><span class="cart-dock__icon">' + icon("bag") + '<span class="badge-count badge-hot" data-cart-count></span></span><span data-cart-total></span></button>');
+    var dock = $(".cart-dock");
+    function sync() { var hidden = hdr.getBoundingClientRect().top < -(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 72) + 2; dock.classList.toggle("is-shown", hidden && scrollY > 80); }
+    addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); sync();
+    renderCart();
+  }
   function initHeaderOverlay() {
     var hdr = $(".header"); if (!hdr || document.body.dataset.page !== "home") return;
     var root = document.documentElement;
@@ -742,6 +751,7 @@
     initWidgets();
     initHeaderMenus();
     initNavDrops();
+    initCartDock();
     initHeaderOverlay();
     initCountdowns();
     initThemePanel();
@@ -793,6 +803,7 @@
   function renderCart() {
     var lines = cartLines(), sub = cartSubtotal(), count = cartCount();
     $$("[data-cart-count]").forEach(function (el) { el.textContent = count || ""; });
+    $$("[data-cart-total]").forEach(function (el) { el.textContent = count ? money(sub) : "Cart"; });
     var body = $("[data-cart-drawer]"), foot = $("[data-cart-foot]");
     if (body) {
       $("[data-cart-items-label]").textContent = count ? "(" + count + ")" : "";
@@ -962,7 +973,7 @@
       '<div class="tp__body">' +
       "<div><h5>Brand colours</h5>" +
       '<label class="tp__color"><input type="color" data-tp-color="brand" aria-label="Brand colour" /><div>Brand<small>Buttons, links, highlights</small></div><input type="text" data-tp-hex="brand" maxlength="7" aria-label="Brand hex" /></label>' +
-      '<label class="tp__color"><input type="color" data-tp-color="accent" aria-label="Accent colour" /><div>Accent<small>Badges, ratings, decoration</small></div><input type="text" data-tp-hex="accent" maxlength="7" aria-label="Accent hex" /></label></div>' +
+      '<label class="tp__color"><input type="color" data-tp-color="accent" aria-label="Accent colour" /><div>Accent<small>Badges, ratings, decoration</small></div><input type="text" data-tp-hex="accent" maxlength="7" aria-label="Accent hex" /></label><div class="tp__contrast" data-tp-contrast aria-live="polite"></div></div>' +
       layoutControls() +
       "</div></aside>"
     );
@@ -973,6 +984,12 @@
       ["brand", "accent"].forEach(function (k) { $('[data-tp-color="' + k + '"]', panel).value = state[k]; $('[data-tp-hex="' + k + '"]', panel).value = state[k].toUpperCase(); });
       $$("[data-tp-layout]", panel).forEach(function (b) { b.classList.toggle("is-active", (state[b.dataset.tpLayout] || T.DEFAULT[b.dataset.tpLayout]) === b.dataset.v); });
       $("[data-tp-flash]", panel).checked = state.flash === "on";
+      // Live WCAG readout: what the page will actually use, and whether anything was corrected
+      var sc = T.scheme(state), notes = [];
+      $("[data-tp-contrast]", panel).innerHTML = '<div class="tp__contrast-head">Readability<small>WCAG contrast</small></div>' + sc.report.map(function (r) {
+        if (r.adjusted) notes.push(r.label.toLowerCase() + " adjusted from " + r.raw.toFixed(1) + ":1");
+        return '<div class="tp__cr"><span class="tp__cr-sample" style="background:' + r.bg + ";color:" + r.fg + '">Aa</span><span>' + r.label + (r.adjusted ? "<small>Auto-adjusted for readability</small>" : "") + '</span><span class="tp__cr-grade" data-g="' + r.grade + '">' + r.ratio.toFixed(1) + ":1 " + r.grade + "</span></div>";
+      }).join("") + (notes.length || sc.liftedBrand ? '<p class="tp__contrast-note">' + (sc.liftedBrand ? "Brand lifted in dark mode so buttons stand out. " : "") + (notes.length ? "Your colours are kept for buttons and fills; only text uses the readable shade." : "") + "</p>" : "");
       $("[data-tp-overlay]", panel).checked = state.overlay === "on";
     }
     function commit() { state.radius = T.DEFAULT.radius; state.font = T.DEFAULT.font; T.save(state); T.apply(state); paint(); document.dispatchEvent(new CustomEvent("ob:theme-changed")); }

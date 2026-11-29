@@ -56,7 +56,9 @@ TOKENS block of `styles.css`) and remove the
 ## Design system
 
 - **Type:** Fraunces (headings, optical sizes) + Figtree (UI and body). Prices and numbers use Figtree, tabular.
-- **Colour:** warm neutrals; the default preset is *Ink & Amber* (`#1C1917` / `#B45309`).
+- **Colour:** warm neutrals; the default is *Ink & Amber* (`#1C1917` / `#B45309`).
+- **Contrast engine** (`theme.js → scheme()`): every time a colour or the mode changes it computes WCAG 2.x ratios and sets `--on-brand` / `--on-accent` (light or dark text, whichever reads better), `--brand-text` / `--accent-text` (the colour nudged just enough to reach 4.5:1 for links, prices and badges), `--accent-on-ink` (the dark top bar) and `--brand-hover`. In dark mode a brand that would vanish into the page is lifted to 3:1. Use `--brand-text` / `--accent-text` whenever the colour is text; `--brand` / `--accent` stay for fills. Customize shows the live ratios with AA/AAA grades.
+- **Cart:** a filled brand button with a hot-red count (`--hot`, 4.8:1 with white). On desktop a floating cart with the count and subtotal docks under the sticky category row once the header scrolls away.
 - **Spacing:** one 4-based scale (`--s-1` … `--s-9`) and a fluid page rhythm: `--gutter`, `--gap`, `--section-y`, `--section-y-tight`, `--head-gap`. Use these instead of raw pixel values.
 - **Icons:** the OrderBase line kit in `app.js` (`ICONS`): 24 px grid, 1.5 px rounded stroke, and one tinted shape per icon (`class="t"`) drawn at low opacity in the current colour. Use `<span data-i="name">` or `icon("name")`.
 - **Motion:** the hero enters once on load; every section rises in once as it scrolls into view (`.rv`); placeholders shimmer until they're in view, then settle. Hover: cards lift 2 px, photos zoom 1.03, buttons press. Everything rests under reduced motion and nothing is hidden without JavaScript.

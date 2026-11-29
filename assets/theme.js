@@ -44,6 +44,10 @@
     friendly: { body: "'Figtree', system-ui, sans-serif", display: "'Figtree', system-ui, sans-serif", weight: "700" }
   };
 
+  // ---------- Colour maths (WCAG 2.x) ----------
+  // The page background each mode paints on: keep in sync with --paper in styles.css.
+  var PAPER = { light: "#FFFFFF", dark: "#151311" };
+  var INK = { light: "#1A1714", dark: "#F3EFE9" };
   function hexToRgb(hex) {
     var h = String(hex || "").replace("#", "");
     if (h.length === 3) h = h.replace(/./g, function (c) { return c + c; });
@@ -51,16 +55,52 @@
     if (isNaN(n) || h.length !== 6) return null;
     return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   }
-  // WCAG relative luminance → pick readable text on top of a colour.
-  function onColor(hex) {
-    var rgb = hexToRgb(hex);
-    if (!rgb) return "#FFFFFF";
-    var l = rgb.map(function (v) {
-      v /= 255;
-      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-    });
-    var L = 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
-    return L > 0.42 ? "#111111" : "#FFFFFF";
+  function rgbToHex(rgb) { return "#" + rgb.map(function (v) { v = Math.max(0, Math.min(255, Math.round(v))); return (v < 16 ? "0" : "") + v.toString(16); }).join("").toUpperCase(); }
+  function mix(a, b, t) { var x = hexToRgb(a), y = hexToRgb(b); return rgbToHex(x.map(function (v, i) { return v + (y[i] - v) * t; })); }
+  function luminance(hex) {
+    var rgb = hexToRgb(hex); if (!rgb) return 0;
+    var l = rgb.map(function (v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
+  }
+  function contrast(a, b) { var x = luminance(a), y = luminance(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  // Best text colour on a fill: whichever of light or dark ink reads better (exact ratio, not a threshold)
+  function onColor(hex, mode) {
+    var light = "#FFFFFF", dark = "#16130F";
+    return contrast(hex, light) >= contrast(hex, dark) ? light : dark;
+  }
+  // Nudge `fg` toward black or white, as little as possible, until it reaches `min` against `bg`
+  function ensure(fg, bg, min) {
+    if (contrast(fg, bg) >= min) return fg.toUpperCase();
+    var target = luminance(bg) > 0.18 ? "#000000" : "#FFFFFF", out = fg;
+    for (var t = 0.04; t <= 1.0001; t += 0.04) { out = mix(fg, target, t); if (contrast(out, bg) >= min) return out; }
+    return target;
+  }
+  function grade(r) { return r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? "AA large" : "Fail"; }
+  // Everything the page needs to stay readable for one brand/accent/mode combination
+  function scheme(t) {
+    var mode = t.mode === "dark" ? "dark" : "light", paper = PAPER[mode];
+    var brand = t.brand, accent = t.accent;
+    // In dark mode a near-black brand vanishes into the page: lift it until buttons stand apart (3:1 non-text)
+    if (mode === "dark" && contrast(brand, paper) < 3) brand = ensure(brand, paper, 3);
+    var onBrand = onColor(brand), onAccent = onColor(accent);
+    // Text versions are checked against the tinted chip they sit on (the worst case), which also covers the plain page
+    var brandTint = mix(paper, brand, 0.14), accentTint = mix(paper, accent, 0.18);
+    var brandText = ensure(brand, brandTint, 4.5), accentText = ensure(accent, accentTint, 4.5);
+    var accentOnInk = ensure(accent, INK[mode], 4.5); // the dark top bar is painted with the ink colour
+    // Hover moves away from the text colour, so the label never loses contrast
+    var hover = mix(brand, onBrand === "#FFFFFF" ? "#000000" : "#FFFFFF", 0.14);
+    return {
+      mode: mode, paper: paper, brand: brand, accent: accent, onBrand: onBrand, onAccent: onAccent,
+      brandText: brandText, accentText: accentText, accentOnInk: accentOnInk, brandHover: hover,
+      report: [
+        { label: "Text on brand buttons", fg: onBrand, bg: brand, ratio: contrast(onBrand, brand) },
+        { label: "Brand as text and links", fg: brandText, bg: paper, ratio: contrast(brandText, brandTint), adjusted: brandText !== t.brand.toUpperCase(), raw: contrast(t.brand, brandTint) },
+        { label: "Text on accent badges", fg: onAccent, bg: accent, ratio: contrast(onAccent, accent) },
+        { label: "Accent as text", fg: accentText, bg: paper, ratio: contrast(accentText, accentTint), adjusted: accentText !== t.accent.toUpperCase(), raw: contrast(t.accent, accentTint) },
+        { label: "Body text on page", fg: INK[mode], bg: paper, ratio: contrast(INK[mode], paper) }
+      ].map(function (r) { r.grade = grade(r.ratio); return r; }),
+      liftedBrand: brand !== t.brand
+    };
   }
 
   function read() {
@@ -86,10 +126,15 @@
     t = t || read();
     var root = document.documentElement;
     var s = root.style;
-    s.setProperty("--brand", t.brand);
-    s.setProperty("--on-brand", onColor(t.brand));
-    s.setProperty("--accent", t.accent);
-    s.setProperty("--on-accent", onColor(t.accent));
+    var c = scheme(t);
+    s.setProperty("--brand", c.brand);
+    s.setProperty("--on-brand", c.onBrand);
+    s.setProperty("--brand-hover", c.brandHover);
+    s.setProperty("--brand-text", c.brandText);
+    s.setProperty("--accent", c.accent);
+    s.setProperty("--on-accent", c.onAccent);
+    s.setProperty("--accent-text", c.accentText);
+    s.setProperty("--accent-on-ink", c.accentOnInk);
     var r = RADII[t.radius] || RADII.soft;
     s.setProperty("--r-sm", r[0]);
     s.setProperty("--r", r[1]);
@@ -106,6 +151,6 @@
     if (meta) meta.setAttribute("content", t.brand);
   }
 
-  window.OBTheme = { KEY: KEY, PRESETS: PRESETS, DEFAULT: DEFAULT, LAYOUTS: LAYOUTS, RADII: RADII, FONTS: FONTS, read: read, save: save, apply: apply, onColor: onColor };
+  window.OBTheme = { KEY: KEY, PRESETS: PRESETS, DEFAULT: DEFAULT, LAYOUTS: LAYOUTS, RADII: RADII, FONTS: FONTS, read: read, save: save, apply: apply, onColor: onColor, contrast: contrast, scheme: scheme };
   apply();
 })();
