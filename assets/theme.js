@@ -39,9 +39,9 @@
 
   var RADII = { sharp: ["0px", "0px", "0px"], soft: ["6px", "10px", "16px"], round: ["12px", "18px", "28px"] };
   var FONTS = {
-    modern:   { body: "'Figtree', system-ui, sans-serif", display: "'Fraunces', Georgia, serif", weight: "560" },
-    classic:  { body: "'Figtree', system-ui, sans-serif", display: "'Fraunces', Georgia, serif", weight: "560" },
-    friendly: { body: "'Figtree', system-ui, sans-serif", display: "'Figtree', system-ui, sans-serif", weight: "700" }
+    modern:   { body: "'Open Sans', 'Tajawal', system-ui, sans-serif", display: "'Open Sans', 'Tajawal', system-ui, sans-serif", weight: "700" },
+    classic:  { body: "'Open Sans', 'Tajawal', system-ui, sans-serif", display: "'Open Sans', 'Tajawal', system-ui, sans-serif", weight: "700" },
+    friendly: { body: "'Open Sans', 'Tajawal', system-ui, sans-serif", display: "'Open Sans', 'Tajawal', system-ui, sans-serif", weight: "700" }
   };
 
   // ---------- Colour maths (WCAG 2.x) ----------

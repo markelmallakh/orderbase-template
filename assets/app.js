@@ -436,6 +436,7 @@
       logoHTML() + locMenu +
       '<nav class="hdr-inline" aria-label="Shop categories">' + cats + "</nav>" +
       '<div class="header__actions">' +
+      '<a class="lang-link" href="#" lang="ar" dir="rtl" hreflang="ar" data-lang-switch aria-label="Switch to Arabic">العربية</a>' +
       '<button class="icon-btn" data-open="search" aria-label="Search">' + icon("search") + "</button>" +
       '<a class="icon-btn hide-xs" href="my-account-favorites.html" aria-label="Favourites">' + icon("heart") + '<span class="badge-count" data-fav-count></span></a>' +
       '<a class="icon-btn" href="my-account.html" aria-label="My account">' + icon("user") + "</a>" +
@@ -491,6 +492,9 @@
       link.addEventListener("keydown", function (e) { if (e.key === "ArrowDown") { e.preventDefault(); set(true); var f = $(".navdrop__list a", d); if (f) f.focus(); } });
       d.addEventListener("keydown", function (e) { if (e.key === "Escape") { set(false); link.focus(); } });
     });
+  }
+  function initLangSwitch() {
+    $$("[data-lang-switch]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); toast("Arabic version is coming soon"); }); });
   }
   function initHeaderMenus() {
     function wire(rootSel, toggleSel) {
@@ -750,6 +754,7 @@
     initCart();
     initWidgets();
     initHeaderMenus();
+    initLangSwitch();
     initNavDrops();
     initCartDock();
     initHeaderOverlay();

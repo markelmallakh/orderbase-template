@@ -45,9 +45,9 @@
   --r-sm: 6px;
   --r: 10px;
   --r-lg: 16px;
-  --font-body: "Figtree", system-ui, sans-serif;
-  --font-display: "Fraunces", Georgia, serif;
-  --display-weight: 560;
+  --font-body: "Open Sans", "Tajawal", system-ui, sans-serif;
+  --font-display: "Open Sans", "Tajawal", system-ui, sans-serif;
+  --display-weight: 700;
 
   --shadow-sm: 0 1px 2px rgba(41, 33, 24, .06), 0 0 0 1px rgba(41, 33, 24, .03);
   --shadow: 0 8px 24px -8px rgba(41, 33, 24, .14);
@@ -1681,3 +1681,10 @@ html[data-ly-overlay="on"]:is([data-ly-hero="full"], [data-ly-hero="stacked"]) b
 @media (min-width: 1024px) { .cart-dock { display: inline-flex; } html[data-ly-nav="inline"] .cart-dock { display: none; } }
 @media (prefers-reduced-motion: reduce) { .cart-dock { transition: none; } }
 html[data-ly-overlay="on"]:is([data-ly-hero="full"], [data-ly-hero="stacked"]) body[data-page="home"] .header:not(.is-solid) .locmenu__tag { color: color-mix(in srgb, var(--on-image) 75%, transparent); }
+
+/* ---- Language switch in the header ---- */
+.lang-link { display: inline-flex; align-items: center; height: 42px; padding: 0 10px; margin-right: 2px; border-radius: var(--r-sm); font-family: "Tajawal", "Segoe UI", "Geeza Pro", system-ui, sans-serif; font-size: 15px; font-weight: 600; color: var(--ink-2); transition: background-color .18s, color .18s; }
+.lang-link:hover { background: var(--surface); color: var(--ink); }
+@media (max-width: 479px) { .lang-link { padding: 0 6px; font-size: 14px; } }
+html[data-ly-overlay="on"]:is([data-ly-hero="full"], [data-ly-hero="stacked"]) body[data-page="home"] .header:not(.is-solid) .lang-link { color: var(--on-image); }
+html[data-ly-overlay="on"]:is([data-ly-hero="full"], [data-ly-hero="stacked"]) body[data-page="home"] .header:not(.is-solid) .lang-link:hover { background: color-mix(in srgb, var(--on-image) 14%, transparent); }
