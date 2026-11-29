@@ -52,6 +52,15 @@ Text colour on brand buttons is picked automatically for contrast.
 TOKENS block of `styles.css`) and remove the
 `initThemePanel()` call in `app.js`.
 
+## Design system
+
+- **Type:** Fraunces (headings, optical sizes) + Figtree (UI and body). Prices and numbers use Figtree, tabular.
+- **Colour:** warm neutrals; the default preset is *Ink & Amber* (`#1C1917` / `#B45309`).
+- **Spacing:** one 4-based scale (`--s-1` … `--s-9`) and a fluid page rhythm: `--gutter`, `--gap`, `--section-y`, `--section-y-tight`, `--head-gap`. Use these instead of raw pixel values.
+- **Icons:** the OrderBase line kit in `app.js` (`ICONS`): 24 px grid, 1.5 px rounded stroke, and one tinted shape per icon (`class="t"`) drawn at low opacity in the current colour. Use `<span data-i="name">` or `icon("name")`.
+- **Motion:** the hero enters once on load; every section rises in once as it scrolls into view (`.rv`); placeholders shimmer until they're in view, then settle. Hover: cards lift 2 px, photos zoom 1.03, buttons press. Everything rests under reduced motion and nothing is hidden without JavaScript.
+- **Real photos, lazy-loaded:** `<div data-ph="Label" data-ar="4 / 3" data-src="photo.jpg" data-alt="…"></div>` becomes a placeholder holding a `loading="lazy"` image that fades in once it loads.
+
 ## Files
 
 ```
