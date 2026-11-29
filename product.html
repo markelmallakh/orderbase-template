@@ -36,6 +36,11 @@
       <h1 data-p-name></h1>
       <p class="muted">A short product description: what it is, what it's made of and why it's special. One or two sentences pulled from your catalogue.</p>
       <div class="pdp__price" data-p-price></div>
+      <div class="pdp-flash" aria-live="off">
+        <div class="pdp-flash__head"><span class="pdp-flash__tag"><span data-i="bolt" class="i-16"></span>Flash sale</span><span>Ends in</span></div>
+        <div class="countdown-boxes" data-countdown data-countdown-boxes></div>
+        <div class="pdp-flash__stock"><div class="pdp-flash__bar"><span style="width:68%"></span></div><span><b>68% claimed</b> · only a few left at this price</span></div>
+      </div>
       <div class="pdp__opts" data-p-opts></div>
       <div class="pdp__buy">
         <div class="qty"><button data-p-dec aria-label="Decrease"><span data-i="minus" class="i-18"></span></button><span data-p-qty>1</span><button data-p-inc aria-label="Increase"><span data-i="plus" class="i-18"></span></button></div>
@@ -59,6 +64,43 @@
     <div class="ptab-panel" data-ptab-panel hidden><div class="review"><span class="stars"><span data-i="star"></span><span data-i="star"></span><span data-i="star"></span><span data-i="star"></span><span data-i="star"></span></span><p>“Product review placeholder.”</p><b style="font-size:14px">Customer name</b></div></div>
   </div>
 </div>
+<section class="section nutri" id="nutrition">
+  <div class="container nutri__grid">
+    <div class="nutri__intro">
+      <span class="eyebrow">Nutrition facts</span>
+      <h2>What’s inside</h2>
+      <p class="muted">Per serving (150 g) · 4 servings per pack. Values are typical; check the pack for the most accurate information.</p>
+      <div class="nutri__tags"><span class="pill pill--success"><span data-i="leaf" class="i-16"></span>Vegetarian</span><span class="pill">No artificial colours</span><span class="pill pill--warn">Contains: milk, wheat, nuts</span></div>
+    </div>
+    <div class="nutri__v" data-nutri-v="label">
+      <div class="nl">
+        <h3 class="nl__title">Nutrition Facts</h3>
+        <div class="nl__line">4 servings per container</div>
+        <div class="nl__row nl__row--big"><b>Serving size</b><b>150 g</b></div>
+        <div class="nl__thick"></div>
+        <div class="nl__cal"><span><small>Amount per serving</small><b>Calories</b></span><strong>427</strong></div>
+        <div class="nl__med"></div>
+        <div class="nl__row nl__row--head"><span></span><b>% Daily Value*</b></div>
+        <div class="nl__row"><span><b>Total fat</b> 12 g</span><b>15%</b></div><div class="nl__row nl__row--sub"><span>Saturated fat 5 g</span><b>25%</b></div><div class="nl__row nl__row--sub"><span>Trans fat 0 g</span><b></b></div><div class="nl__row"><span><b>Cholesterol</b> 20 mg</span><b>7%</b></div><div class="nl__row"><span><b>Sodium</b> 160 mg</span><b>7%</b></div><div class="nl__row"><span><b>Total carbohydrate</b> 38 g</span><b>14%</b></div><div class="nl__row nl__row--sub"><span>Dietary fibre 3 g</span><b>11%</b></div><div class="nl__row nl__row--sub"><span>Total sugars 18 g</span><b></b></div><div class="nl__row"><span><b>Protein</b> 6 g</span><b>12%</b></div>
+        <div class="nl__thick"></div>
+        <div class="nl__row"><span>Calcium 120 mg</span><b>10%</b></div><div class="nl__row"><span>Iron 1.8 mg</span><b>10%</b></div><div class="nl__row"><span>Potassium 210 mg</span><b>4%</b></div>
+        <p class="nl__foot">* The % Daily Value tells you how much a nutrient in a serving contributes to a daily diet. 2,000 calories a day is used for general nutrition advice.</p>
+      </div>
+    </div>
+    <div class="nutri__v" data-nutri-v="cards">
+      <div class="nc">
+        <div class="nc__kcal"><span class="nc__ring nc__ring--lg" style="--p:21;--c:var(--brand)"><span><b>427</b><small>kcal</small></span></span><div><b>21% of your daily energy</b><small>Based on a 2,000 kcal diet · per 150 g serving</small></div></div>
+        <div class="nc__grid"><div class="nc__card"><span class="nc__ring" style="--p:12;--c:var(--brand)"><b>12%</b></span><b>6 g</b><small>Protein</small></div><div class="nc__card"><span class="nc__ring" style="--p:14;--c:var(--accent)"><b>14%</b></span><b>38 g</b><small>Carbs</small></div><div class="nc__card"><span class="nc__ring" style="--p:15;--c:var(--ink)"><b>15%</b></span><b>12 g</b><small>Fat</small></div><div class="nc__card"><span class="nc__ring" style="--p:36;--c:var(--error)"><b>36%</b></span><b>18 g</b><small>Sugar</small></div></div>
+      </div>
+    </div>
+    <div class="nutri__v" data-nutri-v="bars">
+      <div class="nb"><div class="nb__head"><b>Per serving · 427 kcal</b><small>% of daily value</small></div><div class="nb__row"><span>Total fat</span><span class="nb__bar"><span style="width:15%"></span></span><b>12 g</b><small>15%</small></div><div class="nb__row"><span>Saturated fat</span><span class="nb__bar"><span style="width:25%"></span></span><b>5 g</b><small>25%</small></div><div class="nb__row"><span>Sodium</span><span class="nb__bar"><span style="width:7%"></span></span><b>160 mg</b><small>7%</small></div><div class="nb__row"><span>Carbohydrate</span><span class="nb__bar"><span style="width:14%"></span></span><b>38 g</b><small>14%</small></div><div class="nb__row"><span>Fibre</span><span class="nb__bar"><span style="width:11%"></span></span><b>3 g</b><small>11%</small></div><div class="nb__row"><span>Sugars</span><span class="nb__bar"><span style="width:36%"></span></span><b>18 g</b><small>36%</small></div><div class="nb__row"><span>Protein</span><span class="nb__bar"><span style="width:12%"></span></span><b>6 g</b><small>12%</small></div></div>
+    </div>
+    <div class="nutri__v" data-nutri-v="table">
+      <table class="nt"><thead><tr><th scope="col">Typical values</th><th scope="col">Per 100 g</th><th scope="col">Per serving (150 g)</th></tr></thead><tbody><tr><th scope="row">Energy</th><td>1,190 kJ / 285 kcal</td><td>1,785 kJ / 427 kcal</td></tr><tr><th scope="row">Fat</th><td>8 g</td><td>12 g</td></tr><tr class="nt__sub"><th scope="row">of which saturates</th><td>3.3 g</td><td>5 g</td></tr><tr><th scope="row">Carbohydrate</th><td>25.3 g</td><td>38 g</td></tr><tr class="nt__sub"><th scope="row">of which sugars</th><td>12 g</td><td>18 g</td></tr><tr><th scope="row">Fibre</th><td>2 g</td><td>3 g</td></tr><tr><th scope="row">Protein</th><td>4 g</td><td>6 g</td></tr><tr><th scope="row">Salt</th><td>0.27 g</td><td>0.4 g</td></tr></tbody></table>
+    </div>
+  </div>
+</section>
 <section class="section section--surface pfaq" id="faq">
   <div class="container pfaq__grid">
     <div class="pfaq__intro">

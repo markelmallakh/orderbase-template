@@ -17,9 +17,9 @@
 <body data-page="home">
 <div id="site-header"></div>
 <main>
-<section class="hero" aria-roledescription="carousel" aria-label="Featured">
+<section class="hero hero-v" data-hero-v="full" data-slider="fade" aria-roledescription="carousel" aria-label="Featured">
   <div class="hero__slides">
-    <div class="hero__slide is-active" role="group" aria-roledescription="slide">
+    <div class="hero__slide is-active" role="group" aria-roledescription="slide" data-slide>
       <div class="hero__bg"><div data-ph="Campaign image 1920×800" data-ar="auto" class="ph--dark ph--flat"></div></div>
       <div class="container hero__content">
         <span class="eyebrow">The Winter Edit · New in</span>
@@ -28,7 +28,7 @@
         <div class="row wrap"><a href="shop.html?cat=new" class="btn btn--light btn--lg">Shop now <span data-i="arrow" class="i-18"></span></a></div>
       </div>
     </div>
-    <div class="hero__slide" role="group" aria-roledescription="slide">
+    <div class="hero__slide" role="group" aria-roledescription="slide" data-slide>
       <div class="hero__bg"><div data-ph="Sale banner 1920×800" data-ar="auto" class="ph--dark ph--flat"></div></div>
       <div class="container hero__content">
         <span class="eyebrow">Black Friday · Ends Sunday</span>
@@ -37,7 +37,7 @@
         <div class="row wrap"><a href="shop.html?cat=best" class="btn btn--light btn--lg">Shop now <span data-i="arrow" class="i-18"></span></a></div>
       </div>
     </div>
-    <div class="hero__slide" role="group" aria-roledescription="slide">
+    <div class="hero__slide" role="group" aria-roledescription="slide" data-slide>
       <div class="hero__bg"><div data-ph="Gift guide image 1920×800" data-ar="auto" class="ph--dark ph--flat"></div></div>
       <div class="container hero__content">
         <span class="eyebrow">The Gift Guide</span>
@@ -47,9 +47,102 @@
       </div>
     </div>
   </div>
-  <button type="button" class="hero__arrow hero__arrow--prev" data-hero-prev aria-label="Previous slide"><span data-i="left" class="i-24"></span></button>
-  <button type="button" class="hero__arrow hero__arrow--next" data-hero-next aria-label="Next slide"><span data-i="right" class="i-24"></span></button>
-  <div class="container hero__nav"><div class="hero__dots"></div></div>
+  <button type="button" class="hero__arrow hero__arrow--prev" data-prev aria-label="Previous slide"><span data-i="left" class="i-24"></span></button>
+  <button type="button" class="hero__arrow hero__arrow--next" data-next aria-label="Next slide"><span data-i="right" class="i-24"></span></button>
+  <div class="container hero__nav"><div class="hero__dots" data-dots></div></div>
+</section>
+<section class="hero-v hero-peek" data-hero-v="peek" data-slider="track" aria-roledescription="carousel" aria-label="Featured">
+  <div class="peek__viewport"><div class="peek__track" data-track>
+    <div class="peek__slide" data-slide>
+      <div class="ov-slide__bg"><div data-ph="Campaign image 1400×620" data-ar="auto" class="ph--dark ph--flat"></div></div>
+      <div class="ov-slide__body"><span class="eyebrow">The Winter Edit · New in</span><h2>Layers that keep up with your day.</h2><p>Knitwear, outerwear and everyday basics, just landed. Free delivery on orders over 1,000 EGP.</p><a href="shop.html?cat=new" class="btn btn--light btn--lg">Shop now <span data-i="arrow" class="i-18"></span></a></div>
+    </div>
+    <div class="peek__slide is-active" data-slide>
+      <div class="ov-slide__bg"><div data-ph="Sale banner 1400×620" data-ar="auto" class="ph--dark ph--flat"></div></div>
+      <div class="ov-slide__body"><span class="eyebrow">Black Friday · Ends Sunday</span><h2>Up to 40% off our best sellers.</h2><p>The biggest sale of the year is live. First order? Take an extra 10% with code <b>WELCOME10</b>.</p><a href="shop.html?cat=best" class="btn btn--light btn--lg">Shop now <span data-i="arrow" class="i-18"></span></a></div>
+    </div>
+    <div class="peek__slide" data-slide>
+      <div class="ov-slide__bg"><div data-ph="Gift guide image 1400×620" data-ar="auto" class="ph--dark ph--flat"></div></div>
+      <div class="ov-slide__body"><span class="eyebrow">The Gift Guide</span><h2>Gifts they’ll love, delivered to their door.</h2><p>Ready-made gift boxes from 250 EGP. We leave prices off the invoice and add your note by hand.</p><a href="shop.html?cat=gifts" class="btn btn--light btn--lg">Shop now <span data-i="arrow" class="i-18"></span></a></div>
+    </div>
+    <div class="peek__slide" data-slide>
+      <div class="ov-slide__bg"><div data-ph="New arrivals image 1400×620" data-ar="auto" class="ph--dark ph--flat"></div></div>
+      <div class="ov-slide__body"><span class="eyebrow">Just landed</span><h2>Fresh arrivals, every single week.</h2><p>Be first to the newest pieces in the collection before they sell out.</p><a href="shop.html?cat=new" class="btn btn--light btn--lg">Shop now <span data-i="arrow" class="i-18"></span></a></div>
+    </div>
+    <div class="peek__slide" data-slide>
+      <div class="ov-slide__bg"><div data-ph="Delivery image 1400×620" data-ar="auto" class="ph--dark ph--flat"></div></div>
+      <div class="ov-slide__body"><span class="eyebrow">Free delivery</span><h2>Free delivery on orders over 1,000 EGP.</h2><p>Same-day in your city when you order before 4 PM.</p><a href="shop.html?cat=essentials" class="btn btn--light btn--lg">Shop now <span data-i="arrow" class="i-18"></span></a></div>
+    </div>
+  </div></div>
+  <button type="button" class="slider-arrow slider-arrow--prev" data-prev aria-label="Previous slide"><span data-i="left" class="i-24"></span></button>
+  <button type="button" class="slider-arrow slider-arrow--next" data-next aria-label="Next slide"><span data-i="right" class="i-24"></span></button>
+  <div class="slider-dots slider-dots--ink" data-dots></div>
+</section>
+<section class="hero-v hero-3d" data-hero-v="product" data-slider="fade" aria-roledescription="carousel" aria-label="Featured product">
+  <div class="container hero-3d__grid">
+    <div class="hero-3d__copy">
+      <div class="hero-3d__text is-active" data-slide><span class="eyebrow">Signature collection</span><h1>The one everyone asks about.</h1><p class="lead">Our best-loved product, made in small batches and finished by hand. Rated 4.9 by more than 200 customers.</p><div class="row wrap"><a href="shop.html?cat=best" class="btn btn--primary btn--lg">Shop now <span data-i="arrow" class="i-18"></span></a><a href="product.html?id=p01" class="btn btn--secondary btn--lg">View product</a></div></div>
+      <div class="hero-3d__text" data-slide><span class="eyebrow">Limited edition</span><h1>Back for the season, for a short time.</h1><p class="lead">A seasonal favourite returns with a fresh look. Order early, it sells out every year.</p><div class="row wrap"><a href="shop.html?cat=seasonal" class="btn btn--primary btn--lg">Shop now <span data-i="arrow" class="i-18"></span></a><a href="product.html?id=p11" class="btn btn--secondary btn--lg">View product</a></div></div>
+      <div class="hero-3d__text" data-slide><span class="eyebrow">Gift-ready</span><h1>Wrapped, noted and delivered for you.</h1><p class="lead">The premium gift box, packed with your message and delivered straight to their door.</p><div class="row wrap"><a href="shop.html?cat=gifts" class="btn btn--primary btn--lg">Shop now <span data-i="arrow" class="i-18"></span></a><a href="product.html?id=p03" class="btn btn--secondary btn--lg">View product</a></div></div>
+      <div class="hero-3d__nav"><div class="slider-dots slider-dots--ink" data-dots></div><div class="row" style="gap:8px"><button type="button" class="slider-arrow slider-arrow--inline" data-prev aria-label="Previous"><span data-i="left" class="i-18"></span></button><button type="button" class="slider-arrow slider-arrow--inline" data-next aria-label="Next"><span data-i="right" class="i-18"></span></button></div></div>
+    </div>
+    <div class="hero-3d__stage" data-tilt>
+      <div class="hero-3d__ring"></div><div class="hero-3d__ring hero-3d__ring--2"></div>
+      <div class="hero-3d__product is-active" data-slide><div data-ph="Product cut-out 900×900" data-ar="1 / 1" data-icon="box"></div></div>
+      <div class="hero-3d__product" data-slide><div data-ph="Seasonal product 900×900" data-ar="1 / 1" data-icon="box"></div></div>
+      <div class="hero-3d__product" data-slide><div data-ph="Gift box 900×900" data-ar="1 / 1" data-icon="box"></div></div>
+      <div class="hero-3d__shadow"></div>
+      <span class="hero-3d__chip hero-3d__chip--a"><span data-i="star" class="i-16"></span>4.9 · 214 reviews</span>
+      <span class="hero-3d__chip hero-3d__chip--b"><small>From</small><b>EGP 850</b></span>
+      <span class="hero-3d__chip hero-3d__chip--c"><span data-i="truck" class="i-16"></span>Same-day delivery</span>
+    </div>
+  </div>
+</section>
+<section class="hero-v hero-split" data-hero-v="split" aria-label="Featured">
+  <div class="container hero-split__grid">
+    <div class="hero-split__main" data-slider="fade" aria-roledescription="carousel">
+      <div class="ov-slide is-active" data-slide>
+        <div class="ov-slide__bg"><div data-ph="Campaign image 1200×720" data-ar="auto" class="ph--dark ph--flat"></div></div>
+        <div class="ov-slide__body"><span class="eyebrow">The Winter Edit · New in</span><h2>Layers that keep up with your day.</h2><p>Knitwear, outerwear and everyday basics, just landed. Free delivery on orders over 1,000 EGP.</p><a href="shop.html?cat=new" class="btn btn--light btn--lg">Shop now <span data-i="arrow" class="i-18"></span></a></div>
+      </div>
+      <div class="ov-slide" data-slide>
+        <div class="ov-slide__bg"><div data-ph="Sale banner 1200×720" data-ar="auto" class="ph--dark ph--flat"></div></div>
+        <div class="ov-slide__body"><span class="eyebrow">Black Friday · Ends Sunday</span><h2>Up to 40% off our best sellers.</h2><p>The biggest sale of the year is live. First order? Take an extra 10% with code <b>WELCOME10</b>.</p><a href="shop.html?cat=best" class="btn btn--light btn--lg">Shop now <span data-i="arrow" class="i-18"></span></a></div>
+      </div>
+      <div class="ov-slide" data-slide>
+        <div class="ov-slide__bg"><div data-ph="Gift guide image 1200×720" data-ar="auto" class="ph--dark ph--flat"></div></div>
+        <div class="ov-slide__body"><span class="eyebrow">The Gift Guide</span><h2>Gifts they’ll love, delivered to their door.</h2><p>Ready-made gift boxes from 250 EGP. We leave prices off the invoice and add your note by hand.</p><a href="shop.html?cat=gifts" class="btn btn--light btn--lg">Shop now <span data-i="arrow" class="i-18"></span></a></div>
+      </div>
+      <button type="button" class="slider-arrow slider-arrow--prev" data-prev aria-label="Previous slide"><span data-i="left" class="i-24"></span></button>
+  <button type="button" class="slider-arrow slider-arrow--next" data-next aria-label="Next slide"><span data-i="right" class="i-24"></span></button>
+      <div class="slider-dots" data-dots></div>
+    </div>
+    <a class="promo-tile " href="shop.html?cat=new"><div data-ph="Promo 600×340" data-ar="auto" class="ph--dark ph--flat"></div><div class="promo-tile__body"><span class="eyebrow" style="color:inherit;opacity:.85">New in</span><h3>Fresh arrivals this week</h3><span class="btn btn--light btn--sm">Shop now <span data-i="arrow" class="i-16"></span></span></div></a>
+    <a class="promo-tile promo-tile--accent" href="shop.html?cat=gifts"><div data-ph="Promo 600×340" data-ar="auto" class="ph--dark ph--flat"></div><div class="promo-tile__body"><span class="eyebrow" style="color:inherit;opacity:.85">Gift boxes</span><h3>Ready to send, from EGP 250</h3><span class="btn btn--light btn--sm">Shop now <span data-i="arrow" class="i-16"></span></span></div></a>
+  </div>
+</section>
+<section class="hero-v hero-stacked" data-hero-v="stacked" aria-label="Featured">
+  <div class="hero-stacked__main" data-slider="fade" aria-roledescription="carousel">
+      <div class="ov-slide is-active" data-slide>
+        <div class="ov-slide__bg"><div data-ph="Campaign image 1920×640" data-ar="auto" class="ph--dark ph--flat"></div></div>
+        <div class="ov-slide__body"><span class="eyebrow">The Winter Edit · New in</span><h1>Layers that keep up with your day.</h1><p>Knitwear, outerwear and everyday basics, just landed. Free delivery on orders over 1,000 EGP.</p><a href="shop.html?cat=new" class="btn btn--light btn--lg">Shop now <span data-i="arrow" class="i-18"></span></a></div>
+      </div>
+      <div class="ov-slide" data-slide>
+        <div class="ov-slide__bg"><div data-ph="Sale banner 1920×640" data-ar="auto" class="ph--dark ph--flat"></div></div>
+        <div class="ov-slide__body"><span class="eyebrow">Black Friday · Ends Sunday</span><h1>Up to 40% off our best sellers.</h1><p>The biggest sale of the year is live. First order? Take an extra 10% with code <b>WELCOME10</b>.</p><a href="shop.html?cat=best" class="btn btn--light btn--lg">Shop now <span data-i="arrow" class="i-18"></span></a></div>
+      </div>
+      <div class="ov-slide" data-slide>
+        <div class="ov-slide__bg"><div data-ph="Gift guide image 1920×640" data-ar="auto" class="ph--dark ph--flat"></div></div>
+        <div class="ov-slide__body"><span class="eyebrow">The Gift Guide</span><h1>Gifts they’ll love, delivered to their door.</h1><p>Ready-made gift boxes from 250 EGP. We leave prices off the invoice and add your note by hand.</p><a href="shop.html?cat=gifts" class="btn btn--light btn--lg">Shop now <span data-i="arrow" class="i-18"></span></a></div>
+      </div>
+    <button type="button" class="slider-arrow slider-arrow--prev" data-prev aria-label="Previous slide"><span data-i="left" class="i-24"></span></button>
+  <button type="button" class="slider-arrow slider-arrow--next" data-next aria-label="Next slide"><span data-i="right" class="i-24"></span></button>
+    <div class="container slider-nav"><div class="slider-dots" data-dots></div></div>
+  </div>
+  <div class="container hero-stacked__row">
+    <a class="promo-tile " href="shop.html?cat=seasonal"><div data-ph="Promo 900×420" data-ar="auto" class="ph--dark ph--flat"></div><div class="promo-tile__body"><span class="eyebrow" style="color:inherit;opacity:.85">Seasonal</span><h3>The seasonal range is back</h3><span class="btn btn--light btn--sm">Shop now <span data-i="arrow" class="i-16"></span></span></div></a>
+    <a class="promo-tile promo-tile--accent" href="shop.html?cat=accessories"><div data-ph="Promo 900×420" data-ar="auto" class="ph--dark ph--flat"></div><div class="promo-tile__body"><span class="eyebrow" style="color:inherit;opacity:.85">Accessories</span><h3>Finish the look, from EGP 180</h3><span class="btn btn--light btn--sm">Shop now <span data-i="arrow" class="i-16"></span></span></div></a>
+  </div>
 </section>
 <section class="highlights" aria-label="Why shop with us">
   <div class="container highlights__grid">
@@ -60,10 +153,13 @@
   </div>
 </section>
 
-<section class="section--tight">
+<section class="section--tight" id="cats">
   <div class="container">
-    <div class="section-head"><div><h2>Shop by category</h2></div><a class="link" href="shop.html">View all</a></div>
-    <div class="cats" data-cats></div>
+    <div class="section-head"><div><h2>Shop by category</h2></div><div class="row" style="gap:12px"><div class="rail-nav cats-v" data-cats-v="slider"><button data-rail-prev="#cats-rail" aria-label="Previous"><span data-i="left" class="i-18"></span></button><button data-rail-next="#cats-rail" aria-label="Next"><span data-i="right" class="i-18"></span></button></div><a class="link" href="shop.html">View all</a></div></div>
+    <div class="cats cats-v" data-cats data-cats-v="circles"></div>
+    <div class="cats-grid cats-v" data-cats-grid data-cats-v="grid"></div>
+    <div class="cats-rail cats-v" id="cats-rail" data-cats-rail data-cats-v="slider"></div>
+    <div class="cats-tiles cats-v" data-cats-tiles data-cats-v="tiles"></div>
   </div>
 </section>
 

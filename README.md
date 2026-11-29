@@ -27,6 +27,23 @@ The floating **Customize** button opens a panel with:
 - 8 colour presets plus custom **brand** and **accent** pickers (hex input too)
 - **Light / Dark** mode
 
+### Layout styles (for client demos)
+
+The same panel has a **Layout styles** section. Each area switches live, and “View” jumps to the page where it shows:
+
+| Area | Styles |
+|---|---|
+| Navigation | Classic · All-products mega menu (Abu Auf) · Inline categories + quick-links menu (Sale Sucre) · Centered logo |
+| Hero banner | Full width · Center + peek · 3D product · Banner + 2 side · Full + 2 below (Percaal) |
+| Home categories | Circles · Card grid · Compact slider · Tiles |
+| Product card | Classic · Boxed button · Hover bar · Minimal |
+| Shop filters | Sidebar · Top bar dropdowns · Drawer · Quick chips |
+| Nutrition facts | Classic label · Macro cards · Daily-value bars · Per 100 g table |
+| About page | Story · Alternating · Timeline · Magazine |
+| Flash sale | Toggle: countdown in the top bar and on product pages |
+
+Each choice is stored with the theme and set on `<html>` as `data-ly-<area>` before first paint; CSS shows the matching variant. **To ship one layout:** set the values in `DEFAULT` in `assets/theme.js`, then delete the unused variants' markup/CSS if you want a lean build.
+
 The choice is saved per visitor in `localStorage` (`ob-theme`) and applied by
 `assets/theme.js` before first paint, so there's no flash.
 Text colour on brand buttons is picked automatically for contrast.

@@ -376,21 +376,74 @@
       '<button type="submit" class="btn btn--primary btn--block">Confirm location</button></form></div>';
     var locBar = '<div class="header__locbar"><div class="container"><button type="button" class="locbar" data-open="location">' + icon("truck", "i-18") +
       '<span class="locbar__text"><small>Location</small> <b><span data-loc-street>Street 9</span> <span data-loc-place>| New Cairo, Cairo</span></b></span>' + icon("down", "i-16") + "</button></div></div>";
+    var cats = CATEGORIES.map(function (c) { var h = "shop.html?cat=" + c.slug; return '<a href="' + h + '"' + (h === here ? ' class="is-active"' : "") + ">" + c.name + "</a>"; }).join("");
+    var quick = '<div class="quickmenu" data-quickmenu><button type="button" class="icon-btn" data-quick-toggle aria-haspopup="true" aria-expanded="false" aria-label="Quick links">' + icon("menu") + "</button>" +
+      '<div class="quickmenu__panel"><p class="quickmenu__title">Quick links</p>' + INFO_NAV.map(function (n) { return '<a href="' + n[0] + '">' + n[1] + icon("right", "i-16") + "</a>"; }).join("") +
+      '<hr><a href="my-account-orders.html">Track my order' + icon("right", "i-16") + '</a><a href="my-account.html">My account' + icon("right", "i-16") + "</a></div></div>";
     mount.outerHTML =
-      '<div class="topbar"><div class="container topbar__inner"><p class="topbar__promo">' + CONFIG.announcement + '</p><nav class="topbar__links" aria-label="Information">' + info + "</nav></div></div>" +
+      '<div class="topbar"><div class="container topbar__inner"><p class="topbar__promo">' + CONFIG.announcement + "</p>" +
+      '<a class="topbar__flash" href="shop.html?cat=best">' + icon("bolt", "i-16") + "<b>Flash sale</b><span>Up to 40% off · ends in</span>" + '<span class="countdown" data-countdown></span><u>Shop now</u></a>' +
+      '<nav class="topbar__links" aria-label="Information">' + info + "</nav></div></div>" +
       '<header class="header"><div class="container header__bar">' +
       '<button class="icon-btn hamburger" data-open="menu" aria-label="Open menu">' + icon("menu") + "</button>" +
       logoHTML() + locMenu +
+      '<nav class="hdr-inline" aria-label="Shop categories">' + cats + "</nav>" +
       '<div class="header__actions">' +
       '<button class="icon-btn" data-open="search" aria-label="Search">' + icon("search") + "</button>" +
       '<a class="icon-btn hide-xs" href="my-account-favorites.html" aria-label="Favourites">' + icon("heart") + '<span class="badge-count" data-fav-count></span></a>' +
       '<a class="icon-btn" href="my-account.html" aria-label="My account">' + icon("user") + "</a>" +
       '<button class="icon-btn" data-open="cart" aria-label="Cart">' + icon("bag") + '<span class="badge-count" data-cart-count></span></button>' +
-      "</div></div>" +
-      '<nav class="header__nav" aria-label="Shop categories"><div class="container nav">' + nav + "</div></nav>" +
+      quick + "</div></div>" +
+      '<nav class="header__nav" aria-label="Shop categories"><div class="container nav">' + megaHTML() + nav + "</div></nav>" +
       locBar +
       "</header>";
   }
+  // Abu Auf–style "All products" mega menu: categories on the left, the hovered
+  // category's products + a promo tile on the right.
+  function megaHTML() {
+    var side = CATEGORIES.map(function (c, i) { return '<button type="button" class="mega__cat' + (i ? "" : " is-active") + '" data-mega-cat="' + c.slug + '">' + icon(c.icon, "i-18") + "<span>" + c.name + "</span>" + icon("right", "i-16") + "</button>"; }).join("");
+    var panes = CATEGORIES.map(function (c, i) {
+      var items = PRODUCTS.filter(function (p) { return p.cat === c.slug; }).slice(0, 4);
+      if (items.length < 4) items = items.concat(PRODUCTS.filter(function (p) { return p.cat !== c.slug; }).slice(0, 4 - items.length));
+      return '<div class="mega__pane' + (i ? "" : " is-active") + '" data-mega-pane="' + c.slug + '"><div class="mega__head"><b>' + c.name + '</b><a class="link" href="shop.html?cat=' + c.slug + '">Shop all ' + c.name.toLowerCase() + "</a></div>" +
+        '<div class="mega__grid">' + items.map(function (p) { return '<a class="mega__item" href="product.html?id=' + p.id + '">' + ph(false, { ar: "1 / 1" }) + "<span>" + esc(p.name) + "</span><b>" + money(p.price) + "</b></a>"; }).join("") +
+        '<a class="mega__promo" href="shop.html?cat=' + c.slug + '">' + ph("Promo 600×800", { cls: "ph--dark", ar: "3 / 4" }) + "<span><small>This week</small><b>Save up to 25%</b></span></a></div></div>";
+    }).join("");
+    return '<div class="mega" data-mega><button type="button" class="mega__btn" data-mega-toggle aria-expanded="false">' + icon("menu", "i-18") + "All products" + icon("down", "i-16") + "</button>" +
+      '<div class="mega__panel"><div class="mega__side">' + side + '<a class="mega__all" href="shop.html">View all products' + icon("arrow", "i-16") + "</a></div>" + panes + "</div></div>";
+  }
+  function initHeaderMenus() {
+    function wire(rootSel, toggleSel) {
+      var root = $(rootSel); if (!root) return;
+      var btn = $(toggleSel, root);
+      btn.addEventListener("click", function (e) { e.stopPropagation(); var open = !root.classList.contains("is-open"); closeMenus(); root.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", String(open)); });
+    }
+    function closeMenus() { $$("[data-mega], [data-quickmenu]").forEach(function (m) { m.classList.remove("is-open"); var b = $("[aria-expanded]", m); if (b) b.setAttribute("aria-expanded", "false"); }); }
+    wire("[data-mega]", "[data-mega-toggle]");
+    wire("[data-quickmenu]", "[data-quick-toggle]");
+    document.addEventListener("click", function (e) { if (!e.target.closest("[data-mega]") && !e.target.closest("[data-quickmenu]")) closeMenus(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenus(); });
+    $$("[data-mega-cat]").forEach(function (b) {
+      var show = function () { $$("[data-mega-cat]").forEach(function (x) { x.classList.toggle("is-active", x === b); }); $$("[data-mega-pane]").forEach(function (p) { p.classList.toggle("is-active", p.dataset.megaPane === b.dataset.megaCat); }); };
+      b.addEventListener("mouseenter", show); b.addEventListener("focus", show); b.addEventListener("click", function () { location.href = "shop.html?cat=" + b.dataset.megaCat; });
+    });
+  }
+  // Flash sale countdown: runs to midnight, shown wherever [data-countdown] sits (top bar, product page)
+  function initCountdowns() {
+    var els = $$("[data-countdown]"); if (!els.length) return;
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function tick() {
+      var now = new Date(), end = new Date(now); end.setHours(23, 59, 59, 999);
+      var s = Math.max(0, Math.floor((end - now) / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+      els.forEach(function (el) {
+        el.innerHTML = el.hasAttribute("data-countdown-boxes")
+          ? "<span><b>" + pad(h) + "</b><small>Hours</small></span><i>:</i><span><b>" + pad(m) + "</b><small>Mins</small></span><i>:</i><span><b>" + pad(sec) + "</b><small>Secs</small></span>"
+          : pad(h) + ":" + pad(m) + ":" + pad(sec);
+      });
+    }
+    tick(); setInterval(tick, 1000);
+  }
+
   function renderFooter() {
     var mount = $("#site-footer");
     if (!mount) return;
@@ -616,6 +669,8 @@
 
     initCart();
     initWidgets();
+    initHeaderMenus();
+    initCountdowns();
     initThemePanel();
   }
   function paintFavs() {
@@ -707,11 +762,11 @@
   }
   function widgetHTML(p) {
     if (isVariable(p)) {
-      return '<a class="pw pw--go" href="product.html?id=' + p.id + '" aria-label="Choose options for ' + esc(p.name) + '">' + icon("right", "i-24") + "</a>";
+      return '<a class="pw pw--go" href="product.html?id=' + p.id + '" aria-label="Choose options for ' + esc(p.name) + '">' + icon("right", "i-24") + '<span class="pw__label">Choose options</span></a>';
     }
     var q = simpleQty(p.id);
     return '<span class="pw" data-pw="' + p.id + '">' +
-      '<button type="button" class="pw__add" data-pw-add aria-label="Add ' + esc(p.name) + ' to cart"' + (q ? " hidden" : "") + ">" + icon("plus", "i-24") + "</button>" +
+      '<button type="button" class="pw__add" data-pw-add aria-label="Add ' + esc(p.name) + ' to cart"' + (q ? " hidden" : "") + ">" + icon("plus", "i-24") + '<span class="pw__label">Add to cart</span></button>' +
       '<span class="pw__counter" data-pw-counter' + (q ? "" : " hidden") + ">" +
       '<button type="button" class="pw__dec" data-pw-dec data-icon="' + (q > 1 ? "minus" : "trash") + '" aria-label="Remove one">' + icon(q > 1 ? "minus" : "trash", "i-18") + "</button>" +
       '<span class="pw__qty" data-pw-qty aria-live="polite">' + (q || 1) + "</span>" +
@@ -800,6 +855,22 @@
   }
 
   /* ---------- Theme panel (the sellable feature) ---------- */
+  // Layout section of the Customize panel: one option group per area + where to see it
+  var LAYOUT_META = {
+    nav: ["Navigation", "index.html"], hero: ["Hero banner", "index.html"], cats: ["Home categories", "index.html#cats"],
+    card: ["Product card", "shop.html"], filters: ["Shop filters", "shop.html"], nutrition: ["Nutrition facts", "product.html?id=p01#nutrition"], about: ["About page", "about.html"]
+  };
+  function layoutControls() {
+    var T = window.OBTheme;
+    return '<div class="tp__layout"><h5>Layout styles</h5><p class="tp__note">Switch any area live. “View” opens the page where it shows.</p>' +
+      Object.keys(LAYOUT_META).map(function (k) {
+        return '<div class="tp__group"><div class="tp__group-head"><b>' + LAYOUT_META[k][0] + '</b><a href="' + LAYOUT_META[k][1] + '" class="link">View</a></div><div class="tp__opts">' +
+          T.LAYOUTS[k].map(function (o) { return '<button type="button" data-tp-layout="' + k + '" data-v="' + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div></div>";
+      }).join("") +
+      '<label class="tp__flash"><span class="tp__flash-icon">' + icon("bolt", "i-18") + '</span><span><b>Flash sale</b><small>Countdown in the top bar and on product pages</small></span><span class="switch"><input type="checkbox" data-tp-flash><span class="switch__track"></span></span></label>' +
+      '<button type="button" class="btn btn--secondary btn--sm" data-tp-layout-reset>Reset layout</button></div>';
+  }
+
   function initThemePanel() {
     var T = window.OBTheme;
     if (!T) return;
@@ -819,6 +890,7 @@
       "<div><h5>Custom colours</h5>" +
       '<label class="tp__color"><input type="color" data-tp-color="brand" aria-label="Brand colour" /><div>Brand<small>Buttons, links, highlights</small></div><input type="text" data-tp-hex="brand" maxlength="7" aria-label="Brand hex" /></label>' +
       '<label class="tp__color"><input type="color" data-tp-color="accent" aria-label="Accent colour" /><div>Accent<small>Badges, ratings, decoration</small></div><input type="text" data-tp-hex="accent" maxlength="7" aria-label="Accent hex" /></label></div>' +
+      layoutControls() +
       "</div></aside>"
     );
     var panel = $("[data-tp]");
@@ -826,13 +898,19 @@
       $$("[data-tp-preset]", panel).forEach(function (b) { b.classList.toggle("is-active", b.dataset.tpPreset === state.preset); });
       ["mode"].forEach(function (k) { $$("[data-tp-" + k + "]", panel).forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-tp-" + k) === state[k]); }); });
       ["brand", "accent"].forEach(function (k) { $('[data-tp-color="' + k + '"]', panel).value = state[k]; $('[data-tp-hex="' + k + '"]', panel).value = state[k].toUpperCase(); });
+      $$("[data-tp-layout]", panel).forEach(function (b) { b.classList.toggle("is-active", (state[b.dataset.tpLayout] || T.DEFAULT[b.dataset.tpLayout]) === b.dataset.v); });
+      $("[data-tp-flash]", panel).checked = state.flash === "on";
     }
     function commit() { state.radius = T.DEFAULT.radius; state.font = T.DEFAULT.font; T.save(state); T.apply(state); paint(); document.dispatchEvent(new CustomEvent("ob:theme-changed")); }
     panel.addEventListener("click", function (e) {
+      var lb = e.target.closest("[data-tp-layout]");
+      if (lb) { state[lb.dataset.tpLayout] = lb.dataset.v; commit(); document.dispatchEvent(new CustomEvent("ob:layout", { detail: { key: lb.dataset.tpLayout } })); return; }
+      if (e.target.closest("[data-tp-layout-reset]")) { Object.keys(T.LAYOUTS).concat(["flash"]).forEach(function (k) { state[k] = T.DEFAULT[k]; }); commit(); document.dispatchEvent(new CustomEvent("ob:layout")); toast("Layout reset"); return; }
       var pr = e.target.closest("[data-tp-preset]");
       if (pr) { var p = T.PRESETS[pr.dataset.tpPreset]; state.preset = pr.dataset.tpPreset; state.brand = p.brand; state.accent = p.accent; commit(); return; }
       ["mode"].forEach(function (k) { var b = e.target.closest("[data-tp-" + k + "]"); if (b) { state[k] = b.getAttribute("data-tp-" + k); commit(); } });
     });
+    $("[data-tp-flash]", panel).addEventListener("change", function (e) { state.flash = e.target.checked ? "on" : "off"; commit(); document.dispatchEvent(new CustomEvent("ob:layout", { detail: { key: "flash" } })); });
     $$("[data-tp-color]", panel).forEach(function (inp) {
       inp.addEventListener("input", function () { state[inp.dataset.tpColor] = inp.value; state.preset = "custom"; commit(); });
     });
@@ -859,42 +937,76 @@
      ================================================================ */
   var Pages = {};
 
-  Pages.home = function () {
-    // Hero slider: arrows, dots with progress, autoplay (pauses on hover/focus), swipe, arrow keys
-    var hero = $(".hero"), slides = $$(".hero__slide"), dots = $(".hero__dots"), idx = 0, timer, DELAY = 6000;
-    if (hero && slides.length) {
-      hero.style.setProperty("--hero-delay", DELAY / 1000 + "s");
-      dots.innerHTML = slides.map(function (_, i) { return '<button type="button" aria-label="Go to slide ' + (i + 1) + '"></button>'; }).join("");
-      var go = function (i) {
-        idx = (i + slides.length) % slides.length;
-        slides.forEach(function (s, j) { s.classList.toggle("is-active", j === idx); s.setAttribute("aria-hidden", j === idx ? "false" : "true"); s.inert = j !== idx; });
-        $$("button", dots).forEach(function (d, j) {
-          d.classList.remove("is-active");
-          if (j === idx) { void d.offsetWidth; d.classList.add("is-active"); d.setAttribute("aria-current", "true"); } else d.removeAttribute("aria-current");
-        });
-        restart();
-      };
-      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var restart = function () { clearInterval(timer); if (!reduce && !hero.classList.contains("is-paused")) timer = setInterval(function () { go(idx + 1); }, DELAY); };
-      $$("button", dots).forEach(function (d, j) { d.addEventListener("click", function () { go(j); }); });
-      $("[data-hero-prev]", hero).addEventListener("click", function () { go(idx - 1); });
-      $("[data-hero-next]", hero).addEventListener("click", function () { go(idx + 1); });
-      var pause = function () { hero.classList.add("is-paused"); clearInterval(timer); };
-      var resume = function () { hero.classList.remove("is-paused"); go(idx); };
-      hero.addEventListener("mouseenter", pause);
-      hero.addEventListener("mouseleave", resume);
-      hero.addEventListener("focusin", pause);
-      hero.addEventListener("focusout", function (e) { if (!hero.contains(e.relatedTarget)) resume(); });
-      hero.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") go(idx - 1); if (e.key === "ArrowRight") go(idx + 1); });
-      var x0 = null;
-      hero.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-      hero.addEventListener("touchend", function (e) {
-        if (x0 === null) return;
-        var dx = e.changedTouches[0].clientX - x0; x0 = null;
-        if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
-      });
-      go(0);
+  // Generic slider for every hero style.
+  //   data-slider="fade"  → [data-slide] items toggle .is-active (items sharing an index move together)
+  //   data-slider="track" → [data-track] slides sideways so the active slide is centred and neighbours peek
+  // Dots ([data-dots]) get a progress fill, autoplay pauses on hover/focus, swipe + arrow keys work.
+  function initSlider(root) {
+    var all = $$("[data-slide]", root), track = $("[data-track]", root), dots = $("[data-dots]", root), DELAY = 6000, timer;
+    var groups = [];
+    if (track) groups = all.map(function (el) { return [el]; });
+    else {
+      // a slide index = position among siblings of the same parent
+      var byParent = new Map();
+      all.forEach(function (el) { var l = byParent.get(el.parentNode) || []; l.push(el); byParent.set(el.parentNode, l); });
+      byParent.forEach(function (list) { list.forEach(function (el, i) { (groups[i] = groups[i] || []).push(el); }); });
     }
+    var n = groups.length, idx = 0;
+    if (!n) return;
+    idx = track ? Math.min(1, n - 1) : 0;
+    root.style.setProperty("--hero-delay", DELAY / 1000 + "s");
+    if (dots) dots.innerHTML = groups.map(function (_, i) { return '<button type="button" aria-label="Go to slide ' + (i + 1) + '"></button>'; }).join("");
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function place() {
+      if (!track) return;
+      var vp = track.parentNode, sl = groups[idx][0], gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      var x = sl.offsetLeft - (vp.clientWidth - sl.offsetWidth) / 2;
+      track.style.transform = "translateX(" + -x + "px)";
+      void gap;
+    }
+    function go(i) {
+      idx = (i + n) % n;
+      groups.forEach(function (g, k) { g.forEach(function (el) { el.classList.toggle("is-active", k === idx); el.setAttribute("aria-hidden", k === idx ? "false" : "true"); if (!track) el.inert = k !== idx; }); });
+      if (dots) $$("button", dots).forEach(function (d, k) { d.classList.remove("is-active"); if (k === idx) { void d.offsetWidth; d.classList.add("is-active"); d.setAttribute("aria-current", "true"); } else d.removeAttribute("aria-current"); });
+      place(); restart();
+    }
+    function restart() { clearInterval(timer); if (!reduce && !root.classList.contains("is-paused")) timer = setInterval(function () { if (root.offsetParent) go(idx + 1); }, DELAY); }
+    if (dots) $$("button", dots).forEach(function (d, k) { d.addEventListener("click", function () { go(k); }); });
+    var prev = $("[data-prev]", root), next = $("[data-next]", root);
+    if (prev) prev.addEventListener("click", function () { go(idx - 1); });
+    if (next) next.addEventListener("click", function () { go(idx + 1); });
+    if (track) groups.forEach(function (g, k) { g[0].addEventListener("click", function (e) { if (k !== idx) { e.preventDefault(); go(k); } }); });
+    root.addEventListener("mouseenter", function () { root.classList.add("is-paused"); clearInterval(timer); });
+    root.addEventListener("mouseleave", function () { root.classList.remove("is-paused"); restart(); });
+    root.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") go(idx - 1); if (e.key === "ArrowRight") go(idx + 1); });
+    var x0 = null;
+    root.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1)); });
+    addEventListener("resize", place);
+    document.addEventListener("ob:layout", function () { setTimeout(function () { go(idx); }, 30); });
+    go(idx);
+  }
+  // 3D product stage: tilts toward the pointer
+  function initTilt() {
+    $$("[data-tilt]").forEach(function (st) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      st.addEventListener("pointermove", function (e) {
+        var r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        st.style.setProperty("--ry", (x * 18).toFixed(2) + "deg"); st.style.setProperty("--rx", (-y * 14).toFixed(2) + "deg");
+      });
+      st.addEventListener("pointerleave", function () { st.style.setProperty("--ry", "0deg"); st.style.setProperty("--rx", "0deg"); });
+    });
+  }
+
+  Pages.home = function () {
+    $$("[data-slider]").forEach(initSlider);
+    initTilt();
+    // Category styles (grid / compact slider / tiles); circles are rendered just below
+    var count = function (c) { return PRODUCTS.filter(function (p) { return p.cat === c.slug; }).length; };
+    var cg = $("[data-cats-grid]"), cr = $("[data-cats-rail]"), ct = $("[data-cats-tiles]");
+    if (cg) cg.innerHTML = CATEGORIES.map(function (c) { return '<a class="catcard" href="shop.html?cat=' + c.slug + '">' + ph(c.name + " 600×450", { ar: "4 / 3", icon: c.icon }) + '<span class="catcard__body"><b>' + c.name + "</b><small>" + count(c) + " products</small></span>" + icon("arrow", "i-18") + "</a>"; }).join("");
+    if (cr) cr.innerHTML = CATEGORIES.concat(CATEGORIES).map(function (c) { return '<a class="catpill" href="shop.html?cat=' + c.slug + '"><span class="catpill__icon">' + icon(c.icon, "i-24") + "</span><span><b>" + c.name + "</b><small>" + count(c) + " items</small></span></a>"; }).join("");
+    if (ct) ct.innerHTML = CATEGORIES.map(function (c, i) { return '<a class="cattile cattile--' + i + '" href="shop.html?cat=' + c.slug + '">' + ph(c.name, { cls: "ph--dark", ar: "auto", icon: c.icon }) + '<span class="cattile__body"><small>' + count(c) + " products</small><b>" + c.name + "</b><span class=\"cattile__cta\">Shop now" + icon("arrow", "i-16") + "</span></span></a>"; }).join("");
     // Category circles
     var cats = $("[data-cats]");
     if (cats) cats.innerHTML = CATEGORIES.map(function (c) { return '<a class="cat" href="shop.html?cat=' + c.slug + '">' + ph(false, { cls: "ph--round", icon: c.icon }).replace('class="ph__label"', 'class="ph__label"') + "<span>" + c.name + "</span></a>"; }).join("");
@@ -944,12 +1056,50 @@
       countEl.textContent = list.length + " products";
       paintFavs();
     }
+    // Active-filter counts on the group buttons (visible in the top-bar style)
+    function counts() {
+      var nCat = $$("input:checked", catBox).length, nPrice = ($("[data-min]").value ? 1 : 0) + ($("[data-max]").value ? 1 : 0), nSale = $("[data-sale-only]").checked ? 1 : 0;
+      [["cat", nCat], ["price", nPrice], ["offers", nSale]].forEach(function (x) { var b = $('[data-fgroup="' + x[0] + '"]'); if (b) b.dataset.count = x[1] || ""; });
+      paintChips();
+    }
+    // Quick chips (chips style): drive the same inputs as the sidebar
+    var qf = $("[data-quickfilters]");
+    var PRICE_BUCKETS = [["Under 300", "", "299"], ["300 – 600", "300", "600"], ["Over 600", "601", ""]];
+    if (qf) {
+      qf.innerHTML = '<div class="qf__row">' + CATEGORIES.map(function (c) { return '<button type="button" class="chip" data-qf-cat="' + c.slug + '">' + icon(c.icon, "i-16") + c.name + "</button>"; }).join("") + "</div>" +
+        '<div class="qf__row">' + PRICE_BUCKETS.map(function (b, i) { return '<button type="button" class="chip" data-qf-price="' + i + '">' + b[0] + "</button>"; }).join("") +
+        '<button type="button" class="chip" data-qf-sale>' + icon("tag", "i-16") + 'On sale</button><button type="button" class="link qf__clear" data-clear-filters-2>Clear all</button></div>';
+      qf.addEventListener("click", function (e) {
+        var c = e.target.closest("[data-qf-cat]"), pr = e.target.closest("[data-qf-price]"), sa = e.target.closest("[data-qf-sale]");
+        if (c) { var box = $('input[value="' + c.dataset.qfCat + '"]', catBox); box.checked = !box.checked; }
+        if (pr) { var b = PRICE_BUCKETS[+pr.dataset.qfPrice], on = pr.classList.contains("is-active"); $("[data-min]").value = on ? "" : b[1]; $("[data-max]").value = on ? "" : b[2]; }
+        if (sa) $("[data-sale-only]").checked = !$("[data-sale-only]").checked;
+        if (e.target.closest("[data-clear-filters-2]")) { $("[data-clear-filters]").click(); return; }
+        if (c || pr || sa) { apply(); counts(); }
+      });
+    }
+    function paintChips() {
+      if (!qf) return;
+      $$("[data-qf-cat]", qf).forEach(function (b) { b.classList.toggle("is-active", !!$('input[value="' + b.dataset.qfCat + '"]:checked', catBox)); });
+      $$("[data-qf-price]", qf).forEach(function (b) { var x = PRICE_BUCKETS[+b.dataset.qfPrice]; b.classList.toggle("is-active", $("[data-min]").value === x[1] && $("[data-max]").value === x[2] && (x[1] || x[2])); });
+      var sb = $("[data-qf-sale]", qf); if (sb) sb.classList.toggle("is-active", $("[data-sale-only]").checked);
+    }
+    $$("[data-fgroup]").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var g = b.parentNode, open = !g.classList.contains("is-open");
+        $$(".fgroup.is-open").forEach(function (x) { x.classList.remove("is-open"); });
+        g.classList.toggle("is-open", open);
+      });
+    });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".fgroup")) $$(".fgroup.is-open").forEach(function (x) { x.classList.remove("is-open"); }); });
+    $(".filters").addEventListener("input", counts);
     $(".filters").addEventListener("input", apply);
     sort.addEventListener("change", apply);
-    $("[data-clear-filters]").addEventListener("click", function () { $$(".filters input").forEach(function (i) { if (i.type === "checkbox") i.checked = false; else i.value = ""; }); apply(); });
+    $("[data-clear-filters]").addEventListener("click", function () { $$(".filters input").forEach(function (i) { if (i.type === "checkbox") i.checked = false; else i.value = ""; }); apply(); counts(); });
     $$("[data-filters-toggle]").forEach(function (b) { b.addEventListener("click", function () { $(".filters").classList.toggle("is-open"); $(".backdrop").classList.toggle("is-open"); }); });
     $(".backdrop").addEventListener("click", function () { $(".filters").classList.remove("is-open"); });
-    apply();
+    apply(); counts();
   };
 
   Pages.product = function () {

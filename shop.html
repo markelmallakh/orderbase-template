@@ -25,13 +25,14 @@
 <section class="section--tight">
   <div class="container shop">
     <aside class="filters" aria-label="Filters">
-      <div class="row between"><h4 style="margin:0;font-size:16px">Filters</h4><button class="link" style="font-size:13px" data-clear-filters>Clear all</button></div>
-      <div><h4>Category</h4><div data-filter-cats></div></div>
-      <div><h4>Price</h4><div class="range-row"><input class="input" type="number" min="0" placeholder="Min" data-min aria-label="Min price"><span class="muted">–</span><input class="input" type="number" min="0" placeholder="Max" data-max aria-label="Max price"></div></div>
-      <div><h4>Offers</h4><label class="check"><input type="checkbox" data-sale-only><span>On sale only</span></label></div>
+      <div class="filters__head"><h4>Filters</h4><button class="link" style="font-size:13px" data-clear-filters>Clear all</button></div>
+      <div class="fgroup"><button type="button" class="fgroup__btn" data-fgroup="cat">Category<span data-i="down" class="i-16"></span></button><div class="fgroup__body" data-filter-cats></div></div>
+      <div class="fgroup"><button type="button" class="fgroup__btn" data-fgroup="price">Price<span data-i="down" class="i-16"></span></button><div class="fgroup__body"><div class="range-row"><input class="input" type="number" min="0" placeholder="Min" data-min aria-label="Min price"><span class="muted">–</span><input class="input" type="number" min="0" placeholder="Max" data-max aria-label="Max price"></div></div></div>
+      <div class="fgroup"><button type="button" class="fgroup__btn" data-fgroup="offers">Offers<span data-i="down" class="i-16"></span></button><div class="fgroup__body"><label class="check"><input type="checkbox" data-sale-only><span>On sale only</span></label></div></div>
       <button class="btn btn--primary filter-btn" data-filters-toggle>Show results</button>
     </aside>
     <div>
+      <div class="quickfilters" data-quickfilters></div>
       <div class="toolbar">
         <span class="muted" data-shop-count></span>
         <div class="row">

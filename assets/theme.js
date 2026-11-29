@@ -24,7 +24,18 @@
     midnight:   { label: "Midnight",   brand: "#111827", accent: "#C9A227" }
   };
 
-  var DEFAULT = { preset: "indigo", brand: "#4F46E5", accent: "#F59E0B", mode: "light", radius: "soft", font: "modern" };
+  var DEFAULT = { preset: "indigo", brand: "#4F46E5", accent: "#F59E0B", mode: "light", radius: "soft", font: "modern",
+    // Layout styles (each becomes a data-* attribute on <html>; CSS shows the matching variant)
+    nav: "classic", hero: "full", card: "classic", filters: "sidebar", cats: "circles", about: "story", nutrition: "label", flash: "off" };
+  var LAYOUTS = {
+    nav:     [["classic", "Classic"], ["mega", "All-products menu"], ["inline", "Inline categories"], ["centered", "Centered logo"]],
+    hero:    [["full", "Full width"], ["peek", "Center + peek"], ["product", "3D product"], ["split", "Banner + 2 side"], ["stacked", "Full + 2 below"]],
+    card:    [["classic", "Classic"], ["boxed", "Boxed button"], ["hover", "Hover bar"], ["minimal", "Minimal"]],
+    filters: [["sidebar", "Sidebar"], ["top", "Top bar"], ["drawer", "Drawer"], ["chips", "Quick chips"]],
+    cats:    [["circles", "Circles"], ["grid", "Card grid"], ["slider", "Compact slider"], ["tiles", "Tiles"]],
+    about:   [["story", "Story"], ["split", "Alternating"], ["timeline", "Timeline"], ["magazine", "Magazine"]],
+    nutrition: [["label", "Classic label"], ["cards", "Macro cards"], ["bars", "Daily-value bars"], ["table", "Per 100 g table"]]
+  };
 
   var RADII = { sharp: ["0px", "0px", "0px"], soft: ["6px", "10px", "16px"], round: ["12px", "18px", "28px"] };
   var FONTS = {
@@ -88,10 +99,12 @@
     s.setProperty("--font-display", f.display);
     s.setProperty("--display-weight", f.weight);
     root.setAttribute("data-theme", t.mode === "dark" ? "dark" : "light");
+    for (var k in LAYOUTS) root.setAttribute("data-ly-" + k, t[k] || DEFAULT[k]);
+    root.setAttribute("data-ly-flash", t.flash === "on" ? "on" : "off");
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", t.brand);
   }
 
-  window.OBTheme = { KEY: KEY, PRESETS: PRESETS, DEFAULT: DEFAULT, RADII: RADII, FONTS: FONTS, read: read, save: save, apply: apply, onColor: onColor };
+  window.OBTheme = { KEY: KEY, PRESETS: PRESETS, DEFAULT: DEFAULT, LAYOUTS: LAYOUTS, RADII: RADII, FONTS: FONTS, read: read, save: save, apply: apply, onColor: onColor };
   apply();
 })();
