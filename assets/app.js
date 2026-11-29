@@ -199,58 +199,60 @@
   /* ================================================================
      3. UI HELPERS
      ================================================================ */
+  // OrderBase line kit: 24px grid, 1.5px rounded stroke, one tinted shape per icon (class "t")
+  // drawn underneath. The tint is currentColor at low opacity, so every icon follows the theme.
   var ICONS = {
-    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-    bag: '<path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
-    heart: '<path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.9 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.8 1.3-1.7 2.8-2.8 4.8-2.8 3.3 0 5.5 3.1 4.4 6.2C19.5 15.4 12 20 12 20z"/>',
-    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
-    close: '<path d="M6 6l12 12M18 6 6 18"/>',
-    right: '<path d="m9 6 6 6-6 6"/>',
-    left: '<path d="m15 6-6 6 6 6"/>',
-    down: '<path d="m6 9 6 6 6-6"/>',
-    plus: '<path d="M12 5v14M5 12h14"/>',
-    minus: '<path d="M5 12h14"/>',
-    trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
-    truck: '<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
-    store: '<path d="M4 9.5 5.5 4h13L20 9.5M4 9.5V20h16V9.5M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M10 20v-5h4v5"/>',
-    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
-    bolt: '<path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/>',
-    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
-    card: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/>',
-    cash: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>',
-    wallet: '<path d="M4 7a2 2 0 0 1 2-2h11v4"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/>',
-    gift: '<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.6-5-1.5S10 8 12 8zm0 0c1.5-3 5-3.6 5-1.5S14 8 12 8z"/>',
-    tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/>',
-    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
-    checkc: '<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.7L16.2 9.5"/>',
-    star: '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="currentColor" stroke="none"/>',
-    staro: '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
-    pin: '<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
-    phone: '<path d="M5 3.5h3.5l1.8 4.6-2.3 1.5a11 11 0 0 0 6.4 6.4l1.5-2.3 4.6 1.8V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.1A1.5 1.5 0 0 1 5 3.5z"/>',
-    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/>',
-    box: '<path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="m3.5 7.5 8.5 4.5 8.5-4.5M12 12v9"/>',
-    logout: '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/>',
-    home: '<path d="M4 10.5 12 4l8 6.5V20h-5.5v-6h-5v6H4z"/>',
-    grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
-    edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
-    coins: '<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 15v2c0 1.7 2.7 3 6 3s6-1.3 6-3v-5c0-1.6-2.4-2.9-5.5-3"/>',
-    ticket: '<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.2"/>',
-    palette: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.9 1.8-1.8 0-1.2-1-1.6-1-2.7 0-1 .8-1.7 1.8-1.7h2.2a3.7 3.7 0 0 0 3.7-3.7C20.5 6.9 16.7 3.5 12 3.5z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7.3" r="1.2"/><circle cx="14.5" cy="7.3" r="1.2"/>',
-    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
-    moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
-    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
-    filter: '<path d="M4 6h16M7 12h10M10 18h4"/>',
-    eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
-    image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.8"/><path d="m21 16-5-5-9 9"/>',
-    sparkle: '<path d="M12 3c.6 4.8 2.2 6.4 7 7-4.8.6-6.4 2.2-7 7-.6-4.8-2.2-6.4-7-7 4.8-.6 6.4-2.2 7-7z"/><path d="M19 15.5c.3 1.9.9 2.5 2.8 2.8-1.9.3-2.5.9-2.8 2.8-.3-1.9-.9-2.5-2.8-2.8 1.9-.3 2.5-.9 2.8-2.8z"/>',
-    leaf: '<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19 13 11"/>',
-    shield: '<path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/>',
-    refresh: '<path d="M4.5 12a7.5 7.5 0 0 1 13-5.1L20 9.5M20 4.5v5h-5M19.5 12a7.5 7.5 0 0 1-13 5.1L4 14.5M4 19.5v-5h5"/>',
-    chat: '<path d="M4 5h16v11H9l-5 4z"/>',
-    copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
-    note: '<path d="M5 3.5h10l4 4v13H5z"/><path d="M14.5 3.5v4.5h4.5M8.5 12.5h7M8.5 16.5h5"/>',
-    lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+    search: '<circle class="t" cx="10.5" cy="10.5" r="6.5"/><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/>',
+    user: '<circle class="t" cx="12" cy="8.5" r="3.75"/><circle cx="12" cy="8.5" r="3.75"/><path d="M4.75 20.25c.9-3.7 3.7-5.75 7.25-5.75s6.35 2.05 7.25 5.75"/>',
+    bag: '<path class="t" d="M5.75 9h12.5l-.95 10.15a2 2 0 0 1-2 1.85H8.7a2 2 0 0 1-2-1.85z"/><path d="M5.75 9h12.5l-.95 10.15a2 2 0 0 1-2 1.85H8.7a2 2 0 0 1-2-1.85z"/><path d="M9 9V7.25a3 3 0 0 1 6 0V9"/><path d="M9.5 12.75h5"/>',
+    heart: '<path class="t" d="M12 19.75s-7.25-4.4-8.75-8.9C2.3 7.9 4.3 5 7.3 5c1.95 0 3.4 1.05 4.7 2.75C13.3 6.05 14.75 5 16.7 5c3 0 5 2.9 4.05 5.85-1.5 4.5-8.75 8.9-8.75 8.9z"/><path d="M12 19.75s-7.25-4.4-8.75-8.9C2.3 7.9 4.3 5 7.3 5c1.95 0 3.4 1.05 4.7 2.75C13.3 6.05 14.75 5 16.7 5c3 0 5 2.9 4.05 5.85-1.5 4.5-8.75 8.9-8.75 8.9z"/>',
+    menu: '<path d="M4 8.5h16M4 15.5h10"/>',
+    close: '<path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/>',
+    right: '<path d="m10 6.5 5.5 5.5-5.5 5.5"/>',
+    left: '<path d="M14 6.5 8.5 12l5.5 5.5"/>',
+    down: '<path d="m6.5 10 5.5 5.5 5.5-5.5"/>',
+    plus: '<path d="M12 5.5v13M5.5 12h13"/>',
+    minus: '<path d="M5.5 12h13"/>',
+    trash: '<path class="t" d="M6.75 8h10.5l-.75 11.1a2 2 0 0 1-2 1.9h-5a2 2 0 0 1-2-1.9z"/><path d="M4.75 8h14.5M10 4.5h4M6.75 8l.75 11.1a2 2 0 0 0 2 1.9h5a2 2 0 0 0 2-1.9L17.25 8M10.5 11.75v5M13.5 11.75v5"/>',
+    truck: '<path class="t" d="M3 6.75h10.75v9.5H3z"/><path d="M3 6.75h10.75v9.5H3zM13.75 9.5h3.6l3.4 3.4v3.35h-7"/><circle cx="7" cy="17.75" r="1.75"/><circle cx="17" cy="17.75" r="1.75"/>',
+    store: '<path class="t" d="M4.75 10.5v9h14.5v-9"/><path d="M4 9.5 5.6 4.5h12.8L20 9.5a2.65 2.65 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.65 2.65 0 0 1 4 9.5zM4.75 11.5v8h14.5v-8M10 19.5v-4.75h4v4.75"/>',
+    clock: '<circle class="t" cx="12" cy="12" r="8.25"/><circle cx="12" cy="12" r="8.25"/><path d="M12 7.75V12l2.75 1.75"/>',
+    bolt: '<path class="t" d="M13.25 3.5 5.5 13.5h6l-1 7 8-10h-6z"/><path d="M13.25 3.5 5.5 13.5h6l-1 7 8-10h-6z"/>',
+    calendar: '<path class="t" d="M4 9.5h16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 9.5h16M8.5 3.5v3M15.5 3.5v3M8 13.5h2M14 13.5h2M8 16.75h2"/>',
+    card: '<path class="t" d="M3 10h18V7.5a2.5 2.5 0 0 0-2.5-2.5h-13A2.5 2.5 0 0 0 3 7.5z"/><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M6.5 15h3.5"/>',
+    cash: '<circle class="t" cx="12" cy="12" r="2.75"/><rect x="2.75" y="6" width="18.5" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.75"/><path d="M6 10v4M18 10v4"/>',
+    wallet: '<rect class="t" x="3.25" y="7.25" width="17.5" height="12.5" rx="2.5"/><path d="M4.5 7.25V6.5a2 2 0 0 1 2-2h10v2.75"/><rect x="3.25" y="7.25" width="17.5" height="12.5" rx="2.5"/><path d="M15.5 13.5h1.75"/>',
+    gift: '<rect class="t" x="3.75" y="8" width="16.5" height="4" rx="1.25"/><rect x="3.75" y="8" width="16.5" height="4" rx="1.25"/><path d="M5.25 12v6.75a1.5 1.5 0 0 0 1.5 1.5h10.5a1.5 1.5 0 0 0 1.5-1.5V12M12 8v12.25M12 8c-1.4-2.9-4.75-3.4-4.75-1.4S10.1 8 12 8zm0 0c1.4-2.9 4.75-3.4 4.75-1.4S13.9 8 12 8z"/>',
+    tag: '<path class="t" d="M3.5 4.75v6.6c0 .5.2 1 .55 1.35l8 8a1.5 1.5 0 0 0 2.1 0l6.1-6.1a1.5 1.5 0 0 0 0-2.1l-8-8a1.9 1.9 0 0 0-1.35-.55H4.75c-.7 0-1.25.55-1.25 1.25z"/><path d="M3.5 4.75v6.6c0 .5.2 1 .55 1.35l8 8a1.5 1.5 0 0 0 2.1 0l6.1-6.1a1.5 1.5 0 0 0 0-2.1l-8-8a1.9 1.9 0 0 0-1.35-.55H4.75c-.7 0-1.25.55-1.25 1.25z"/><circle cx="8" cy="8" r="1.25"/>',
+    check: '<path d="m5.5 12.5 4.25 4.25L18.5 8"/>',
+    checkc: '<circle class="t" cx="12" cy="12" r="8.75"/><circle cx="12" cy="12" r="8.75"/><path d="m8.25 12.25 2.6 2.6 4.9-5.35"/>',
+    star: '<path d="m12 3.75 2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.55 7 19.2l.95-5.6L3.9 9.65l5.6-.8z" fill="currentColor" stroke="none"/>',
+    staro: '<path class="t" d="m12 3.75 2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.55 7 19.2l.95-5.6L3.9 9.65l5.6-.8z"/><path d="m12 3.75 2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.55 7 19.2l.95-5.6L3.9 9.65l5.6-.8z"/>',
+    pin: '<path class="t" d="M12 20.75s-6.75-5.85-6.75-11A6.75 6.75 0 0 1 12 3a6.75 6.75 0 0 1 6.75 6.75c0 5.15-6.75 11-6.75 11z"/><path d="M12 20.75s-6.75-5.85-6.75-11A6.75 6.75 0 0 1 12 3a6.75 6.75 0 0 1 6.75 6.75c0 5.15-6.75 11-6.75 11z"/><circle cx="12" cy="9.75" r="2.5"/>',
+    phone: '<path class="t" d="M5.25 3.75h3.2l1.75 4.4-2.2 1.45a10.8 10.8 0 0 0 6.4 6.4l1.45-2.2 4.4 1.75v3.2a1.5 1.5 0 0 1-1.6 1.5C10.6 19.75 4.25 13.4 3.75 5.35a1.5 1.5 0 0 1 1.5-1.6z"/><path d="M5.25 3.75h3.2l1.75 4.4-2.2 1.45a10.8 10.8 0 0 0 6.4 6.4l1.45-2.2 4.4 1.75v3.2a1.5 1.5 0 0 1-1.6 1.5C10.6 19.75 4.25 13.4 3.75 5.35a1.5 1.5 0 0 1 1.5-1.6z"/>',
+    mail: '<rect class="t" x="3.25" y="5.25" width="17.5" height="13.5" rx="2.5"/><rect x="3.25" y="5.25" width="17.5" height="13.5" rx="2.5"/><path d="m4 7 8 6.25L20 7"/>',
+    box: '<path class="t" d="m3.75 7.75 8.25 4.5v8.5l-8.25-4.5z"/><path d="m12 3.25 8.25 4.5v8.5L12 20.75l-8.25-4.5v-8.5z"/><path d="m3.75 7.75 8.25 4.5 8.25-4.5M12 12.25v8.5M7.9 5.5l8.25 4.5"/>',
+    logout: '<path d="M14 4.25h3.75a2 2 0 0 1 2 2v11.5a2 2 0 0 1-2 2H14M10.25 16 6.25 12l4-4M6.5 12h9.75"/>',
+    home: '<path class="t" d="M4.75 10.25 12 4.5l7.25 5.75v9.25H4.75z"/><path d="M3.75 11 12 4.5l8.25 6.5M5.25 9.75v9.75h13.5V9.75M10 19.5v-5.25h4v5.25"/>',
+    grid: '<rect class="t" x="4" y="4" width="7" height="7" rx="2"/><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+    edit: '<path class="t" d="M4.5 19.5h3.75L18.9 8.85l-3.75-3.75L4.5 15.75z"/><path d="M4.5 19.5h3.75L18.9 8.85a1.5 1.5 0 0 0 0-2.1L17.25 5.1a1.5 1.5 0 0 0-2.1 0L4.5 15.75zM13.5 6.75l3.75 3.75"/>',
+    coins: '<ellipse class="t" cx="9" cy="7.25" rx="5.75" ry="2.75"/><ellipse cx="9" cy="7.25" rx="5.75" ry="2.75"/><path d="M3.25 7.25v4.5c0 1.5 2.6 2.75 5.75 2.75s5.75-1.25 5.75-2.75v-4.5"/><path d="M9.25 14.5v2.25c0 1.5 2.6 2.75 5.75 2.75s5.75-1.25 5.75-2.75v-4.5c0-1.45-2.3-2.65-5.25-2.75"/>',
+    ticket: '<path class="t" d="M3.5 8.25a2 2 0 0 0 2-2h13a2 2 0 0 0 2 2v1.5a2.25 2.25 0 0 0 0 4.5v1.5a2 2 0 0 0-2 2h-13a2 2 0 0 0-2-2v-1.5a2.25 2.25 0 0 0 0-4.5z"/><path d="M3.5 8.25a2 2 0 0 0 2-2h13a2 2 0 0 0 2 2v1.5a2.25 2.25 0 0 0 0 4.5v1.5a2 2 0 0 0-2 2h-13a2 2 0 0 0-2-2v-1.5a2.25 2.25 0 0 0 0-4.5z"/><path d="M14.25 6.75v10.5" stroke-dasharray="1.5 2.25"/>',
+    palette: '<path class="t" d="M12 3.75a8.25 8.25 0 1 0 0 16.5c1.15 0 1.75-.85 1.75-1.75 0-1.15-1-1.55-1-2.65 0-1 .8-1.6 1.75-1.6h2.1a3.6 3.6 0 0 0 3.6-3.6c0-3.65-3.65-6.9-8.2-6.9z"/><path d="M12 3.75a8.25 8.25 0 1 0 0 16.5c1.15 0 1.75-.85 1.75-1.75 0-1.15-1-1.55-1-2.65 0-1 .8-1.6 1.75-1.6h2.1a3.6 3.6 0 0 0 3.6-3.6c0-3.65-3.65-6.9-8.2-6.9z"/><circle cx="7.75" cy="11" r="1.1"/><circle cx="10.25" cy="7.5" r="1.1"/><circle cx="14.5" cy="7.5" r="1.1"/>',
+    sun: '<circle class="t" cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="4"/><path d="M12 3v1.75M12 19.25V21M3 12h1.75M19.25 12H21M5.65 5.65l1.25 1.25M17.1 17.1l1.25 1.25M5.65 18.35l1.25-1.25M17.1 6.9l1.25-1.25"/>',
+    moon: '<path class="t" d="M19.75 14.25A7.75 7.75 0 0 1 9.75 4.25a8 8 0 1 0 10 10z"/><path d="M19.75 14.25A7.75 7.75 0 0 1 9.75 4.25a8 8 0 1 0 10 10z"/>',
+    arrow: '<path d="M4.75 12h14.5M13.75 6.5 19.25 12l-5.5 5.5"/>',
+    filter: '<path d="M4 7h16M7 12h10M10 17h4"/>',
+    eye: '<circle class="t" cx="12" cy="12" r="3"/><path d="M2.75 12S6.25 5.75 12 5.75 21.25 12 21.25 12 17.75 18.25 12 18.25 2.75 12 2.75 12z"/><circle cx="12" cy="12" r="3"/>',
+    image: '<path class="t" d="m3.5 17 5-5 4.25 4.25 2.5-2.5 5.25 5.25H5.5a2 2 0 0 1-2-2z"/><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="15.25" cy="9" r="1.5"/><path d="m3.5 17 5-5 4.25 4.25M12.75 16.25l2.5-2.5 5.25 5.25"/>',
+    sparkle: '<path class="t" d="M11 3.5c.55 4.45 2.05 5.95 6.5 6.5-4.45.55-5.95 2.05-6.5 6.5-.55-4.45-2.05-5.95-6.5-6.5 4.45-.55 5.95-2.05 6.5-6.5z"/><path d="M11 3.5c.55 4.45 2.05 5.95 6.5 6.5-4.45.55-5.95 2.05-6.5 6.5-.55-4.45-2.05-5.95-6.5-6.5 4.45-.55 5.95-2.05 6.5-6.5zM18.5 15c.25 1.75.85 2.35 2.5 2.5-1.65.25-2.25.85-2.5 2.5-.25-1.65-.85-2.25-2.5-2.5 1.65-.15 2.25-.75 2.5-2.5z"/>',
+    leaf: '<path class="t" d="M5.25 18.75C5.25 11 10 5.25 19.75 5.25c0 9.75-5.75 14.5-13.5 14.5z"/><path d="M5.25 18.75C5.25 11 10 5.25 19.75 5.25c0 9.75-5.75 14.5-13.5 14.5zM5.25 18.75l7.5-7.5"/>',
+    shield: '<path class="t" d="M12 3.25 4.75 6v5.5c0 4.4 3.1 8 7.25 9.25 4.15-1.25 7.25-4.85 7.25-9.25V6z"/><path d="M12 3.25 4.75 6v5.5c0 4.4 3.1 8 7.25 9.25 4.15-1.25 7.25-4.85 7.25-9.25V6z"/><path d="m9.25 12 2 2 3.75-3.85"/>',
+    refresh: '<path d="M4.75 12a7.25 7.25 0 0 1 12.6-4.9L19.5 9.5M19.5 4.75V9.5h-4.75M19.25 12a7.25 7.25 0 0 1-12.6 4.9L4.5 14.5M4.5 19.25V14.5h4.75"/>',
+    chat: '<path class="t" d="M4.25 6.25a2 2 0 0 1 2-2h11.5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9.5l-5.25 4z"/><path d="M4.25 6.25a2 2 0 0 1 2-2h11.5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9.5l-5.25 4zM8.5 9.25h7M8.5 12.25h4.5"/>',
+    copy: '<rect class="t" x="8.25" y="8.25" width="11.5" height="11.5" rx="2.25"/><rect x="8.25" y="8.25" width="11.5" height="11.5" rx="2.25"/><path d="M15.75 8.25V6.5a2.25 2.25 0 0 0-2.25-2.25h-7A2.25 2.25 0 0 0 4.25 6.5v7a2.25 2.25 0 0 0 2.25 2.25h1.75"/>',
+    note: '<path class="t" d="M14.75 3.75v4.5h4.5"/><path d="M5.25 5.75a2 2 0 0 1 2-2h7.5l4.5 4.5v10a2 2 0 0 1-2 2H7.25a2 2 0 0 1-2-2z"/><path d="M14.75 3.75v4.5h4.5M8.75 12.5h6.5M8.75 16h4.5"/>',
+    lock: '<rect class="t" x="5" y="10.25" width="14" height="10" rx="2.5"/><rect x="5" y="10.25" width="14" height="10" rx="2.5"/><path d="M8 10.25V7.75a4 4 0 0 1 8 0v2.5M12 14.25v2"/>',
     insta: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/>',
     fb: '<path d="M14.5 8.5H16V5h-2.5C11 5 10 6.6 10 9v2H8v3.5h2V21h3.5v-6.5H16l.5-3.5h-3V9.2c0-.5.3-.7 1-.7z"/>',
     tiktok: '<path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.5 2.7 2.3 4.3 5 4.5"/>',
@@ -258,7 +260,7 @@
     apple: '<path d="M16.4 12.6c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.9-.8-1.5 0-2.9.9-3.6 2.2-1.6 2.7-.4 6.7 1.1 8.9.8 1.1 1.6 2.3 2.8 2.2 1.1 0 1.6-.7 2.9-.7s1.7.7 2.9.7 2-1.1 2.7-2.2c.9-1.2 1.2-2.4 1.2-2.5-.1 0-2.5-.9-2.5-3.6zM14.2 6c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.6-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.3z"/>'
   };
   function icon(name, cls) {
-    return '<span class="i ' + (cls || "") + '" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[name] || ICONS.image) + "</svg></span>";
+    return '<span class="i ' + (cls || "") + '" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[name] || ICONS.image) + "</svg></span>";
   }
   function hydrateIcons(root) {
     (root || document).querySelectorAll("[data-i]").forEach(function (el) {
@@ -277,9 +279,46 @@
     (root || document).querySelectorAll("[data-ph]").forEach(function (el) {
       var label = el.getAttribute("data-ph");
       var html = ph(label === "-" ? false : label, { ar: el.dataset.ar, icon: el.dataset.icon, cls: el.className });
+      // A real photo: <div data-ph="…" data-src="photo.jpg" data-alt="…"> → lazy <img> that fades in
+      if (el.dataset.src) html = html.replace(/<\/div>$/, '<img src="' + el.dataset.src + '" alt="' + esc(el.dataset.alt || "") + '" loading="lazy" decoding="async" onload="this.classList.add(\'is-loaded\')"></div>');
       el.outerHTML = html;
     });
   }
+  // Lazy reveal ─ placeholders shimmer until they scroll into view, then settle ("develop");
+  // sections and page heads rise in once. Nothing is hidden without JS or under reduced motion.
+  var REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lazyIO = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      lazyIO.unobserve(e.target);
+      var el = e.target;
+      if (el.classList.contains("ph")) setTimeout(function () { el.classList.add("is-in"); }, 120 + Math.random() * 260);
+      else el.classList.add("rv-in");
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }) : null;
+  function watchLazy(root) {
+    if (!lazyIO || REDUCED) { $$(".ph", root).forEach(function (p) { p.classList.add("is-in"); }); return; }
+    $$(".ph:not(.is-in):not([data-lz])", root).forEach(function (p) { p.dataset.lz = "1"; lazyIO.observe(p); });
+  }
+  function initReveal() {
+    if (!lazyIO || REDUCED) return;
+    document.documentElement.classList.add("reveal-on");
+    $$("main > section:not(.hero-v), main > .about-v > section, main > .about-v > .section, main .page-head, main > .container, .acct__main > *, footer.footer").forEach(function (sec) {
+      if (sec.classList.contains("rv")) return;
+      sec.classList.add("rv");
+      var kids = sec.querySelectorAll(":scope > .container > *, :scope > *:not(.container)");
+      Array.prototype.slice.call(kids, 0, 8).forEach(function (k, i) { k.style.setProperty("--rv-i", i); });
+      lazyIO.observe(sec);
+    });
+    // safety net: anything still waiting after 4 s is shown
+    setTimeout(function () { $$(".rv:not(.rv-in)").forEach(function (s) { if (s.getBoundingClientRect().top < innerHeight) s.classList.add("rv-in"); }); }, 4000);
+  }
+  // re-scan for placeholders that scripts render later (product grids, menus, drawers)
+  if ("MutationObserver" in window) {
+    var lzTimer;
+    new MutationObserver(function () { clearTimeout(lzTimer); lzTimer = setTimeout(function () { watchLazy(document); }, 60); }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   function money(n) {
     var v = Math.round(n * 100) / 100;
     return CONFIG.currency + " " + v.toLocaleString("en-US", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -1887,6 +1926,8 @@
     if (fn) fn();
     fillShelves();
     hydrateIcons();
+    watchLazy(document);
+    initReveal();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

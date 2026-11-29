@@ -14,7 +14,7 @@
   var KEY = "ob-theme";
 
   var PRESETS = {
-    indigo:     { label: "Indigo",     brand: "#4F46E5", accent: "#F59E0B" },
+    ink:        { label: "Ink & Amber", brand: "#1C1917", accent: "#B45309" },
     teal:       { label: "Teal",       brand: "#0F9B8E", accent: "#E76F51" },
     rose:       { label: "Rose",       brand: "#D22760", accent: "#2A9D8F" },
     forest:     { label: "Forest",     brand: "#2F6B4F", accent: "#D4A373" },
@@ -24,7 +24,7 @@
     midnight:   { label: "Midnight",   brand: "#111827", accent: "#C9A227" }
   };
 
-  var DEFAULT = { preset: "indigo", brand: "#4F46E5", accent: "#F59E0B", mode: "light", radius: "soft", font: "modern",
+  var DEFAULT = { preset: "ink", brand: "#1C1917", accent: "#B45309", mode: "light", radius: "soft", font: "modern",
     // Layout styles (each becomes a data-* attribute on <html>; CSS shows the matching variant)
     nav: "classic", hero: "full", card: "classic", filters: "sidebar", cats: "circles", about: "story", nutrition: "label", flash: "off" };
   var LAYOUTS = {
@@ -39,9 +39,9 @@
 
   var RADII = { sharp: ["0px", "0px", "0px"], soft: ["6px", "10px", "16px"], round: ["12px", "18px", "28px"] };
   var FONTS = {
-    modern:   { body: "'Inter', system-ui, sans-serif", display: "'Inter', system-ui, sans-serif", weight: "700" },
-    classic:  { body: "'Inter', system-ui, sans-serif", display: "'Playfair Display', Georgia, serif", weight: "600" },
-    friendly: { body: "'Nunito', system-ui, sans-serif", display: "'Nunito', system-ui, sans-serif", weight: "800" }
+    modern:   { body: "'Figtree', system-ui, sans-serif", display: "'Fraunces', Georgia, serif", weight: "560" },
+    classic:  { body: "'Figtree', system-ui, sans-serif", display: "'Fraunces', Georgia, serif", weight: "560" },
+    friendly: { body: "'Figtree', system-ui, sans-serif", display: "'Figtree', system-ui, sans-serif", weight: "700" }
   };
 
   function hexToRgb(hex) {
